@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-b8638a84465fb81b-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: monitoringstacks.monitoring.rhobs-v1alpha1-admin
+rules:
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - monitoringstacks
+  verbs:
+  - '*'

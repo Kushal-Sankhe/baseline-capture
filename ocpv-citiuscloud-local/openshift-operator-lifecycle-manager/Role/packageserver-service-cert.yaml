@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: packageserver-service-cert
+  namespace: openshift-operator-lifecycle-manager
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - packageserver-service-cert
+  resources:
+  - secrets
+  verbs:
+  - get

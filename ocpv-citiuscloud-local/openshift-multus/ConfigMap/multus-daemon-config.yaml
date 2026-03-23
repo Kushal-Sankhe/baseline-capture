@@ -1,0 +1,20 @@
+apiVersion: v1
+data:
+  daemon-config.json: "{\n    \"cniVersion\": \"0.3.1\",\n    \"chrootDir\": \"/hostroot\"\
+    ,\n    \"logToStderr\": true,\n    \"logLevel\": \"verbose\",\n    \"binDir\"\
+    : \"/var/lib/cni/bin\",\n\n    \"perNodeCertificate\": {\n      \"enabled\": true,\n\
+    \      \"bootstrapKubeconfig\": \"/var/lib/kubelet/kubeconfig\",\n      \"certDir\"\
+    : \"/etc/cni/multus/certs\",\n      \"certDuration\": \"24h\"\n    },\n\n    \"\
+    cniConfigDir\": \"/host/etc/cni/net.d\",\n    \"multusConfigFile\": \"auto\",\n\
+    \    \"multusAutoconfigDir\": \"/host/run/multus/cni/net.d\",\n    \"namespaceIsolation\"\
+    : true,\n    \"globalNamespaces\": \"default,openshift-multus,openshift-sriov-network-operator,openshift-cnv\"\
+    ,\n    \"readinessindicatorfile\": \"/host/run/multus/cni/net.d/10-ovn-kubernetes.conf\"\
+    ,\n    \"daemonSocketDir\": \"/run/multus/socket\",\n    \"socketDir\": \"/host/run/multus/socket\"\
+    ,\n    \"auxiliaryCNIChainName\": \"vendor-cni-chain\"\n}\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: multus
+    tier: node
+  name: multus-daemon-config
+  namespace: openshift-multus

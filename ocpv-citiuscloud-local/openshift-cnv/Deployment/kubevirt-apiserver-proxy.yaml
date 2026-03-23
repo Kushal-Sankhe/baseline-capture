@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: kubevirt-hyperconverged
+    app.kubernetes.io/component: kubevirt-apiserver-proxy
+    app.kubernetes.io/managed-by: hco-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+  name: kubevirt-apiserver-proxy
+  namespace: openshift-cnv
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kubevirt-hyperconverged
+      app.kubernetes.io/component: kubevirt-apiserver-proxy
+      app.kubernetes.io/managed-by: hco-operator
+      app.kubernetes.io/part-of: hyperconverged-cluster
+      app.kubernetes.io/version: 4.19.18
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/kubevirt-apiserver-proxy-rhel9@sha256:4ddaf628a0f3926f416e4309e65afd6894944d2dd305d753fdf1501d0fc8865e
+        livenessProbe: null
+        name: kubevirt-apiserver-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /app/cert
+          name: console-proxy-serving-cert
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: default
+      volumes:
+      - name: console-proxy-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: console-proxy-serving-cert

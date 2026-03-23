@@ -1,0 +1,7 @@
+apiVersion: v1
+data: {}
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: 8b4defce.openshift.io
+  namespace: openshift-adp

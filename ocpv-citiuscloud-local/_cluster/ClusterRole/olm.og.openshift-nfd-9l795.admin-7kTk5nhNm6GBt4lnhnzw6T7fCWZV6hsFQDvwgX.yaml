@@ -1,0 +1,46 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-nfd-9l795
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-nfd
+  name: olm.og.openshift-nfd-9l795.admin-7kTk5nhNm6GBt4lnhnzw6T7fCWZV6hsFQDvwgX
+rules:
+- apiGroups:
+  - nfd.openshift.io
+  resources:
+  - nodefeaturerules
+  verbs:
+  - '*'
+- apiGroups:
+  - nfd.openshift.io
+  resources:
+  - nodefeatures
+  verbs:
+  - '*'
+- apiGroups:
+  - nfd.k8s-sigs.io
+  resources:
+  - nodefeaturerules
+  verbs:
+  - '*'
+- apiGroups:
+  - nfd.k8s-sigs.io
+  resources:
+  - nodefeaturegroups
+  verbs:
+  - '*'
+- apiGroups:
+  - nfd.k8s-sigs.io
+  resources:
+  - nodefeatures
+  verbs:
+  - '*'
+- apiGroups:
+  - nfd.openshift.io
+  resources:
+  - nodefeaturediscoveries
+  verbs:
+  - '*'

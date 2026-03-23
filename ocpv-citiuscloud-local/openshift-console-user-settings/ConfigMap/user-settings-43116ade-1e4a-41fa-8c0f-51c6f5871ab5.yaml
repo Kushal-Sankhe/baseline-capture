@@ -1,0 +1,29 @@
+apiVersion: v1
+data:
+  console.clusterDashboard.gettingStarted: show
+  console.clusterDashboard.gettingStarted.expanded: 'false'
+  console.communityProvidersWarning: 'false'
+  console.favorites: 'null'
+  console.guidedTour: '{"admin":{"completed":true}}'
+  console.hideLightspeedButton: 'false'
+  console.hideUserWorkloadNotifications: 'true'
+  console.lastNamespace: virtual-machines
+  console.lastPerspective: admin
+  console.namespace.systemNamespace: 'false'
+  console.perspective.visited.admin: 'true'
+  console.pinnedResources: 'null'
+  console.preferredLanguage: 'null'
+  console.quickstart.active: ''
+  console.quickstart.allStates: '{}'
+  console.showYAMLEditorTooltips: 'true'
+  console.theme: systemDefault
+  devconsole.topology.filters: '{"expand-groups":true,"show-pod-count":false,"show-labels":true,"expand-app-groups":true,"operatorGrouping":true,"helmGrouping":true}'
+  devconsole.topology.lastView: graph
+  devconsole.topology.layout: '{"sts-deployment":{"nodes":[{"id":"24e471e7-48dd-43bb-9b64-f144299d60cd","x":747,"y":274}],"layout":"Cola"}}'
+  devconsole.topology.sideBarSize: '500'
+  telemetry.analytics: 'null'
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: user-settings-43116ade-1e4a-41fa-8c0f-51c6f5871ab5
+  namespace: openshift-console-user-settings

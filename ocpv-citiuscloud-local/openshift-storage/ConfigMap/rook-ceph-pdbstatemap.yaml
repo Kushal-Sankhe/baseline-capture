@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  draining-failure-domain: ''
+  set-no-out: ''
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: rook-ceph-pdbstatemap
+  namespace: openshift-storage

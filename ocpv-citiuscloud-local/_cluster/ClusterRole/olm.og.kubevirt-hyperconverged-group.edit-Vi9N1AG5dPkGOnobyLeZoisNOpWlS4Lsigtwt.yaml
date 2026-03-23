@@ -1,0 +1,73 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-group
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-cnv
+  name: olm.og.kubevirt-hyperconverged-group.edit-Vi9N1AG5dPkGOnobyLeZoisNOpWlS4Lsigtwt
+rules:
+- apiGroups:
+  - cdi.kubevirt.io
+  resources:
+  - cdis
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - hostpathprovisioner.kubevirt.io
+  resources:
+  - hostpathprovisioners
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - aaq.kubevirt.io
+  resources:
+  - aaqs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ssp.kubevirt.io
+  resources:
+  - ssps
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - kubevirt.io
+  resources:
+  - kubevirts
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - hco.kubevirt.io
+  resources:
+  - hyperconvergeds
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - networkaddonsoperator.network.kubevirt.io
+  resources:
+  - networkaddonsconfigs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

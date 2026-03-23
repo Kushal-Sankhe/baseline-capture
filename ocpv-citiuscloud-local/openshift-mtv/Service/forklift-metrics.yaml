@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: forklift
+    control-plane: controller-manager
+    controller-tools.k8s.io: '1.0'
+    prometheus.forklift.konveyor.io: 'true'
+    service: forklift-metrics
+  name: forklift-metrics
+  namespace: openshift-mtv
+spec:
+  ports:
+  - name: metrics
+    port: 2112
+    protocol: TCP
+    targetPort: 2112
+  selector:
+    app: forklift
+    controller-tools.k8s.io: '1.0'
+    prometheus.forklift.konveyor.io: 'true'
+  type: ClusterIP

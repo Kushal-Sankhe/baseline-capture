@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    networkoperator.openshift.io/generates-operator-status: stand-alone
+  name: network-metrics-daemon
+  namespace: openshift-multus
+spec:
+  selector:
+    matchLabels:
+      app: network-metrics-daemon
+  template:
+    spec:
+      containers:
+      - env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:5eea29b4a1a88c7d3e2d7dcb12eebe180a54aa93a58869d82a0a5f31838a1f80
+        livenessProbe: null
+        name: network-metrics-daemon
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 100Mi
+        securityContext: {}
+        volumeMounts: []
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /etc/metrics
+          name: metrics-certs
+          readOnly: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+      serviceAccountName: metrics-daemon-sa
+      volumes:
+      - name: metrics-certs
+        secret:
+          defaultMode: 420
+          secretName: metrics-daemon-secret

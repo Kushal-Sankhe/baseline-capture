@@ -1,0 +1,14 @@
+apiVersion: v1
+data:
+  MAX_VM_INFLIGHT: '20'
+  PRECOPY_INTERVAL: '60'
+  WORKING_DIR: /var/cache/inventory
+kind: ConfigMap
+metadata:
+  labels:
+    app: forklift
+    control-plane: controller-manager
+    controller-tools.k8s.io: '1.0'
+    service: forklift-controller
+  name: forklift-controller-config
+  namespace: openshift-mtv

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels: {}
+  name: ux-backend-proxy
+  namespace: openshift-storage
+spec:
+  ports:
+  - name: proxy
+    port: 8888
+    protocol: TCP
+    targetPort: 8888
+  selector:
+    app: ux-backend-server
+  type: ClusterIP

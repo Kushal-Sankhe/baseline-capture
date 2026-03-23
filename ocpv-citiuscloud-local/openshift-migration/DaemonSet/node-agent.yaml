@@ -1,0 +1,118 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    component: velero
+    name: node-agent
+  name: node-agent
+  namespace: openshift-migration
+spec:
+  selector:
+    matchLabels:
+      component: velero
+      name: node-agent
+  template:
+    spec:
+      containers:
+      - env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: VELERO_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: VELERO_SCRATCH_DIR
+          value: /scratch
+        - name: AWS_SHARED_CREDENTIALS_FILE
+          value: /credentials/cloud
+        - name: GOOGLE_APPLICATION_CREDENTIALS
+          value: /credentials-gcp/cloud
+        - name: AZURE_CREDENTIALS_FILE
+          value: /credentials-azure/cloud
+        image: registry.redhat.io/oadp/oadp-velero-rhel9@sha256:6f55dd26ea1d64b9469cdc88b392a285d6c2101e05a289e41e48096657e84e05
+        livenessProbe: null
+        name: node-agent
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: true
+          privileged: true
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /host_pods
+          mountPropagation: HostToContainer
+          name: host-pods
+        - mountPath: /var/lib/kubelet/plugins
+          mountPropagation: HostToContainer
+          name: host-plugins
+        - mountPath: /scratch
+          name: scratch
+        - mountPath: /etc/ssl/certs
+          name: certs
+        - mountPath: /var/run/secrets/openshift/serviceaccount
+          name: bound-sa-token
+          readOnly: true
+        - mountPath: /tmp/credentials
+          name: credentials
+        - mountPath: /home/velero
+          name: home-velero
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /credentials
+          name: cloud-credentials
+        - mountPath: /credentials-gcp
+          name: cloud-credentials-gcp
+        - mountPath: /credentials-azure
+          name: cloud-credentials-azure
+      securityContext:
+        runAsNonRoot: false
+        runAsUser: 0
+        seccompProfile:
+          type: Unconfined
+      serviceAccountName: velero
+      volumes:
+      - hostPath:
+          path: /var/lib/kubelet/pods
+          type: ''
+        name: host-pods
+      - hostPath:
+          path: /var/lib/kubelet/plugins
+          type: ''
+        name: host-plugins
+      - emptyDir: {}
+        name: scratch
+      - emptyDir: {}
+        name: certs
+      - emptyDir: {}
+        name: home-velero
+      - emptyDir: {}
+        name: credentials
+      - emptyDir: {}
+        name: tmp
+      - name: bound-sa-token
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              audience: openshift
+              expirationSeconds: 3600
+              path: token
+      - name: cloud-credentials
+        secret:
+          defaultMode: 288
+          secretName: cloud-credentials
+      - name: cloud-credentials-gcp
+        secret:
+          defaultMode: 288
+          secretName: cloud-credentials-gcp
+      - name: cloud-credentials-azure
+        secret:
+          defaultMode: 288
+          secretName: cloud-credentials-azure

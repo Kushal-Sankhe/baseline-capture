@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: 66245e8b44524d3ed4063fdf3cb6cabeececd4aa7ac34882f3c63294bf75eae
+  namespace: openshift-marketplace
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: 66245e8b44524d3ed4063fdf3cb6cabeececd4aa7ac34882f3c63294bf75eae
+subjects:
+- kind: ServiceAccount
+  name: default
+  namespace: openshift-marketplace

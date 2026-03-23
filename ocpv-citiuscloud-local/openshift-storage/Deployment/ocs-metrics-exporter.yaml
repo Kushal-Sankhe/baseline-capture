@@ -1,0 +1,130 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: ocs-metrics-exporter
+    app.kubernetes.io/name: ocs-metrics-exporter
+    app.kubernetes.io/version: 4.19.6
+  name: ocs-metrics-exporter
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: ocs-metrics-exporter
+      app.kubernetes.io/name: ocs-metrics-exporter
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:784c4667a867abdbec6d31a4bbde52676a0f37f8e448eaae37568a46fcdeace7
+        livenessProbe: null
+        name: kube-rbac-proxy-main
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 50m
+            memory: 30Mi
+          requests:
+            cpu: 50m
+            memory: 30Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: ocs-metrics-exporter-tls
+          readOnly: true
+        - mountPath: /etc/kube-rbac-policy
+          name: ocs-metrics-exporter-kube-rbac-proxy-config
+          readOnly: true
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:784c4667a867abdbec6d31a4bbde52676a0f37f8e448eaae37568a46fcdeace7
+        livenessProbe: null
+        name: kube-rbac-proxy-self
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 50m
+            memory: 30Mi
+          requests:
+            cpu: 50m
+            memory: 30Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: ocs-metrics-exporter-tls
+          readOnly: true
+        - mountPath: /etc/kube-rbac-policy
+          name: ocs-metrics-exporter-kube-rbac-proxy-config
+          readOnly: true
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/odf4/ocs-metrics-exporter-rhel9@sha256:8c0e3ae948cca9044116b361cae2c137bbe2a5308c8ca3b761eec272a2c69794
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: ocs-metrics-exporter
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /metrics
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/ceph
+          name: ceph-config
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: ocs-metrics-exporter
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: ocs-metrics-exporter-ceph-conf
+        name: ceph-config
+      - name: ocs-metrics-exporter-tls
+        secret:
+          defaultMode: 420
+          secretName: ocs-metrics-exporter-tls
+      - name: ocs-metrics-exporter-kube-rbac-proxy-config
+        secret:
+          defaultMode: 420
+          secretName: ocs-metrics-exporter-kube-rbac-proxy-config

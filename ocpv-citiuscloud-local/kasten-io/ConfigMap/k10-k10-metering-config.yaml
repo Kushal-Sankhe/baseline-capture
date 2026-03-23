@@ -1,0 +1,45 @@
+apiVersion: v1
+data:
+  config: "metrics:\n- name: node_time\n  type: int\n  passthrough: {}\n  endpoints:\n\
+    \  - name: on_disk\nendpoints:\n- name: on_disk\n  disk:\n    reportDir: /var/reports/ubbagent/reports\n\
+    \    expireSeconds: 3600\n"
+  prometheusTargets: "- service: auth\n  metricsPath: /metrics\n  scheme: http\n \
+    \ fqdn: auth-svc.kasten-io.svc\n  port: 8000\n  application: k10\n- service: bloblifecyclemanager\n\
+    \  metricsPath: /metrics\n  scheme: http\n  fqdn: crypto-svc.kasten-io.svc\n \
+    \ port: 8001\n  application: k10\n- service: catalog\n  metricsPath: /metrics\n\
+    \  scheme: http\n  fqdn: catalog-svc.kasten-io.svc\n  port: 8000\n  application:\
+    \ k10\n- service: controllermanager\n  metricsPath: /metrics\n  scheme: http\n\
+    \  fqdn: controllermanager-svc.kasten-io.svc\n  port: 8000\n  application: k10\n\
+    - service: crypto\n  metricsPath: /metrics\n  scheme: http\n  fqdn: crypto-svc.kasten-io.svc\n\
+    \  port: 8000\n  application: k10\n- service: dashboardbff\n  metricsPath: /metrics\n\
+    \  scheme: http\n  fqdn: dashboardbff-svc.kasten-io.svc\n  port: 8000\n  application:\
+    \ k10\n- service: events\n  metricsPath: /metrics\n  scheme: http\n  fqdn: state-svc.kasten-io.svc\n\
+    \  port: 8001\n  application: k10\n- service: garbagecollector\n  metricsPath:\
+    \ /metrics\n  scheme: http\n  fqdn: crypto-svc.kasten-io.svc\n  port: 8002\n \
+    \ application: k10\n- service: jobs\n  metricsPath: /metrics\n  scheme: http\n\
+    \  fqdn: jobs-svc.kasten-io.svc\n  port: 8000\n  application: k10\n- service:\
+    \ logging\n  metricsPath: /metrics\n  scheme: http\n  fqdn: logging-svc.kasten-io.svc\n\
+    \  port: 8000\n  application: k10\n- service: metering\n  metricsPath: /metrics\n\
+    \  scheme: http\n  fqdn: metering-svc.kasten-io.svc\n  port: 8000\n  application:\
+    \ k10\n- service: repositories\n  metricsPath: /metrics\n  scheme: http\n  fqdn:\
+    \ crypto-svc.kasten-io.svc\n  port: 8003\n  application: k10\n- service: state\n\
+    \  metricsPath: /metrics\n  scheme: http\n  fqdn: state-svc.kasten-io.svc\n  port:\
+    \ 8000\n  application: k10\n- service: vbrintegrationapi\n  metricsPath: /metrics\n\
+    \  scheme: http\n  fqdn: dashboardbff-svc.kasten-io.svc\n  port: 8001\n  application:\
+    \ k10\n- service: gateway\n  metricsPath: /metrics\n  scheme: http\n  fqdn: gateway.kasten-io.svc\n\
+    \  port: 80\n  application: k10\n- service: kanister\n  metricsPath: /metrics\n\
+    \  scheme: http\n  fqdn: kanister-svc.kasten-io.svc\n  port: 8000\n  application:\
+    \ k10\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: k10-k10-metering-config
+  namespace: kasten-io

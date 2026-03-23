@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a0ee251dd45adbef-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: storageautoscalers.ocs.openshift.io-v1-view
+rules:
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - storageautoscalers
+  verbs:
+  - get
+  - list
+  - watch

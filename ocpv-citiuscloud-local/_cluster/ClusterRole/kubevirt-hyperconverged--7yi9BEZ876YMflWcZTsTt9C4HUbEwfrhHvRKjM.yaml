@@ -1,0 +1,12 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-operator.v4.19.18
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cnv
+    olm.permissions.hash: 1OKVi3ybs4W8Y6M8q5uC9NGiaB4hseYuzcyLPA
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: kubevirt-hyperconverged--7yi9BEZ876YMflWcZTsTt9C4HUbEwfrhHvRKjM
+rules: null

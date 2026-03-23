@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: frr-k8s
+    component: frr-k8s-webhook-server
+    networkoperator.openshift.io/generates-operator-status: stand-alone
+  name: frr-k8s-webhook-server
+  namespace: openshift-frr-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: frr-k8s-webhook-server
+  template:
+    spec:
+      containers:
+      - env:
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:67d6523354e918e6381ea545ccc4d35785a2d3d1891d0fa96fc3a8800478b300
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: webhook
+            scheme: HTTPS
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: frr-k8s-webhook-server
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: webhook
+            scheme: HTTPS
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: cert
+          readOnly: true
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: frr-k8s-daemon
+      volumes:
+      - name: cert
+        secret:
+          defaultMode: 420
+          secretName: frr-k8s-webhook-server-cert

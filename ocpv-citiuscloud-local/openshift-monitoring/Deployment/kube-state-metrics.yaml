@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: exporter
+    app.kubernetes.io/managed-by: cluster-monitoring-operator
+    app.kubernetes.io/name: kube-state-metrics
+    app.kubernetes.io/part-of: openshift-monitoring
+    app.kubernetes.io/version: 2.15.0
+  name: kube-state-metrics
+  namespace: openshift-monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: exporter
+      app.kubernetes.io/name: kube-state-metrics
+      app.kubernetes.io/part-of: openshift-monitoring
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d6324174d1ace8a7e4a6bd0dea44562c9bcd70c9c49225c0487ff324fb33e780
+        livenessProbe: null
+        name: kube-state-metrics
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 2m
+            memory: 80Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /tmp
+          name: volume-directive-shadow
+        - mountPath: /etc/kube-state-metrics
+          name: kube-state-metrics-custom-resource-state-configmap
+          readOnly: true
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy-main
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 15Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: kube-state-metrics-tls
+        - mountPath: /etc/tls/client
+          name: metrics-client-ca
+        - mountPath: /etc/kube-rbac-policy
+          name: kube-state-metrics-kube-rbac-proxy-config
+          readOnly: true
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy-self
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 15Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: kube-state-metrics-tls
+        - mountPath: /etc/tls/client
+          name: metrics-client-ca
+        - mountPath: /etc/kube-rbac-policy
+          name: kube-state-metrics-kube-rbac-proxy-config
+          readOnly: true
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: kube-state-metrics
+      volumes:
+      - emptyDir: {}
+        name: volume-directive-shadow
+      - name: kube-state-metrics-tls
+        secret:
+          defaultMode: 420
+          secretName: kube-state-metrics-tls
+      - configMap:
+          defaultMode: 420
+          name: metrics-client-ca
+        name: metrics-client-ca
+      - name: kube-state-metrics-kube-rbac-proxy-config
+        secret:
+          defaultMode: 420
+          secretName: kube-state-metrics-kube-rbac-proxy-config
+      - configMap:
+          defaultMode: 420
+          name: kube-state-metrics-custom-resource-state-configmap
+        name: kube-state-metrics-custom-resource-state-configmap

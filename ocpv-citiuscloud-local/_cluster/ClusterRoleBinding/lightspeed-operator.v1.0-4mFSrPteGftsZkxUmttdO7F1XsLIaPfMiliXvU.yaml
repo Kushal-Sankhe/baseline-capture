@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: lightspeed-operator.v1.0.10
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-lightspeed
+    olm.permissions.hash: 4UzwWa2znUrK2AfQ4TUb4n4ZQoyGOKqHtlOM9o
+    operators.coreos.com/lightspeed-operator.openshift-lightspeed: ''
+  name: lightspeed-operator.v1.0-4mFSrPteGftsZkxUmttdO7F1XsLIaPfMiliXvU
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: lightspeed-operator.v1.0-4mFSrPteGftsZkxUmttdO7F1XsLIaPfMiliXvU
+subjects:
+- kind: ServiceAccount
+  name: lightspeed-operator-controller-manager
+  namespace: openshift-lightspeed

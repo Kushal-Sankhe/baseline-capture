@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: kube-apiserver-operator
+  name: kube-apiserver-operator
+  namespace: openshift-kube-apiserver-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kube-apiserver-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9eeb2ff51d35a4f4c92de6e03ce9b13d9ceef7396a35d682dedeb514879ce613
+        - name: OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:47f505ef3bc17e5032fbd3bd109523240a1e334171753395cb07ba0e7261bc5f
+        - name: OPERAND_IMAGE_VERSION
+          value: 1.32.8
+        - name: OPERATOR_IMAGE_VERSION
+          value: 4.19.10
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:47f505ef3bc17e5032fbd3bd109523240a1e334171753395cb07ba0e7261bc5f
+        livenessProbe: null
+        name: kube-apiserver-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/configmaps/config
+          name: config
+        - mountPath: /var/run/secrets/serving-cert
+          name: serving-cert
+        - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+          name: kube-api-access
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: kube-apiserver-operator
+      volumes:
+      - name: serving-cert
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: kube-apiserver-operator-serving-cert
+      - configMap:
+          defaultMode: 420
+          name: kube-apiserver-operator-config
+        name: config
+      - name: kube-api-access
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              expirationSeconds: 3600
+              path: token
+          - configMap:
+              items:
+              - key: ca.crt
+                path: ca.crt
+              name: kube-root-ca.crt
+          - downwardAPI:
+              items:
+              - fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.namespace
+                path: namespace

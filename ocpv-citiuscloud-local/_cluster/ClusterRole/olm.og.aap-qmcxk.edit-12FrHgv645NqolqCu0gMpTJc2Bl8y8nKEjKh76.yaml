@@ -1,0 +1,226 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: aap-qmcxk
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: aap
+  name: olm.og.aap-qmcxk.edit-12FrHgv645NqolqCu0gMpTJc2Bl8y8nKEjKh76
+rules:
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollermeshingresses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleworkflows
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - lightspeed.ansible.com
+  resources:
+  - ansiblelightspeeds
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollerrestores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - eda.ansible.com
+  resources:
+  - edabackups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleinstancegroups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - workflowtemplates
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - mcpserver.ansible.com
+  resources:
+  - ansiblemcpservers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - aap.ansible.com
+  resources:
+  - ansibleautomationplatformrestores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansiblejobs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - jobtemplates
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansiblecredentials
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleinventories
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - automationhub.ansible.com
+  resources:
+  - automationhubbackups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - automationhub.ansible.com
+  resources:
+  - automationhubrestores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - eda.ansible.com
+  resources:
+  - edas
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - automationhub.ansible.com
+  resources:
+  - automationhubs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - aap.ansible.com
+  resources:
+  - ansibleautomationplatformbackups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - aap.ansible.com
+  resources:
+  - ansibleautomationplatforms
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleprojects
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - eda.ansible.com
+  resources:
+  - edarestores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleschedules
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollerbackups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

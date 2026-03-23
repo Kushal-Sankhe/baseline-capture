@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: redis-master
+  namespace: dummy-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+      role: master
+      tier: backend
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.k8s.io/redis:e2e
+        livenessProbe: null
+        name: master
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

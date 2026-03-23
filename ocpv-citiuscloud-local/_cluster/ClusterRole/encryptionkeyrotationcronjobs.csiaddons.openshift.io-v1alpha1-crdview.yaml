@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-c37811b91c80633c-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: encryptionkeyrotationcronjobs.csiaddons.openshift.io-v1alpha1-crdview
+rules:
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - encryptionkeyrotationcronjobs.csiaddons.openshift.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get

@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-5ab4da77dee8c567-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: logfilemetricexporters.logging.openshift.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - logging.openshift.io
+  resources:
+  - logfilemetricexporters
+  verbs:
+  - '*'

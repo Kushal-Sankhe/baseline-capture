@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-cd83d85afcbcf51a-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: networkaddonsconfigs.networkaddonsoperator.network.kubevirt.io-v1-edit
+rules:
+- apiGroups:
+  - networkaddonsoperator.network.kubevirt.io
+  resources:
+  - networkaddonsconfigs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

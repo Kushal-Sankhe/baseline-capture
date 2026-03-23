@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-f2f47dbbaa527c86-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: nmstates.nmstate.io-v1-view
+rules:
+- apiGroups:
+  - nmstate.io
+  resources:
+  - nmstates
+  verbs:
+  - get
+  - list
+  - watch

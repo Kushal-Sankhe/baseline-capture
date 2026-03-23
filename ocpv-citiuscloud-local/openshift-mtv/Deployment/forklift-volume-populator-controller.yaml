@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: forklift-volume-populator-controller
+  namespace: openshift-mtv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: forklift
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: OVIRT_POPULATOR_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-rhv-populator-rhel8@sha256:e142b00d20cc17b8f48121e01910564e839e215b676220d0cae4a3a6892ba447
+        - name: OPENSTACK_POPULATOR_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-openstack-populator-rhel9@sha256:76a4eb560779e8e60b90badfb85d536a4d89b95ad650d472b3fd45f5b75c48c6
+        envFrom: []
+        image: registry.redhat.io/migration-toolkit-virtualization/mtv-populator-controller-rhel9@sha256:6d274c078bcbab2dbf7137b60913eed742456c94a443c14706f1edf8a6e97e92
+        livenessProbe: null
+        name: forklift-populator-controller
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: forklift-populator-controller
+      volumes: []

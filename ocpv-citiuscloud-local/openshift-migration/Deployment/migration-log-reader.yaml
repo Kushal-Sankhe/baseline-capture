@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: migration
+    app.kubernetes.io/part-of: openshift-migration
+  name: migration-log-reader
+  namespace: openshift-migration
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      logreader: mig
+  template:
+    spec:
+      containers:
+      - env:
+        - name: STERN_COLOR
+          value: always
+        - name: KSUFFIX
+          value: color
+        envFrom: []
+        image: registry.redhat.io/rhmtc/openshift-migration-log-reader-rhel8@sha256:6842dfacc793577a7356ccfe57406ba2ee0a63d53cf29895ce47a898cb2a9749
+        livenessProbe: null
+        name: color
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/cache/sa2kubeconfig
+          name: kubeconfig
+      - env:
+        - name: STERN_COLOR
+          value: never
+        - name: KSUFFIX
+          value: plain
+        envFrom: []
+        image: registry.redhat.io/rhmtc/openshift-migration-log-reader-rhel8@sha256:6842dfacc793577a7356ccfe57406ba2ee0a63d53cf29895ce47a898cb2a9749
+        livenessProbe: null
+        name: plain
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/cache/sa2kubeconfig
+          name: kubeconfig
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: migration-controller
+      volumes:
+      - emptyDir: {}
+        name: kubeconfig

@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: cis-master-scan-rs
+  namespace: openshift-compliance
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      compliance.openshift.io/scan-name: cis-master-scan
+      workload: resultserver
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/compliance/openshift-compliance-rhel8-operator@sha256:5f8566e8d351468005957d203503f6a8d04fc79b2bcf53c1ef197fa02edaa762
+        livenessProbe: null
+        name: result-server
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /reports
+          name: arfreports
+        - mountPath: /etc/pki/tls
+          name: tls
+          readOnly: true
+      initContainers: []
+      securityContext:
+        fsGroup: 1000820000
+        runAsNonRoot: true
+        runAsUser: 1000820000
+      serviceAccountName: resultserver
+      volumes:
+      - name: arfreports
+        persistentVolumeClaim:
+          claimName: cis-master-scan
+      - name: tls
+        secret:
+          defaultMode: 420
+          secretName: result-server-cert-cis-master-scan

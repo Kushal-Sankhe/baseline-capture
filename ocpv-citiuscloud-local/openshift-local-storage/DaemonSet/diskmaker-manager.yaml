@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app: diskmaker-manager
+  name: diskmaker-manager
+  namespace: openshift-local-storage
+spec:
+  selector:
+    matchLabels:
+      app: diskmaker-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: MY_NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        image: registry.redhat.io/openshift4/ose-local-storage-diskmaker-rhel9@sha256:5306e6aa51b219d20c09934a30c48a84eb5bcb9a5543cee35eacf08de9cd9943
+        livenessProbe: null
+        name: diskmaker-manager
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - mountPath: /mnt/local-storage
+          mountPropagation: HostToContainer
+          name: local-disks
+        - mountPath: /dev
+          mountPropagation: HostToContainer
+          name: device-dir
+        - mountPath: /etc/provisioner/config
+          name: provisioner-config
+          readOnly: true
+        - mountPath: /run/udev
+          mountPropagation: HostToContainer
+          name: run-udev
+      - env: []
+        image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:713984db2494024559a3aaa97c250fee019c715b7496cc6ce40391e455977098
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: metrics-serving-cert
+      securityContext: {}
+      serviceAccountName: local-storage-admin
+      volumes:
+      - hostPath:
+          path: /mnt/local-storage
+          type: ''
+        name: local-disks
+      - hostPath:
+          path: /dev
+          type: Directory
+        name: device-dir
+      - configMap:
+          defaultMode: 420
+          name: local-provisioner
+        name: provisioner-config
+      - hostPath:
+          path: /run/udev
+          type: ''
+        name: run-udev
+      - name: metrics-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: diskmaker-metric-serving-cert

@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-cef7fd350e60b535-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: communities.metallb.io-v1beta1-edit
+rules:
+- apiGroups:
+  - metallb.io
+  resources:
+  - communities
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

@@ -1,0 +1,30 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: local-storage-operator.v4.19.0-202602262001
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-local-storage
+    olm.permissions.hash: bbgnhV9Xncsqd1rXvtGDeUkHo3lusZDslZqdyH
+    operators.coreos.com/local-storage-operator.openshift-local-storage: ''
+  name: local-storage-operator.v-6WTsWBKeCFEsf4HJE72ZqQQONJ75RF4K7clC9v
+  namespace: openshift-local-storage
+rules:
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumes
+  - localvolumes/status
+  - localvolumesets
+  - localvolumesets/status
+  - localvolumediscoveries
+  - localvolumediscoveries/status
+  - localvolumediscoveryresults
+  - localvolumediscoveryresults/status
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update

@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels: {}
+  name: user-settings-bf98695a-dac0-456d-8af8-7d8d62a956a3-role
+  namespace: openshift-console-user-settings
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - user-settings-bf98695a-dac0-456d-8af8-7d8d62a956a3
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - patch
+  - update
+  - watch

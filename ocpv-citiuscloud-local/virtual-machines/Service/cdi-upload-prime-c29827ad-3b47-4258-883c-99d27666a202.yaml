@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: containerized-data-importer
+    app.kubernetes.io/component: storage
+    app.kubernetes.io/managed-by: cdi-controller
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.15
+    cdi.kubevirt.io: cdi-upload-server
+  name: cdi-upload-prime-c29827ad-3b47-4258-883c-99d27666a202
+  namespace: virtual-machines
+spec:
+  ports:
+  - port: 443
+    protocol: TCP
+    targetPort: 8443
+  selector:
+    service: cdi-upload-prime-c29827ad-3b47-4258-883c-99d27666a202
+  type: ClusterIP

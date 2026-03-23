@@ -1,0 +1,43 @@
+apiVersion: v1
+data:
+  iptables-alerter.sh: "#!/bin/bash\n\nset -euo pipefail\n\nfunction crictl {\n  \
+    \  chroot /host /bin/crictl \"$@\"\n}\nfunction ip {\n    chroot /host /sbin/ip\
+    \ \"$@\"\n}\n\nwhile :; do\n    date\n    # Iterate over local pods\n    for id\
+    \ in $(crictl pods -q); do\n        # Inspect the pod\n        read pod_namespace\
+    \ pod_name pod_uid netns netns_path <<<$(crictl inspectp -o go-template --template\
+    \ '{{.status.metadata.namespace}} {{.status.metadata.name}} {{.status.metadata.uid}}\
+    \ {{.status.linux.namespaces.options.network}} {{range .info.runtimeSpec.linux.namespaces\
+    \ }}{{if eq .type \"network\"}}{{.path}}{{end}}{{end}}' ${id}  2>/dev/null ||\
+    \ true )\n\n        # Check that it's a pod-network pod. (This also catches \"\
+    crictl errored out\".)\n        if [[ \"${netns}\" != \"POD\" ]]; then\n     \
+    \       continue\n        fi\n        if [[ ! \"${netns_path}\" =~ ^/var/run/netns/\
+    \ ]]; then\n            continue\n        fi\n        netns=$(basename \"${netns_path}\"\
+    )\n\n        # Set iptables_output to the first iptables rule in the pod's network\n\
+    \        # namespace, if any. (We use `awk` here rather than `grep` intentionally\n\
+    \        # to avoid awkwardness with grep's exit status on no match.)\n      \
+    \  iptables_output=$(\n            (ip netns exec \"${netns}\" iptables-save ||\
+    \ true;\n             ip netns exec \"${netns}\" ip6tables-save || true) 2>/dev/null\
+    \ | \\\n            awk '/^-A/ {print; exit}'\n        )\n        if [[ -z \"\
+    ${iptables_output}\" ]]; then\n            continue\n        fi\n\n        # Check\
+    \ if we already logged an event for it\n        events=$(kubectl get events -n\
+    \ \"${pod_namespace}\" -l pod-uid=\"${pod_uid}\" 2>/dev/null)\n        if [[ -n\
+    \ \"${events}\" ]]; then\n            echo \"Skipping pod ${pod_namespace}/${pod_name}\
+    \ which we already logged an event for.\"\n            continue\n        fi\n\n\
+    \        echo \"Logging event for ${pod_namespace}/${pod_name} which has iptables\
+    \ rules\"\n\n        # eg \"2023-10-19T15:45:10.353846Z\"\n        event_time=$(date\
+    \ -u +%FT%T.%6NZ)\n\n        kubectl create -f - <<EOF\napiVersion: events.k8s.io/v1\n\
+    kind: Event\nmetadata:\n  namespace: ${pod_namespace}\n  generateName: iptables-alert-\n\
+    \  labels:\n    pod-uid: ${pod_uid}\nregarding:\n  apiVersion: v1\n  kind: Pod\n\
+    \  namespace: ${pod_namespace}\n  name: ${pod_name}\n  uid: ${pod_uid}\nreportingController:\
+    \ openshift.io/iptables-deprecation-alerter\nreportingInstance: ${ALERTER_POD_NAME}\n\
+    action: IPTablesUsageObserved\nreason: IPTablesUsageObserved\ntype: Normal\nnote:\
+    \ |\n  This pod appears to have created one or more iptables rules. IPTables is\n\
+    \  deprecated and will no longer be available in RHEL 10 and later. You should\n\
+    \  consider migrating to another API such as nftables or eBPF. See also\n  https://access.redhat.com/solutions/6739041\n\
+    \n  Example iptables rule seen in this pod:\n  ${iptables_output}\neventTime:\
+    \ ${event_time}\nEOF\n    done\n\n    echo \"\"\n    sleep 3600\ndone"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: iptables-alerter-script
+  namespace: openshift-network-operator

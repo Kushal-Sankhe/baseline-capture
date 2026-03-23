@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-16c9ab043310af9d-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: grafanas.grafana.integreatly.org-v1beta1-edit
+rules:
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanas
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

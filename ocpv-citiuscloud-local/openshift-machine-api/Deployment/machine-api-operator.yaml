@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    k8s-app: machine-api-operator
+  name: machine-api-operator
+  namespace: openshift-machine-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      k8s-app: machine-api-operator
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/kube-rbac-proxy
+          name: config
+        - mountPath: /etc/tls/private
+          name: machine-api-operator-tls
+      - env:
+        - name: RELEASE_VERSION
+          value: 4.19.10
+        - name: COMPONENT_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: METRICS_PORT
+          value: '8080'
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:80be032781ef90725a36825aa586386623b0f4d39a4ed3482c56e8aca937c44d
+        livenessProbe: null
+        name: machine-api-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/machine-api-operator-config/images
+          name: images
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: machine-api-operator
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: kube-rbac-proxy
+        name: config
+      - configMap:
+          defaultMode: 420
+          name: machine-api-operator-images
+        name: images
+      - name: machine-api-operator-tls
+        secret:
+          defaultMode: 420
+          secretName: machine-api-operator-tls

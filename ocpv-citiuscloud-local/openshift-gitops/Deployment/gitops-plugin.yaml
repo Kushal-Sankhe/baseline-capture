@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: gitops-plugin
+    app.kubernetes.io/component: gitops-plugin
+    app.kubernetes.io/instance: gitops-plugin
+    app.kubernetes.io/part-of: gitops-plugin
+    app.kubernetes.io/runtime-namespace: openshift-gitops
+  name: gitops-plugin
+  namespace: openshift-gitops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gitops-plugin
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/openshift-gitops-1/console-plugin-rhel8@sha256:0aa762b856fdcb4d0582ce18109454e7d5a085daa2b94cb12410640506f51e30
+        livenessProbe: null
+        name: gitops-plugin
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 250m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/httpd-ssl/certs/tls.crt
+          name: console-serving-cert
+          readOnly: true
+          subPath: tls.crt
+        - mountPath: /etc/httpd-ssl/private/tls.key
+          name: console-serving-cert
+          readOnly: true
+          subPath: tls.key
+        - mountPath: /etc/httpd-cfg/httpd.conf
+          name: httpd-cfg
+          readOnly: true
+          subPath: httpd.conf
+      initContainers: []
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: default
+      volumes:
+      - name: console-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: console-serving-cert
+      - configMap:
+          defaultMode: 420
+          name: httpd-cfg
+        name: httpd-cfg

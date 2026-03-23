@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    olm.deployment-spec-hash: 1yS8t6XxlyWWKUcUlZu2Akq99NSnbYG6USY1o4
+    olm.managed: 'true'
+    olm.owner: quay-operator.v3.15.3
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-operators
+    operators.coreos.com/quay-operator.openshift-operators: ''
+  name: quay-operator.v3.15.3
+  namespace: openshift-operators
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: quay-operator-alm-owned
+  template:
+    spec:
+      containers:
+      - env:
+        - name: MY_POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: MY_POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: QUAY_VERSION
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['quay-version']
+        - name: QUAY_DEFAULT_BRANDING
+          value: redhat
+        - name: RELATED_IMAGE_COMPONENT_QUAY
+          value: registry.redhat.io/quay/quay-rhel8@sha256:231b47cf9ce09735aab94e9aeed3531be9f3e88f2573cf4769fd7064e00e01a5
+        - name: RELATED_IMAGE_COMPONENT_CLAIR
+          value: registry.redhat.io/quay/clair-rhel8@sha256:c3be67cffa7ad4aaacff6f1d5198ea46f966867d3ac0de15e53d3faba5c929a3
+        - name: RELATED_IMAGE_COMPONENT_BUILDER
+          value: registry.redhat.io/quay/quay-builder-rhel8@sha256:d85faf2b0a3a7adecc68470d7ec45b13ee565de0e392cb6cb235a90a2208f1dd
+        - name: RELATED_IMAGE_COMPONENT_BUILDER_QEMU
+          value: registry.redhat.io/quay/quay-builder-qemu-rhcos-rhel8@sha256:0e7a17ecf967ea11e2431f93fea8fee5b8d422ebf425bf1953cb1763cb9c8b24
+        - name: RELATED_IMAGE_COMPONENT_POSTGRES
+          value: registry.redhat.io/rhel8/postgresql-13@sha256:0f063f8096ae6f0c74efb85988f2a63a6d83736d12065d0a7c560eb2081b754e
+        - name: RELATED_IMAGE_COMPONENT_POSTGRES_PREVIOUS
+          value: registry.redhat.io/rhel8/postgresql-10@sha256:0b9dcbac4969cc755505ee152369f23ac891a0e4030e9e2519cae25e32416500
+        - name: RELATED_IMAGE_COMPONENT_CLAIRPOSTGRES
+          value: registry.redhat.io/rhel8/postgresql-15@sha256:9790ea7c445759dcf7a81061948b355aab849f72b2a74f098d3c946dcaeed830
+        - name: RELATED_IMAGE_COMPONENT_CLAIRPOSTGRES_PREVIOUS
+          value: registry.redhat.io/rhel8/postgresql-13@sha256:3e3e87ba0081e6f2d00b7a0f44f1b7fe6465c3c8176503c5f967237a949fd9d7
+        - name: RELATED_IMAGE_COMPONENT_REDIS
+          value: registry.redhat.io/rhel8/redis-6@sha256:4296656185f16dabd5163d41854aa51f4b074d74ce50f3e38d35fc7dc4513def
+        - name: OPERATOR_CONDITION_NAME
+          value: quay-operator.v3.15.3
+        envFrom: []
+        image: registry.redhat.io/quay/quay-operator-rhel8@sha256:c316c8a2c356d97c70e865974ac491b33cd79c142dbd31367c67783d39cdfcf2
+        livenessProbe: null
+        name: quay-operator
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: quay-operator
+      volumes: []

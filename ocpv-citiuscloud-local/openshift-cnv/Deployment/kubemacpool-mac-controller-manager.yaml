@@ -1,0 +1,108 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: network
+    app.kubernetes.io/managed-by: cnao-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    control-plane: mac-controller-manager
+    controller-tools.k8s.io: '1.0'
+    networkaddonsoperator.network.kubevirt.io/version: sha256_494e6565dd0a0f9458dd89979206f9862c06ddb6646dc1c840d7df32
+    prometheus.cnao.io: 'true'
+  name: kubemacpool-mac-controller-manager
+  namespace: openshift-cnv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: mac-controller-manager
+      controller-tools.k8s.io: '1.0'
+  template:
+    spec:
+      containers:
+      - env:
+        - name: TLS_MIN_VERSION
+          value: '1.2'
+        - name: TLS_CIPHERS
+          value: TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,ECDHE-ECDSA-AES128-GCM-SHA256,ECDHE-RSA-AES128-GCM-SHA256,ECDHE-ECDSA-AES256-GCM-SHA384,ECDHE-RSA-AES256-GCM-SHA384,ECDHE-ECDSA-CHACHA20-POLY1305,ECDHE-RSA-CHACHA20-POLY1305,DHE-RSA-AES128-GCM-SHA256,DHE-RSA-AES256-GCM-SHA384
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: RANGE_START
+          valueFrom:
+            configMapKeyRef:
+              key: RANGE_START
+              name: kubemacpool-mac-range-config
+        - name: RANGE_END
+          valueFrom:
+            configMapKeyRef:
+              key: RANGE_END
+              name: kubemacpool-mac-range-config
+        - name: KUBEVIRT_CLIENT_GO_SCHEME_REGISTRATION_VERSION
+          value: v1
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/kubemacpool-rhel9@sha256:d1dba1c36f4ff991e9b4b93d8c85690937e428e88ff3bf512399f909f1210a93
+        livenessProbe: null
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            httpHeaders:
+            - name: Content-Type
+              value: application/json
+            path: /readyz
+            port: webhook-server
+            scheme: HTTPS
+          initialDelaySeconds: 10
+          periodSeconds: 180
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /tmp/k8s-webhook-server/serving-certs/
+          name: tls-key-pair
+          readOnly: true
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:a691d38c52833dfc5074330010cffa046ae1c1e81f7229dd759d5e1c6c3be0a5
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: kubemacpool-sa
+      volumes:
+      - name: tls-key-pair
+        secret:
+          defaultMode: 420
+          secretName: kubemacpool-service

@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-d32acb4252badada-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: ocsinitializations.ocs.openshift.io-v1-edit
+rules:
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - ocsinitializations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

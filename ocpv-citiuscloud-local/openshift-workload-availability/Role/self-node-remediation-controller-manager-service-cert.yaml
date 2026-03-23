@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/self-node-remediation.openshift-workload-availability: ''
+  name: self-node-remediation-controller-manager-service-cert
+  namespace: openshift-workload-availability
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - self-node-remediation-controller-manager-service-cert
+  resources:
+  - secrets
+  verbs:
+  - get

@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: compute
+    app.kubernetes.io/managed-by: virt-operator
+    app.kubernetes.io/name: virt-controller
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    kubevirt.io: virt-controller
+  name: virt-controller
+  namespace: openshift-cnv
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      kubevirt.io: virt-controller
+  template:
+    spec:
+      containers:
+      - env:
+        - name: SIDECAR_SHIM_IMAGE
+          value: registry.redhat.io/container-native-virtualization/sidecar-shim-rhel9@sha256:1fd92420d1791692bdd19b4739efb66f8811e7b2869c2bbdb55f1e340236acab
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/virt-controller-rhel9@sha256:0695ffbdd3f319a3f0b0789719e2d66d86b3da6ff0fc5cd755f2032eba84edba
+        livenessProbe:
+          failureThreshold: 8
+          httpGet:
+            path: /healthz
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 10
+        name: virt-controller
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /leader
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 10
+        resources:
+          requests:
+            cpu: 10m
+            memory: 275Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/virt-controller/certificates
+          name: kubevirt-controller-certs
+          readOnly: true
+        - mountPath: /etc/virt-controller/exportca
+          name: kubevirt-export-ca
+          readOnly: true
+        - mountPath: /profile-data
+          name: profile-data
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: kubevirt-controller
+      volumes:
+      - name: kubevirt-controller-certs
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: kubevirt-controller-certs
+      - name: kubevirt-export-ca
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: kubevirt-export-ca
+      - emptyDir: {}
+        name: profile-data

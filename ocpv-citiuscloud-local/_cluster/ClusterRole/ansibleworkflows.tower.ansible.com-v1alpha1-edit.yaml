@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-26cb8c92aa8d86a0-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: ansibleworkflows.tower.ansible.com-v1alpha1-edit
+rules:
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleworkflows
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

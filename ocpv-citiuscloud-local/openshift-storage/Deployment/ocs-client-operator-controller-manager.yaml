@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: ocs-client-operator
+    control-plane: controller-manager
+    olm.deployment-spec-hash: 6BESUqLeH3XhJOovFX9zhqIl9QLhieb1BWX3HH
+    olm.managed: 'true'
+    olm.owner: ocs-client-operator.v4.19.5-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    operators.coreos.com/ocs-client-operator.openshift-storage: ''
+  name: ocs-client-operator-controller-manager
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ocs-client-operator
+      control-plane: controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: OPERATOR_POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: STATUS_REPORTER_IMAGE
+          value: registry.redhat.io/odf4/ocs-client-rhel9-operator@sha256:fcdc3f318fc6b606d8364cbd1e7cd7c00c5d3e330896518d77aa87063a533135
+        - name: OPERATOR_CONDITION_NAME
+          value: ocs-client-operator.v4.19.5-rhodf
+        envFrom: []
+        image: registry.redhat.io/odf4/ocs-client-rhel9-operator@sha256:fcdc3f318fc6b606d8364cbd1e7cd7c00c5d3e330896518d77aa87063a533135
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 10m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: webhook-cert-secret
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: ocs-client-operator-controller-manager
+      volumes:
+      - name: webhook-cert-secret
+        secret:
+          defaultMode: 420
+          secretName: webhook-cert-secret

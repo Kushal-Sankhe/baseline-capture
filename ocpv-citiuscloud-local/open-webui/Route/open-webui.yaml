@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels: {}
+  name: open-webui
+  namespace: open-webui
+spec:
+  host: open-webui-open-webui.apps.ocpv.citiuscloud.local
+  port: {}
+  tls:
+    termination: edge
+  to:
+    kind: Service
+    name: open-webui
+    weight: 100

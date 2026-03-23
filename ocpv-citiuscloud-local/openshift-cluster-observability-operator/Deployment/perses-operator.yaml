@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/name: perses-operator
+    app.kubernetes.io/part-of: observability-operator
+    olm.deployment-spec-hash: 4xrqxhRfc3ryemjbxrRf9Clmjd1a9rg4JFICYT
+    olm.managed: 'true'
+    olm.owner: cluster-observability-operator.v1.4.0
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cluster-observability-operator
+    operators.coreos.com/cluster-observability-operator.openshift-cluster-observability: ''
+  name: perses-operator
+  namespace: openshift-cluster-observability-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/name: perses-operator
+      app.kubernetes.io/part-of: observability-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_CONDITION_NAME
+          value: cluster-observability-operator.v1.4.0
+        envFrom: []
+        image: registry.redhat.io/cluster-observability-operator/perses-rhel9-operator@sha256:f78b160ba3b815f53d6a72425f3f3a9d7946795177bd68c7c614fa84f97be630
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: perses-operator
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /ca
+          name: openshift-service-ca
+          readOnly: true
+        - mountPath: /apiserver.local.config/certificates
+          name: apiservice-cert
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: webhook-cert
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: perses-operator
+      volumes:
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: service-ca.crt
+            path: service-ca.crt
+          name: openshift-service-ca.crt
+          optional: true
+        name: openshift-service-ca
+      - name: apiservice-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: apiserver.crt
+          - key: tls.key
+            path: apiserver.key
+          secretName: perses-operator-service-cert
+      - name: webhook-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: perses-operator-service-cert

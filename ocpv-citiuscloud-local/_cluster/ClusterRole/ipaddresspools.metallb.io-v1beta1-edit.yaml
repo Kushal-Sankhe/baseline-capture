@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a0c8ea02c159f971-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: ipaddresspools.metallb.io-v1beta1-edit
+rules:
+- apiGroups:
+  - metallb.io
+  resources:
+  - ipaddresspools
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

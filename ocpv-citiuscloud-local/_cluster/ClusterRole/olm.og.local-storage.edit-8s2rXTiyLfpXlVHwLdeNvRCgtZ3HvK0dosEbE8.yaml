@@ -1,0 +1,46 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: local-storage
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-local-storage
+  name: olm.og.local-storage.edit-8s2rXTiyLfpXlVHwLdeNvRCgtZ3HvK0dosEbE8
+rules:
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumes
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumediscoveryresults
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumediscoveries
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumesets
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

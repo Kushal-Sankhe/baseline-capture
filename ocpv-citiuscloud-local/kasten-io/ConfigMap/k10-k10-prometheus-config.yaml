@@ -1,0 +1,30 @@
+apiVersion: v1
+data:
+  prometheus.yml: "global:\n  scrape_interval: \"1m\"\n  scrape_timeout: \"10s\"\n\
+    \  evaluation_interval: \"1m\"\n  external_labels:\n    cluster_uid: b374aaf1-edb5-4a2f-ab1c-330ab1757d4d\n\
+    \    \nscrape_configs:\n  - job_name: httpServiceDiscovery\n    http_sd_configs:\n\
+    \      - url: http://metering-svc.kasten-io.svc:8000/v0/listScrapeTargets\n  -\
+    \ job_name: pushAggregator\n    honor_timestamps: true\n    metrics_path: /v0/push-metric-agg/metrics\n\
+    \    static_configs:\n      - targets:\n          - metering-svc.kasten-io.svc:8000\n\
+    \  - job_name: prometheus\n    metrics_path: /k10/prometheus/metrics\n    static_configs:\n\
+    \      - targets:\n          - \"localhost:9090\"\n        labels:\n         \
+    \ app: prometheus\n          component: server\n  - job_name: k10-pods\n    scheme:\
+    \ http\n    metrics_path: /metrics\n    kubernetes_sd_configs:\n      - role:\
+    \ pod\n        namespaces:\n          own_namespace: true\n        selectors:\n\
+    \          - role: pod\n            label: \"component=executor\"\n    relabel_configs:\n\
+    \      - action: labelmap\n        regex: __meta_kubernetes_pod_label_(.+)\n \
+    \     - source_labels: [__meta_kubernetes_pod_container_port_number]\n       \
+    \ action: keep\n        regex: 8\\d{3}\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: k10-k10-prometheus-config
+  namespace: kasten-io

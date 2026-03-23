@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-e747f47a3d40451d-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: podmonitors.monitoring.rhobs-v1-view
+rules:
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - podmonitors
+  verbs:
+  - get
+  - list
+  - watch

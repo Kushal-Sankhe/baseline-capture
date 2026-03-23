@@ -1,0 +1,21 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels: {}
+  name: console-extensions-reader
+rules:
+- apiGroups:
+  - console.openshift.io
+  resources:
+  - consoleclidownloads
+  - consoleexternalloglinks
+  - consolelinks
+  - consolenotifications
+  - consoleplugins
+  - consolequickstarts
+  - consolesamples
+  - consoleyamlsamples
+  verbs:
+  - get
+  - list
+  - watch

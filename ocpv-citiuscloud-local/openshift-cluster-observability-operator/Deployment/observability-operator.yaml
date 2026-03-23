@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: operator
+    app.kubernetes.io/name: observability-operator
+    app.kubernetes.io/version: 1.4.0
+    olm.deployment-spec-hash: 552oenE8b1dcXdWalJrxL3RV2AimOUK6ii6ps1
+    olm.managed: 'true'
+    olm.owner: cluster-observability-operator.v1.4.0
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cluster-observability-operator
+    operators.coreos.com/cluster-observability-operator.openshift-cluster-observability: ''
+  name: observability-operator
+  namespace: openshift-cluster-observability-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: operator
+      app.kubernetes.io/name: observability-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: RELATED_IMAGE_ALERTMANAGER
+          value: registry.redhat.io/cluster-observability-operator/alertmanager-rhel9@sha256:2c134b5f108734069cd37d566c1a9f56c050cf9d209248863b09023dddb50874
+        - name: RELATED_IMAGE_PROMETHEUS
+          value: registry.redhat.io/cluster-observability-operator/prometheus-rhel9@sha256:cf7bcbc6648378b2d34252493fdfc4186d83f518a7e79106a86ea263e0630a0e
+        - name: RELATED_IMAGE_THANOS
+          value: registry.redhat.io/cluster-observability-operator/thanos-rhel9@sha256:a000d7ec7fb2cf2ff80d0259926fe685d72bcb3b791e0a012b5b99fd76dd0af9
+        - name: RELATED_IMAGE_PERSES
+          value: registry.redhat.io/cluster-observability-operator/perses-rhel9@sha256:19b297eac0249f7375b5df7b936a7e17055e5dd1c17cccd0229b096482687c36
+        - name: RELATED_IMAGE_CONSOLE_DASHBOARDS_PLUGIN
+          value: registry.redhat.io/cluster-observability-operator/dashboards-console-plugin-rhel9@sha256:63b6c888008f54d9e0386854279de7d424a92dbe3755b2eeeef837b917b2fab3
+        - name: RELATED_IMAGE_CONSOLE_DISTRIBUTED_TRACING_PLUGIN
+          value: registry.redhat.io/cluster-observability-operator/distributed-tracing-console-plugin-rhel9@sha256:bf1470d2009e93b09f56450109662d7e9a9c2d916f6a861126e6e31f922f4e3d
+        - name: RELATED_IMAGE_CONSOLE_DISTRIBUTED_TRACING_PLUGIN_PF5
+          value: registry.redhat.io/cluster-observability-operator/distributed-tracing-console-plugin-pf5-rhel9@sha256:c5d7741cb89b1188ae79b99aaa3486bdb1206b2ee3a271a5b03c059b801248e5
+        - name: RELATED_IMAGE_CONSOLE_DISTRIBUTED_TRACING_PLUGIN_PF4
+          value: registry.redhat.io/cluster-observability-operator/distributed-tracing-console-plugin-pf4-rhel9@sha256:5e1f9a0b80f46a25be4b4648fc80a65f861fe2a7d98e22b4d235d1bde23d9bc8
+        - name: RELATED_IMAGE_CONSOLE_LOGGING_PLUGIN
+          value: registry.redhat.io/cluster-observability-operator/logging-console-plugin-rhel9@sha256:04a31bfdfe3a219c839a474ebdbadd6a617cbc11a6775c5516699096fccde14f
+        - name: RELATED_IMAGE_CONSOLE_LOGGING_PLUGIN_PF4
+          value: registry.redhat.io/cluster-observability-operator/logging-console-plugin-pf4-rhel9@sha256:59ace1318b3f490c4767f7fe117f8c762d2b75706374fc3fe03b9d30b6583268
+        - name: RELATED_IMAGE_CONSOLE_TROUBLESHOOTING_PANEL_PLUGIN
+          value: registry.redhat.io/cluster-observability-operator/troubleshooting-panel-console-plugin-rhel9@sha256:019272ef6ebce38473cdb8e15c385ee48e9cbe55c79f093f52a328865c5b183f
+        - name: RELATED_IMAGE_CONSOLE_MONITORING_PLUGIN
+          value: registry.redhat.io/cluster-observability-operator/monitoring-console-plugin-rhel9@sha256:ba7bf04f91dfed3f98e4a3c18bb1050e07148abdd77a8dd644d4d81d383120bc
+        - name: RELATED_IMAGE_CONSOLE_MONITORING_PLUGIN_PF5
+          value: registry.redhat.io/cluster-observability-operator/monitoring-console-plugin-pf5-rhel9@sha256:2569ee7a9d1a24982f6d0f97b3b5d5f0b8bb8a06c9b997ce4ad5dc064cbeac2d
+        - name: RELATED_IMAGE_KORREL8R
+          value: registry.redhat.io/cluster-observability-operator/korrel8r-rhel9@sha256:cf9770534b12bf038583279872581a1d59f4414aae41296c73f11e4797b45058
+        - name: RELATED_IMAGE_CLUSTER_HEALTH_ANALYZER
+          value: registry.redhat.io/cluster-observability-operator/cluster-health-analyzer-rhel9@sha256:55f0981352d155a2503cfd35e0adf9f78913b327df79d68527ab670583f3d06b
+        - name: OPERATOR_CONDITION_NAME
+          value: cluster-observability-operator.v1.4.0
+        envFrom: []
+        image: registry.redhat.io/cluster-observability-operator/cluster-observability-rhel9-operator@sha256:29ffc7689432fad53f18d3e12a1b335b69d49dbdcb7d8b4a77078bc7f79f941f
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: operator
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 400m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: observability-operator-tls
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: observability-operator-sa
+      volumes:
+      - name: observability-operator-tls
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: observability-operator-tls

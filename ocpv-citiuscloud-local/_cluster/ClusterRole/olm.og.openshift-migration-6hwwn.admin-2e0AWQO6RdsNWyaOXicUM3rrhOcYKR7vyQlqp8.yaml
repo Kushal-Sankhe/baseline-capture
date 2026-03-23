@@ -1,0 +1,202 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-migration-6hwwn
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-migration
+  name: olm.og.openshift-migration-6hwwn.admin-2e0AWQO6RdsNWyaOXicUM3rrhOcYKR7vyQlqp8
+rules:
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - migmigrations
+  verbs:
+  - '*'
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - mighooks
+  verbs:
+  - '*'
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - dataprotectionapplications
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - backuprepositories
+  verbs:
+  - '*'
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - migrationcontrollers
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - podvolumerestores
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - downloadrequests
+  verbs:
+  - '*'
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - migclusters
+  verbs:
+  - '*'
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - directvolumemigrationprogresses
+  verbs:
+  - '*'
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - cloudstorages
+  verbs:
+  - '*'
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadminbackupstoragelocationrequests
+  verbs:
+  - '*'
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadminrestores
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - datauploads
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - serverstatusrequests
+  verbs:
+  - '*'
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - migplans
+  verbs:
+  - '*'
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadmindownloadrequests
+  verbs:
+  - '*'
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - miganalytics
+  verbs:
+  - '*'
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - directimagemigrations
+  verbs:
+  - '*'
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - dataprotectiontests
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - podvolumebackups
+  verbs:
+  - '*'
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - migstorages
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - datadownloads
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - deletebackuprequests
+  verbs:
+  - '*'
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - directimagestreammigrations
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - backups
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - schedules
+  verbs:
+  - '*'
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadminbackupstoragelocations
+  verbs:
+  - '*'
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadminbackups
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - backupstoragelocations
+  verbs:
+  - '*'
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - directvolumemigrations
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - volumesnapshotlocations
+  verbs:
+  - '*'
+- apiGroups:
+  - velero.io
+  resources:
+  - restores
+  verbs:
+  - '*'

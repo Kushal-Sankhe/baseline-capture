@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels: {}
+  name: openshift-frr-k8s
+  namespace: openshift-frr-k8s
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: openshift-frr-k8s
+subjects:
+- kind: ServiceAccount
+  name: frr-k8s-daemon
+  namespace: openshift-frr-k8s

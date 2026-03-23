@@ -1,0 +1,7 @@
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  labels: {}
+  name: localhost-recovery-client
+  namespace: openshift-kube-scheduler

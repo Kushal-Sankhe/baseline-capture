@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels: {}
+  name: user-settings-7dfd5f99-3312-4851-bd13-e953e4285c48-rolebinding
+  namespace: openshift-console-user-settings
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: user-settings-7dfd5f99-3312-4851-bd13-e953e4285c48-role
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: User
+  name: pradnya

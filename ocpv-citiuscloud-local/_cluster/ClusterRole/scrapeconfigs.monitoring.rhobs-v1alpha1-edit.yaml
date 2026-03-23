@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-822b9a76c805b891-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: scrapeconfigs.monitoring.rhobs-v1alpha1-edit
+rules:
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - scrapeconfigs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

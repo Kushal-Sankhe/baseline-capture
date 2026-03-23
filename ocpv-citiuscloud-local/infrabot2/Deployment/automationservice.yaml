@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: automationservice
+  name: automationservice
+  namespace: infrabot2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: automationservice
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: citiusdockerpro/automationservice:3.3.155
+        livenessProbe: null
+        name: automationservice
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    control-plane: controller-manager
+    olm.deployment-spec-hash: 522bOCZPIPYfCiwL30DIXcfHNqDA1YK2ALf2E8
+    olm.managed: 'true'
+    olm.owner: aap-operator.v2.6.0-0.1772556720
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: aap
+    operators.coreos.com/ansible-automation-platform-operator.aap: ''
+  name: resource-operator-controller-manager
+  namespace: aap
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_CONDITION_NAME
+          value: aap-operator.v2.6.0-0.1772556720
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9:v4.18@sha256:784c4667a867abdbec6d31a4bbde52676a0f37f8e448eaae37568a46fcdeace7
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '1'
+            memory: 512Mi
+          requests:
+            cpu: 5m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+        startupProbe: null
+        volumeMounts: []
+      - env:
+        - name: ANSIBLE_GATHERING
+          value: explicit
+        - name: ANSIBLE_DEBUG_LOGS
+          value: 'false'
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: RELATED_IMAGE_ANSIBLE_JOB_RUNNER_IMAGE
+          value: registry.redhat.io/ansible-automation-platform-26/platform-resource-runner-rhel9@sha256:7fccd1a2b43c12e47d4e79c50818709ddba738b8041981a6555ed7d711784419
+        - name: OPERATOR_CONDITION_NAME
+          value: aap-operator.v2.6.0-0.1772556720
+        envFrom: []
+        image: registry.redhat.io/ansible-automation-platform-26/platform-resource-rhel9-operator@sha256:c4ec92d7cd476567211d2b4f9a3a791ec1bc30ed5738a2a80ab2fc84085c9c5b
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 6789
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: platform-resource-manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 6789
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: '1'
+            memory: 2Gi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: resource-operator-controller-manager
+      volumes: []

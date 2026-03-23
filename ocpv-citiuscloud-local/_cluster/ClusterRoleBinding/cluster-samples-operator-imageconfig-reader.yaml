@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels: {}
+  name: cluster-samples-operator-imageconfig-reader
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-samples-operator-imageconfig-reader
+subjects:
+- kind: ServiceAccount
+  name: cluster-samples-operator
+  namespace: openshift-cluster-samples-operator

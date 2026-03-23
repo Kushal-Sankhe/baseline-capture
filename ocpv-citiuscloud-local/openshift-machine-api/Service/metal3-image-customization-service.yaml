@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels: {}
+  name: metal3-image-customization-service
+  namespace: openshift-machine-api
+spec:
+  ports:
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: 8084
+  selector:
+    baremetal.openshift.io/cluster-baremetal-operator: metal3-image-customization-service
+  type: ClusterIP

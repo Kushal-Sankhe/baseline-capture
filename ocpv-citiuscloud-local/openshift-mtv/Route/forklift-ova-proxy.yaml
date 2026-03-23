@@ -1,0 +1,19 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels:
+    app: forklift
+    service: forklift-ova-proxy
+    subapp: ova-proxy
+  name: forklift-ova-proxy
+  namespace: openshift-mtv
+spec:
+  host: forklift-ova-proxy-openshift-mtv.apps.ocpv.citiuscloud.local
+  port: {}
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: reencrypt
+  to:
+    kind: Service
+    name: forklift-ova-proxy
+    weight: 100

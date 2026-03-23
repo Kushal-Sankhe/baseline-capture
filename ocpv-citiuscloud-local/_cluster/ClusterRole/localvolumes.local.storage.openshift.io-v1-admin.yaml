@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-2fb343305a725ca1-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: localvolumes.local.storage.openshift.io-v1-admin
+rules:
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumes
+  verbs:
+  - '*'

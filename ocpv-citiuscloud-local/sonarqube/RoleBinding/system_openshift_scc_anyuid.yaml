@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels: {}
+  name: system:openshift:scc:anyuid
+  namespace: sonarqube
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:openshift:scc:anyuid
+subjects:
+- kind: ServiceAccount
+  name: sonarqube-sonarqube
+  namespace: sonarqube
+- kind: ServiceAccount
+  name: default
+  namespace: sonarqube
+- kind: ServiceAccount
+  name: sonarqube-postgresql
+  namespace: sonarqube

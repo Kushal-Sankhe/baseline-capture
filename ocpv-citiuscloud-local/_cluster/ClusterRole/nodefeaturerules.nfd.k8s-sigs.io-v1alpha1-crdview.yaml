@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-ac6996ee0377e08c-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: nodefeaturerules.nfd.k8s-sigs.io-v1alpha1-crdview
+rules:
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - nodefeaturerules.nfd.k8s-sigs.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get

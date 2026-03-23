@@ -1,0 +1,137 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: network
+    app.kubernetes.io/managed-by: olm
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    olm.deployment-spec-hash: b5z9oQLqiXwccJgGfE3LmnTTpkwgZRd6wZCtIH
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-operator.v4.19.18
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cnv
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: cluster-network-addons-operator
+  namespace: openshift-cnv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: cluster-network-addons-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: MULTUS_IMAGE
+          value: NOT_AVAILABLE
+        - name: MULTUS_DYNAMIC_NETWORKS_CONTROLLER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/multus-dynamic-networks-rhel9@sha256:7c03720902054c8fc8be5769bba28df3059a57a3db914cd78e6fd5afb43e96d6
+        - name: LINUX_BRIDGE_IMAGE
+          value: registry.redhat.io/container-native-virtualization/cnv-containernetworking-plugins-rhel9@sha256:1c730d4ad7e05e9405baa9721115f5bf77494a43c79d96a0b0429ced54009f33
+        - name: LINUX_BRIDGE_MARKER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/bridge-marker-rhel9@sha256:08308aa28219d283af52e8afc940f7fbbcb098c207538a8224249913aa0d525f
+        - name: OVS_CNI_IMAGE
+          value: registry.redhat.io/container-native-virtualization/ovs-cni-plugin-rhel9@sha256:6618607421e82e779e69b979e1d2d806f222afe84c67746f5bd7df4dd5e3e09d
+        - name: KUBEMACPOOL_IMAGE
+          value: registry.redhat.io/container-native-virtualization/kubemacpool-rhel9@sha256:d1dba1c36f4ff991e9b4b93d8c85690937e428e88ff3bf512399f909f1210a93
+        - name: MACVTAP_CNI_IMAGE
+          value: NOT_AVAILABLE
+        - name: KUBE_RBAC_PROXY_IMAGE
+          value: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:a691d38c52833dfc5074330010cffa046ae1c1e81f7229dd759d5e1c6c3be0a5
+        - name: KUBE_SECONDARY_DNS_IMAGE
+          value: registry.redhat.io/container-native-virtualization/kubesecondarydns-rhel9@sha256:06aa451235a2401cd2bc12ff9c95e53a6e228f23eafc56a775e1a93fa3527432
+        - name: CORE_DNS_IMAGE
+          value: registry.redhat.io/openshift4/ose-coredns-rhel9@sha256:8b33335d877342f330a9a136b972cdfd15ea64ae4d495a2b2e1f48ba6997374d
+        - name: KUBEVIRT_IPAM_CONTROLLER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/kubevirt-ipam-controller-rhel9@sha256:d5d42510b2ee6ad1bccb248cbb3b55ba2b734a5d7dc03c061459be99bf53d39a
+        - name: OPERATOR_IMAGE
+          value: registry.redhat.io/container-native-virtualization/cluster-network-addons-operator-rhel9@sha256:494e6565dd0a0f9458dd89979206f9862c06ddb6646dc1c840d7df3299eae20d
+        - name: OPERATOR_NAME
+          value: cluster-network-addons-operator
+        - name: OPERATOR_VERSION
+          value: sha256:494e6565dd0a0f9458dd89979206f9862c06ddb6646dc1c840d7df3299eae20d
+        - name: OPERATOR_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: OPERAND_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: WATCH_NAMESPACE
+        - name: MONITORING_NAMESPACE
+          value: openshift-monitoring
+        - name: MONITORING_SERVICE_ACCOUNT
+          value: prometheus-k8s
+        - name: RUNBOOK_URL_TEMPLATE
+          value: https://github.com/openshift/runbooks/blob/master/alerts/openshift-virtualization-operator/%s.md
+        - name: OPERATOR_CONDITION_NAME
+          value: kubevirt-hyperconverged-operator.v4.19.18
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/cluster-network-addons-operator-rhel9@sha256:494e6565dd0a0f9458dd89979206f9862c06ddb6646dc1c840d7df3299eae20d
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: healthprobe
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: cluster-network-addons-operator
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: healthprobe
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 50m
+            memory: 30Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      - env:
+        - name: OPERATOR_CONDITION_NAME
+          value: kubevirt-hyperconverged-operator.v4.19.18
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:a691d38c52833dfc5074330010cffa046ae1c1e81f7229dd759d5e1c6c3be0a5
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: cluster-network-addons-operator
+      volumes: []

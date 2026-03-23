@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/component: compute
+    app.kubernetes.io/managed-by: virt-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    kubevirt.io: ''
+    prometheus.kubevirt.io: 'true'
+  name: kubevirt-prometheus-metrics
+  namespace: openshift-cnv
+spec:
+  ports:
+  - name: metrics
+    port: 443
+    protocol: TCP
+    targetPort: metrics
+  selector:
+    prometheus.kubevirt.io: 'true'
+  type: ClusterIP

@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-ab1fb55ce40d9ff1-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: issuers.cert-manager.io-v1-edit
+rules:
+- apiGroups:
+  - cert-manager.io
+  resources:
+  - issuers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

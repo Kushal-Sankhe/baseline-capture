@@ -1,0 +1,9 @@
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/compliance-operator.openshift-compliance: ''
+  name: resultscollector
+  namespace: openshift-compliance

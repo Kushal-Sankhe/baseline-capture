@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/metallb-operator.metallb-system: ''
+  name: metallb-operator-webhook-server-service-cert
+  namespace: metallb-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: metallb-operator-webhook-server-service-cert
+subjects:
+- kind: ServiceAccount
+  name: controller
+  namespace: metallb-system

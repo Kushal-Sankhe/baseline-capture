@@ -1,0 +1,45 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: odf-prometheus-operator.v4.19.6-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    olm.permissions.hash: aWJqiGnryfLUS1LM2lYNU9oOtLCnKgWPgeI0Gy
+    operators.coreos.com/odf-prometheus-operator.openshift-storage: ''
+  name: odf-prometheus-operator.-by7bzZMZgOvbIigbxTgp763f7UQnfzmrZlPVuh
+  namespace: openshift-storage
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - extensions
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get

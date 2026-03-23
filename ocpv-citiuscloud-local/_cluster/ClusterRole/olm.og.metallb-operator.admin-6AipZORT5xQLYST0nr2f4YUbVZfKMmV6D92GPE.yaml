@@ -1,0 +1,76 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: metallb-operator
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: metallb-system
+  name: olm.og.metallb-operator.admin-6AipZORT5xQLYST0nr2f4YUbVZfKMmV6D92GPE
+rules:
+- apiGroups:
+  - metallb.io
+  resources:
+  - bgppeers
+  verbs:
+  - '*'
+- apiGroups:
+  - metallb.io
+  resources:
+  - l2advertisements
+  verbs:
+  - '*'
+- apiGroups:
+  - frrk8s.metallb.io
+  resources:
+  - frrnodestates
+  verbs:
+  - '*'
+- apiGroups:
+  - metallb.io
+  resources:
+  - servicebgpstatuses
+  verbs:
+  - '*'
+- apiGroups:
+  - metallb.io
+  resources:
+  - bfdprofiles
+  verbs:
+  - '*'
+- apiGroups:
+  - frrk8s.metallb.io
+  resources:
+  - frrconfigurations
+  verbs:
+  - '*'
+- apiGroups:
+  - metallb.io
+  resources:
+  - ipaddresspools
+  verbs:
+  - '*'
+- apiGroups:
+  - metallb.io
+  resources:
+  - servicel2statuses
+  verbs:
+  - '*'
+- apiGroups:
+  - metallb.io
+  resources:
+  - communities
+  verbs:
+  - '*'
+- apiGroups:
+  - metallb.io
+  resources:
+  - bgpadvertisements
+  verbs:
+  - '*'
+- apiGroups:
+  - metallb.io
+  resources:
+  - metallbs
+  verbs:
+  - '*'

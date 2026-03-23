@@ -1,0 +1,10 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-cluster-monitoring
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-monitoring
+  name: olm.og.openshift-cluster-monitoring.view-9QCGFNcofBHQ2DeWEf2qFa4NWqTOGskUedO4Tz
+rules: null

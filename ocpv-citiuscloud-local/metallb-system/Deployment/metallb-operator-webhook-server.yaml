@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: metallb
+    component: webhook-server
+    olm.deployment-spec-hash: afC6dRUrVLpRmR5diyQdP2G3pUwJXkXqn7anG2
+    olm.managed: 'true'
+    olm.owner: metallb-operator.v4.19.0-202602262001
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: metallb-system
+    operators.coreos.com/metallb-operator.metallb-system: ''
+  name: metallb-operator-webhook-server
+  namespace: metallb-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: metallb
+      component: webhook-server
+  template:
+    spec:
+      containers:
+      - env:
+        - name: METALLB_BGP_TYPE
+          value: frr
+        - name: OPERATOR_CONDITION_NAME
+          value: metallb-operator.v4.19.0-202602262001
+        envFrom: []
+        image: registry.redhat.io/openshift4/metallb-rhel9@sha256:3161228a62ce6458bfa7c3c616b29ecf3450c7d70220174d7e0babb2e8bb6b9a
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /metrics
+            port: monitoring
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: webhook-server
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /metrics
+            port: monitoring
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: webhook-cert
+        - mountPath: /apiserver.local.config/certificates
+          name: apiservice-cert
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: controller
+      volumes:
+      - name: cert
+        secret:
+          defaultMode: 420
+          secretName: metallb-webhook-cert
+      - name: apiservice-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: apiserver.crt
+          - key: tls.key
+            path: apiserver.key
+          secretName: metallb-operator-webhook-server-service-cert
+      - name: webhook-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: metallb-operator-webhook-server-service-cert

@@ -1,0 +1,12 @@
+apiVersion: v1
+data:
+  config.yaml: 'apiVersion: operator.openshift.io/v1
+
+    kind: GenericOperatorConfig
+
+    '
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: openshift-kube-scheduler-operator-config
+  namespace: openshift-kube-scheduler-operator

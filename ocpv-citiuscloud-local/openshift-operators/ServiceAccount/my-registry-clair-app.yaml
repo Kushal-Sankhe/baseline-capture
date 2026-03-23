@@ -1,0 +1,8 @@
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  labels:
+    quay-operator/quayregistry: my-registry
+  name: my-registry-clair-app
+  namespace: openshift-operators

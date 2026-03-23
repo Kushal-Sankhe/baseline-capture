@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: redis-replica
+  namespace: dummy-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: redis
+      role: replica
+      tier: backend
+  template:
+    spec:
+      containers:
+      - env:
+        - name: GET_HOSTS_FROM
+          value: dns
+        envFrom: []
+        image: gcr.io/google_samples/gb-redisslave:v1
+        livenessProbe: null
+        name: replica
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

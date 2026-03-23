@@ -1,0 +1,61 @@
+apiVersion: v1
+data:
+  console-config.yaml: "apiVersion: console.openshift.io/v1\nauth:\n  authType: openshift\n\
+    \  clientID: console\n  clientSecretFile: /var/oauth-config/clientSecret\n  oauthEndpointCAFile:\
+    \ /var/oauth-serving-cert/ca-bundle.crt\nclusterInfo:\n  consoleBaseAddress: https://console-openshift-console.apps.ocpv.citiuscloud.local\n\
+    \  controlPlaneTopology: HighlyAvailable\n  masterPublicURL: https://api.ocpv.citiuscloud.local:6443\n\
+    \  nodeArchitectures:\n  - amd64\n  nodeOperatingSystems:\n  - linux\n  releaseVersion:\
+    \ 4.19.10\ncontentSecurityPolicyEnabled: true\ncustomization:\n  branding: ocp\n\
+    \  capabilities:\n  - name: LightspeedButton\n    visibility:\n      state: Enabled\n\
+    \  - name: GettingStartedBanner\n    visibility:\n      state: Enabled\n  customProductName:\
+    \ CitiusCloud Service LLP\n  developerCatalog:\n    categories: null\n    types:\n\
+    \      state: Enabled\n  documentationBaseURL: https://access.redhat.com/documentation/en-us/openshift_container_platform/4.19/\n\
+    \  logos:\n  - themes:\n    - mode: Dark\n      source:\n        configmap:\n\
+    \          key: citius-logo.png\n          name: console-custom-logo\n       \
+    \ from: ConfigMap\n    - mode: Light\n      source:\n        configmap:\n    \
+    \      key: citius-logo.png\n          name: console-custom-logo\n        from:\
+    \ ConfigMap\n    type: Masthead\n  perspectives:\n  - id: dev\n    visibility:\n\
+    \      state: Disabled\ni18nNamespaces:\n- plugin__forklift-console-plugin\n-\
+    \ plugin__gitops-plugin\n- plugin__monitoring-plugin\n- plugin__networking-console-plugin\n\
+    kind: ConsoleConfig\nmonitoringInfo:\n  alertmanagerTenancyHost: alertmanager-main.openshift-monitoring.svc:9092\n\
+    \  alertmanagerUserWorkloadHost: alertmanager-main.openshift-monitoring.svc:9094\n\
+    plugins:\n  forklift-console-plugin: https://forklift-ui-plugin.openshift-mtv.svc.cluster.local:9443/\n\
+    \  gitops-plugin: https://gitops-plugin.openshift-gitops.svc.cluster.local:9001/\n\
+    \  kubevirt-plugin: https://kubevirt-console-plugin-service.openshift-cnv.svc.cluster.local:9443/\n\
+    \  monitoring-plugin: https://monitoring-plugin.openshift-monitoring.svc.cluster.local:9443/\n\
+    \  networking-console-plugin: https://networking-console-plugin.openshift-network-console.svc.cluster.local:9443/\n\
+    \  nmstate-console-plugin: https://nmstate-console-plugin.openshift-nmstate.svc.cluster.local:9443/\n\
+    \  node-remediation-console-plugin: https://node-healthcheck-node-remediation-console-plugin.openshift-workload-availability.svc.cluster.local:9443/\n\
+    \  odf-client-console: https://ocs-client-operator-console.openshift-storage.svc.cluster.local:9001/\n\
+    \  odf-console: https://odf-console-service.openshift-storage.svc.cluster.local:9001/\n\
+    pluginsOrder:\n- forklift-console-plugin\n- gitops-plugin\n- kubevirt-plugin\n\
+    - monitoring-plugin\n- networking-console-plugin\n- nmstate-console-plugin\n-\
+    \ node-remediation-console-plugin\n- odf-client-console\n- odf-console\nproviders:\
+    \ {}\nproxy:\n  services:\n  - authorize: true\n    caCertificate: \"\"\n    consoleAPIPath:\
+    \ /api/proxy/plugin/forklift-console-plugin/forklift-inventory/\n    endpoint:\
+    \ https://forklift-inventory.openshift-mtv.svc.cluster.local:8443\n  - authorize:\
+    \ true\n    caCertificate: \"\"\n    consoleAPIPath: /api/proxy/plugin/forklift-console-plugin/forklift-services/\n\
+    \    endpoint: https://forklift-services.openshift-mtv.svc.cluster.local:8443\n\
+    \  - authorize: true\n    caCertificate: \"\"\n    consoleAPIPath: /api/proxy/plugin/forklift-console-plugin/forklift-ova-proxy/\n\
+    \    endpoint: https://forklift-ova-proxy.openshift-mtv.svc.cluster.local:8443\n\
+    \  - authorize: true\n    caCertificate: \"\"\n    consoleAPIPath: /api/proxy/plugin/kubevirt-plugin/kubevirt-apiserver-proxy/\n\
+    \    endpoint: https://kubevirt-apiserver-proxy-service.openshift-cnv.svc.cluster.local:8080\n\
+    \  - authorize: false\n    caCertificate: \"\"\n    consoleAPIPath: /api/proxy/plugin/odf-client-console/s3/\n\
+    \    endpoint: https://s3-endpoint-proxy.openshift-storage.svc.cluster.local:443\n\
+    \  - authorize: true\n    caCertificate: \"\"\n    consoleAPIPath: /api/proxy/plugin/odf-console/provider-proxy/\n\
+    \    endpoint: https://ux-backend-proxy.openshift-storage.svc.cluster.local:8888\n\
+    \  - authorize: true\n    caCertificate: \"\"\n    consoleAPIPath: /api/proxy/plugin/odf-console/rosa-prometheus/\n\
+    \    endpoint: https://prometheus.openshift-storage.svc.cluster.local:9339\n \
+    \ - authorize: false\n    caCertificate: \"\"\n    consoleAPIPath: /api/proxy/plugin/odf-console/s3/\n\
+    \    endpoint: https://s3.openshift-storage.svc.cluster.local:443\nservingInfo:\n\
+    \  bindAddress: https://[::]:8443\n  certFile: /var/serving-cert/tls.crt\n  keyFile:\
+    \ /var/serving-cert/tls.key\nsession: {}\ntelemetry:\n  ACCOUNT_MAIL: rakesh@citiuscloud.com\n\
+    \  CLUSTER_ID: 6033da93-5ae3-43cf-8292-5524e1c00f34\n  ORGANIZATION_ID: \"15961560\"\
+    \n  SEGMENT_API_HOST: console.redhat.com/connections/api/v1\n  SEGMENT_JS_HOST:\
+    \ console.redhat.com/connections/cdn\n  SEGMENT_PUBLIC_API_KEY: BnuS1RP39EmLQjP21ko67oDjhbl9zpNU\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: console
+  name: console-config
+  namespace: openshift-console

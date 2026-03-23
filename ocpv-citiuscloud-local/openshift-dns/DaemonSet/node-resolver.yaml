@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels: {}
+  name: node-resolver
+  namespace: openshift-dns
+spec:
+  selector:
+    matchLabels:
+      dns.operator.openshift.io/daemonset-node-resolver: ''
+  template:
+    spec:
+      containers:
+      - env:
+        - name: SERVICES
+          value: image-registry.openshift-image-registry.svc
+        - name: NAMESERVER
+          value: 172.30.0.10
+        - name: CLUSTER_DOMAIN
+          value: cluster.local
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d64c69218f60db8c4131996130e7f2af21e508dcffe26c61b468af045be51058
+        livenessProbe: null
+        name: dns-node-resolver
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 5m
+            memory: 21Mi
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - mountPath: /etc/hosts
+          name: hosts-file
+      securityContext: {}
+      serviceAccountName: node-resolver
+      volumes:
+      - hostPath:
+          path: /etc/hosts
+          type: File
+        name: hosts-file

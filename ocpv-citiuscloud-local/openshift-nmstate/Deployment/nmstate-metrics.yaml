@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: kubernetes-nmstate
+    component: kubernetes-nmstate-metrics
+    prometheus.nmstate.io: 'true'
+  name: nmstate-metrics
+  namespace: openshift-nmstate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: nmstate-metrics
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: RUN_METRICS_MANAGER
+        - name: OPERATOR_NAME
+          value: nmstate
+        - name: ENABLE_PROFILER
+          value: 'False'
+        - name: PROFILER_PORT
+          value: '6060'
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-kubernetes-nmstate-handler-rhel9@sha256:d82459678bcf35620afa1e40ae133584d430af00cd0e6e685200e75337593cb8
+        livenessProbe: null
+        name: nmstate-metrics
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 30m
+            memory: 20Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:713984db2494024559a3aaa97c250fee019c715b7496cc6ce40391e455977098
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          tcpSocket:
+            port: metrics
+          timeoutSeconds: 1
+        name: kube-rbac-proxy
+        readinessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          tcpSocket:
+            port: metrics
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: nmstate-handler
+      volumes: []

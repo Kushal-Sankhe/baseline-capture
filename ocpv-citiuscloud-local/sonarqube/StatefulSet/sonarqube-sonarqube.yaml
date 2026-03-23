@@ -1,0 +1,134 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: sonarqube
+    app.kubernetes.io/component: sonarqube-sonarqube
+    app.kubernetes.io/instance: sonarqube
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: sonarqube
+    app.kubernetes.io/part-of: sonarqube
+    app.kubernetes.io/version: 25.12.0.117093-community
+    chart: sonarqube-2025.6.0
+    heritage: Helm
+    release: sonarqube
+  name: sonarqube-sonarqube
+  namespace: sonarqube
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sonarqube
+      release: sonarqube
+  serviceName: sonarqube-sonarqube
+  template:
+    spec:
+      containers:
+      - env:
+        - name: SONAR_HELM_CHART_VERSION
+          value: 2025.6.0
+        - name: SONAR_JDBC_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: postgresql-password
+              name: sonarqube-postgresql
+        - name: SONAR_WEB_SYSTEMPASSCODE
+          valueFrom:
+            secretKeyRef:
+              key: SONAR_WEB_SYSTEMPASSCODE
+              name: sonarqube-sonarqube-monitoring-passcode
+        - name: SONAR_WEB_CONTEXT
+          value: /
+        - name: SONAR_WEB_JAVAOPTS
+        - name: SONAR_CE_JAVAOPTS
+        image: sonarqube:25.12.0.117093-community
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - 'wget --no-proxy --quiet -O /dev/null --timeout=1 --header="X-Sonar-Passcode:
+              $SONAR_WEB_SYSTEMPASSCODE" "http://localhost:9000/api/system/liveness"
+
+              '
+          failureThreshold: 6
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: sonarqube
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - "#!/bin/bash\n# A Sonarqube container is considered ready if the status\
+              \ is UP, DB_MIGRATION_NEEDED or DB_MIGRATION_RUNNING\n# status about\
+              \ migration are added to prevent the node to be kill while SonarQube\
+              \ is upgrading the database.\nif wget --no-proxy -qO- http://localhost:9000/api/system/status\
+              \ | grep -q -e '\"status\":\"UP\"' -e '\"status\":\"DB_MIGRATION_NEEDED\"\
+              ' -e '\"status\":\"DB_MIGRATION_RUNNING\"'; then\n  exit 0\nfi\nexit\
+              \ 1\n"
+          failureThreshold: 6
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 800m
+            ephemeral-storage: 512G
+            memory: 6144M
+          requests:
+            cpu: 400m
+            ephemeral-storage: 1536M
+            memory: 2048M
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 0
+          runAsNonRoot: true
+          runAsUser: 1000
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /opt/sonarqube/data
+          name: sonarqube
+          subPath: data
+        - mountPath: /opt/sonarqube/temp
+          name: sonarqube
+          subPath: temp
+        - mountPath: /opt/sonarqube/logs
+          name: sonarqube
+          subPath: logs
+        - mountPath: /tmp
+          name: tmp-dir
+        - mountPath: /opt/sonarqube/extensions
+          name: sonarqube
+          subPath: extensions
+      securityContext:
+        fsGroup: 0
+      serviceAccountName: sonarqube-sonarqube
+      volumes:
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: init_sysctl.sh
+            path: init_sysctl.sh
+          name: sonarqube-sonarqube-init-sysctl
+        name: init-sysctl
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: init_fs.sh
+            path: init_fs.sh
+          name: sonarqube-sonarqube-init-fs
+        name: init-fs
+      - name: sonarqube
+        persistentVolumeClaim:
+          claimName: sonarqube-sonarqube
+      - emptyDir: {}
+        name: tmp-dir
+  volumeClaimTemplates: []

@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: noobaa
+    noobaa-s3-svc: 'true'
+  name: s3
+  namespace: openshift-storage
+spec:
+  ports:
+  - name: s3
+    nodePort: 31789
+    port: 80
+    protocol: TCP
+    targetPort: 6001
+  - name: s3-https
+    nodePort: 31545
+    port: 443
+    protocol: TCP
+    targetPort: 6443
+  - name: md-https
+    nodePort: 30108
+    port: 8444
+    protocol: TCP
+    targetPort: 8444
+  - name: metrics
+    nodePort: 30504
+    port: 7004
+    protocol: TCP
+    targetPort: 7004
+  selector:
+    noobaa-s3: noobaa
+  type: LoadBalancer

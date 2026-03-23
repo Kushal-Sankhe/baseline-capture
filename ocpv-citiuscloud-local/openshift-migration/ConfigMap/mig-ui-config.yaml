@@ -1,0 +1,13 @@
+apiVersion: v1
+data:
+  migmeta.json: '{"clusterApi": "https://api.ocpv.citiuscloud.local:6443", "namespace":
+    "openshift-migration", "configNamespace": "openshift-config", "discoveryApi":
+    "https://discovery-openshift-migration.apps.ocpv.citiuscloud.local", "hookRunnerImage":
+    "registry.redhat.io/rhmtc/openshift-migration-hook-runner-rhel8@sha256:22fe8d4e634b27d12a41af11afe79f47eb0273b3733e80cce8fe514bcd39d7cf",
+    "oauth": {"clientId": "migration", "redirectUrl": "https://migration-openshift-migration.apps.ocpv.citiuscloud.local/login/callback",
+    "userScope": "user:full", "clientSecret": "ZTZlMTY4ZTAtNTkyYy01NjAwLTlhNzQtZmE1NzJlMDFiZjlh"}}'
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: mig-ui-config
+  namespace: openshift-migration

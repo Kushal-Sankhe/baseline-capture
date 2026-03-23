@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: forklift
+    subapp: ova-proxy
+  name: forklift-ova-proxy
+  namespace: openshift-mtv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: forklift
+      subapp: ova-proxy
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: PORT
+          value: '8443'
+        - name: TLS_CERTIFICATE
+          value: /var/run/secrets/forklift-ova-proxy-serving-cert/tls.crt
+        - name: TLS_KEY
+          value: /var/run/secrets/forklift-ova-proxy-serving-cert/tls.key
+        envFrom: []
+        image: registry.redhat.io/migration-toolkit-virtualization/mtv-ova-proxy-rhel9@sha256:71a6da289042925d94235be1d04472cac82e5777db08d979763e3d24ab4c5277
+        livenessProbe: null
+        name: main
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 250m
+            memory: 512Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/secrets/forklift-ova-proxy-serving-cert
+          name: forklift-ova-proxy-serving-cert
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: forklift-controller
+      volumes:
+      - name: forklift-ova-proxy-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: forklift-ova-proxy-serving-cert

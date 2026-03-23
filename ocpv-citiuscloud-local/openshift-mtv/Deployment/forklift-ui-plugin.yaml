@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: forklift
+    service: forklift-ui-plugin
+  name: forklift-ui-plugin
+  namespace: openshift-mtv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: forklift
+      service: forklift-ui-plugin
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/migration-toolkit-virtualization/mtv-console-plugin-rhel9@sha256:01a8e30cb20fbb858a188ec491eaffc37e6fc587249eeadb7be144ecaad45e9b
+        livenessProbe: null
+        name: forklift-ui-plugin
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 100m
+            memory: 800Mi
+          requests:
+            cpu: 100m
+            memory: 150Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/serving-cert
+          name: plugin-serving-cert
+          readOnly: true
+        - mountPath: /etc/nginx/nginx.conf
+          name: nginx-conf
+          readOnly: true
+          subPath: nginx.conf
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes:
+      - name: plugin-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: plugin-serving-cert
+      - configMap:
+          defaultMode: 420
+          name: nginx-conf
+        name: nginx-conf

@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: server
+    app.kubernetes.io/instance: velero
+    app.kubernetes.io/managed-by: oadp-operator
+    app.kubernetes.io/name: velero
+    component: velero
+    openshift.io/oadp: 'True'
+  name: velero
+  namespace: openshift-migration
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: server
+      app.kubernetes.io/instance: velero
+      app.kubernetes.io/managed-by: oadp-operator
+      app.kubernetes.io/name: velero
+      component: velero
+      deploy: velero
+      openshift.io/oadp: 'True'
+  template:
+    spec:
+      containers:
+      - env:
+        - name: VELERO_SCRATCH_DIR
+          value: /scratch
+        - name: VELERO_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: LD_LIBRARY_PATH
+          value: /plugins
+        - name: AWS_SHARED_CREDENTIALS_FILE
+          value: /credentials/cloud
+        - name: GOOGLE_APPLICATION_CREDENTIALS
+          value: /credentials-gcp/cloud
+        - name: AZURE_CREDENTIALS_FILE
+          value: /credentials-azure/cloud
+        envFrom: []
+        image: registry.redhat.io/oadp/oadp-velero-rhel9@sha256:6f55dd26ea1d64b9469cdc88b392a285d6c2101e05a289e41e48096657e84e05
+        livenessProbe: null
+        name: velero
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /plugins
+          name: plugins
+        - mountPath: /scratch
+          name: scratch
+        - mountPath: /etc/ssl/certs
+          name: certs
+        - mountPath: /var/run/secrets/openshift/serviceaccount
+          name: bound-sa-token
+          readOnly: true
+        - mountPath: /credentials
+          name: cloud-credentials
+        - mountPath: /credentials-gcp
+          name: cloud-credentials-gcp
+        - mountPath: /credentials-azure
+          name: cloud-credentials-azure
+      initContainers:
+      - image: registry.redhat.io/oadp/oadp-velero-plugin-rhel9@sha256:abe619ae4b85301564045db76295726180038d297c759ee9d6c5ff3ef433f796
+        name: openshift-velero-plugin
+      - image: registry.redhat.io/oadp/oadp-velero-plugin-for-aws-rhel9@sha256:5b73e1aec380bc604cdf8dc3084b81b5f52c5505af393f0bf54e74c1926cd348
+        name: velero-plugin-for-aws
+      - image: registry.redhat.io/oadp/oadp-velero-plugin-for-gcp-rhel9@sha256:7bb5864a9d1abeeeff87e45fefcc1800b1f114e948a8ef75503f51264c5777f4
+        name: velero-plugin-for-gcp
+      - image: registry.redhat.io/oadp/oadp-velero-plugin-for-microsoft-azure-rhel9@sha256:2984271cb214b7f3a1ada23921dc5e2c0e5ec7ed7bda0896314f57096a120d66
+        name: velero-plugin-for-microsoft-azure
+      - image: registry.redhat.io/rhmtc/openshift-migration-velero-plugin-for-mtc-rhel8@sha256:b17f1b3c73f095c2528f12b383c79f1c3b3f0b66adac72c84492fe9e24cb5e59
+        name: mtc
+      securityContext: {}
+      serviceAccountName: velero
+      volumes:
+      - emptyDir: {}
+        name: plugins
+      - emptyDir: {}
+        name: scratch
+      - emptyDir: {}
+        name: certs
+      - name: bound-sa-token
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              audience: openshift
+              expirationSeconds: 3600
+              path: token
+      - name: cloud-credentials
+        secret:
+          defaultMode: 288
+          secretName: cloud-credentials
+      - name: cloud-credentials-gcp
+        secret:
+          defaultMode: 288
+          secretName: cloud-credentials-gcp
+      - name: cloud-credentials-azure
+        secret:
+          defaultMode: 288
+          secretName: cloud-credentials-azure

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/mcg-operator.openshift-storage: ''
+  name: cnpg-controller-manager-service
+  namespace: openshift-storage
+spec:
+  ports:
+  - name: '443'
+    port: 443
+    protocol: TCP
+    targetPort: 9443
+  selector:
+    app.kubernetes.io/name: cloudnative-pg
+  type: ClusterIP

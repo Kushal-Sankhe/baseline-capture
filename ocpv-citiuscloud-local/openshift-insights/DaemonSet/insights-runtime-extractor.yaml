@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app.kubernetes.io/name: insights-runtime-extractor
+  name: insights-runtime-extractor
+  namespace: openshift-insights
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: insights-runtime-extractor
+  template:
+    spec:
+      containers:
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          runAsNonRoot: true
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: insights-runtime-extractor-tls
+        - mountPath: /etc/kube-rbac-proxy
+          name: kube-rbac-proxy-cm
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c5ff4e41c7de55f2bdf1fb927ec95828f3ad6bbec2591e38da62e7735c5c913f
+        livenessProbe: null
+        name: exporter
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 200Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+        volumeMounts:
+        - mountPath: /data
+          name: data-volume
+      - env:
+        - name: CONTAINER_RUNTIME_ENDPOINT
+          value: unix:///crio.sock
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:aa64a522cd4a149f61a4be41cbc64f82626816af1ec4d6654759d3fa9d18f108
+        livenessProbe:
+          exec:
+            command:
+            - crictl
+            - info
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: extractor
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 200Mi
+        securityContext:
+          capabilities:
+            add:
+            - CAP_SYS_ADMIN
+            drop:
+            - ALL
+          privileged: true
+        volumeMounts:
+        - mountPath: /crio.sock
+          name: crio-socket
+        - mountPath: /data
+          name: data-volume
+      securityContext: {}
+      serviceAccountName: insights-runtime-extractor-sa
+      volumes:
+      - hostPath:
+          path: /run/crio/crio.sock
+          type: Socket
+        name: crio-socket
+      - emptyDir: {}
+        name: data-volume
+      - configMap:
+          defaultMode: 420
+          name: kube-rbac-proxy
+        name: kube-rbac-proxy-cm
+      - name: insights-runtime-extractor-tls
+        secret:
+          defaultMode: 420
+          secretName: insights-runtime-extractor-tls

@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: qdrant
+    app.kubernetes.io/instance: qdrant
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: qdrant
+    app.kubernetes.io/version: v1.15.5
+    helm.sh/chart: qdrant-1.15.5
+  name: qdrant
+  namespace: vector
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: qdrant
+      app.kubernetes.io/instance: qdrant
+      app.kubernetes.io/name: qdrant
+  serviceName: qdrant-headless
+  template:
+    spec:
+      containers:
+      - env:
+        - name: QDRANT_INIT_FILE_PATH
+          value: /qdrant/init/.qdrant-initialized
+        image: docker.io/qdrant/qdrant:v1.15.5
+        livenessProbe: null
+        name: qdrant
+        readinessProbe:
+          failureThreshold: 6
+          httpGet:
+            path: /readyz
+            port: 6333
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: '2'
+            memory: 8Gi
+          requests:
+            cpu: '1'
+            memory: 4Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 2000
+          runAsNonRoot: true
+          runAsUser: 1000
+        volumeMounts:
+        - mountPath: /qdrant/storage
+          name: qdrant-storage
+        - mountPath: /qdrant/config/initialize.sh
+          name: qdrant-config
+          subPath: initialize.sh
+        - mountPath: /qdrant/config/production.yaml
+          name: qdrant-config
+          subPath: production.yaml
+        - mountPath: /qdrant/snapshots
+          name: qdrant-snapshots
+        - mountPath: /qdrant/init
+          name: qdrant-init
+      securityContext:
+        fsGroup: 3000
+        fsGroupChangePolicy: Always
+      serviceAccountName: qdrant
+      volumes:
+      - configMap:
+          defaultMode: 493
+          name: qdrant
+        name: qdrant-config
+      - emptyDir: {}
+        name: qdrant-snapshots
+      - emptyDir: {}
+        name: qdrant-init
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: qdrant
+      name: qdrant-storage
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 200Gi
+      volumeMode: Filesystem
+    status:
+      phase: Pending

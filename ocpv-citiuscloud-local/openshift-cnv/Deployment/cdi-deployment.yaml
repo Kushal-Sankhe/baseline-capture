@@ -1,0 +1,130 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: containerized-data-importer
+    app.kubernetes.io/component: storage
+    app.kubernetes.io/managed-by: cdi-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    cdi.kubevirt.io: cdi-deployment
+    operator.cdi.kubevirt.io/createVersion: 4.19.6
+    operator.cdi.kubevirt.io/updateVersion: 4.19.18
+    prometheus.cdi.kubevirt.io: 'true'
+  name: cdi-deployment
+  namespace: openshift-cnv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: containerized-data-importer
+  template:
+    spec:
+      containers:
+      - env:
+        - name: IMPORTER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-cdi-importer-rhel9@sha256:2d752dbd77abbd728b3bdb60fe6995618db80707c85d4d576cbd4341af276a9b
+        - name: CLONER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-cdi-cloner-rhel9@sha256:5bfcc792bac6b09c5fab1528c4c3facc2754fdbc79d561ee98210bdefd01d13a
+        - name: UPLOADSERVER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-cdi-uploadserver-rhel9@sha256:1aaca341946ad329a8b5e1c330c997176ace98b6eb6a6f0daaf181f5346f1959
+        - name: UPLOADPROXY_SERVICE
+          value: cdi-uploadproxy
+        - name: OVIRT_POPULATOR_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-rhv-populator-rhel8@sha256:4b7d449287c66448040e531be9b7ac92c977356b8aa75d30de0720e52f7b7566
+        - name: PULL_POLICY
+          value: IfNotPresent
+        - name: INSTALLER_PART_OF_LABEL
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.labels['app.kubernetes.io/part-of']
+        - name: INSTALLER_VERSION_LABEL
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.labels['app.kubernetes.io/version']
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/virt-cdi-controller-rhel9@sha256:a0e8b0ffe659c5c47704c04ff80a250a465acdc7a9f1e8abd39779f96465514d
+        livenessProbe: null
+        name: cdi-deployment
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/ready
+          failureThreshold: 3
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 100m
+            memory: 150Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/cdi/token/keys
+          name: cdi-api-signing-key
+        - mountPath: /var/run/certs/cdi-uploadserver-signer
+          name: uploadserver-ca-cert
+        - mountPath: /var/run/certs/cdi-uploadserver-client-signer
+          name: uploadserver-client-ca-cert
+        - mountPath: /var/run/ca-bundle/cdi-uploadserver-signer-bundle
+          name: uploadserver-ca-bundle
+        - mountPath: /var/run/ca-bundle/cdi-uploadserver-client-signer-bundle
+          name: uploadserver-client-ca-bundle
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: cdi-sa
+      volumes:
+      - name: cdi-api-signing-key
+        secret:
+          defaultMode: 420
+          items:
+          - key: id_rsa.pub
+            path: id_rsa.pub
+          - key: id_rsa
+            path: id_rsa
+          secretName: cdi-api-signing-key
+      - name: uploadserver-ca-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: cdi-uploadserver-signer
+      - name: uploadserver-client-ca-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: cdi-uploadserver-client-signer
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: ca-bundle.crt
+          name: cdi-uploadserver-signer-bundle
+        name: uploadserver-ca-bundle
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: ca-bundle.crt
+          name: cdi-uploadserver-client-signer-bundle
+        name: uploadserver-client-ca-bundle

@@ -1,0 +1,27 @@
+apiVersion: v1
+data:
+  console.clusterDashboard.gettingStarted: show
+  console.clusterDashboard.gettingStarted.expanded: 'true'
+  console.communityProvidersWarning: 'false'
+  console.createNetworkPolicy.editor.lastView: yaml
+  console.favorites: 'null'
+  console.guidedTour: '{"admin":{"completed":true},"virtualization-perspective":{"completed":false}}'
+  console.hideLightspeedButton: 'false'
+  console.hideUserWorkloadNotifications: 'true'
+  console.lastNamespace: virtual-machines
+  console.lastPerspective: admin
+  console.namespace.systemNamespace: 'false'
+  console.perspective.visited.admin: 'true'
+  console.perspective.visited.virtualization-perspective: 'true'
+  console.pinnedResources: 'null'
+  console.preferredLanguage: 'null'
+  console.quickstart.active: ''
+  console.quickstart.allStates: '{}'
+  console.showYAMLEditorTooltips: 'true'
+  console.theme: systemDefault
+  telemetry.analytics: 'null'
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: user-settings-7dfd5f99-3312-4851-bd13-e953e4285c48
+  namespace: openshift-console-user-settings

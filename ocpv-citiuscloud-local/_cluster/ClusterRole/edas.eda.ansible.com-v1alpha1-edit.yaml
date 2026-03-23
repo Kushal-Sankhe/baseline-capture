@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a31b4a864871ff9e-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: edas.eda.ansible.com-v1alpha1-edit
+rules:
+- apiGroups:
+  - eda.ansible.com
+  resources:
+  - edas
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

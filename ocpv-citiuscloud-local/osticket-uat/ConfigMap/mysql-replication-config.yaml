@@ -1,0 +1,46 @@
+apiVersion: v1
+data:
+  init-replication.sh: "#!/bin/bash\nset -e\nHOSTNAME=$(hostname)\necho \"Starting\
+    \ MySQL initialization for: $HOSTNAME\"\nuntil mysql -u root -p\"${MYSQL_ROOT_PASSWORD}\"\
+    \ -e \"SELECT 1\" &>/dev/null; do\n  echo \"Waiting for MySQL to be ready...\"\
+    \n  sleep 2\ndone\necho \"MySQL is ready\"\nif [[ \"$HOSTNAME\" == \"mysql-stateful-0\"\
+    \ ]]; then\n  echo \"Configuring as PRIMARY\"\n  mysql -u root -p\"${MYSQL_ROOT_PASSWORD}\"\
+    \ -e \"CREATE USER IF NOT EXISTS 'repl'@'%' IDENTIFIED BY 'replpass123';\"\n \
+    \ mysql -u root -p\"${MYSQL_ROOT_PASSWORD}\" -e \"GRANT REPLICATION SLAVE ON *.*\
+    \ TO 'repl'@'%';\"\n  mysql -u root -p\"${MYSQL_ROOT_PASSWORD}\" -e \"FLUSH PRIVILEGES;\"\
+    \n  echo \"Primary configuration complete\"\nelse\n  echo \"Configuring as REPLICA\"\
+    \n  until mysql -h mysql-stateful-0.mysql-headless -u repl -preplpass123 -e \"\
+    SELECT 1\" &>/dev/null; do\n    echo \"Waiting for primary to be ready...\"\n\
+    \    sleep 5\n  done\n  echo \"Primary is ready, setting up replication\"\n  mysql\
+    \ -u root -p\"${MYSQL_ROOT_PASSWORD}\" -e \"CHANGE MASTER TO MASTER_HOST='mysql-stateful-0.mysql-headless',\
+    \ MASTER_USER='repl', MASTER_PASSWORD='replpass123', MASTER_AUTO_POSITION=1;\"\
+    \n  mysql -u root -p\"${MYSQL_ROOT_PASSWORD}\" -e \"START SLAVE;\"\n  echo \"\
+    Replica configuration complete\"\n  mysql -u root -p\"${MYSQL_ROOT_PASSWORD}\"\
+    \ -e \"SHOW SLAVE STATUS\\G\"\nfi\necho \"MySQL initialization complete for: $HOSTNAME\"\
+    \n"
+  replication.cnf: '[mysqld]
+
+    server-id=1
+
+    log-bin=mysql-bin
+
+    binlog-format=ROW
+
+    relay-log=relay-log
+
+    relay-log-index=relay-log.index
+
+    gtid-mode=ON
+
+    enforce-gtid-consistency=ON
+
+    log-slave-updates=ON
+
+    skip-name-resolve
+
+    '
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: mysql-replication-config
+  namespace: osticket-uat

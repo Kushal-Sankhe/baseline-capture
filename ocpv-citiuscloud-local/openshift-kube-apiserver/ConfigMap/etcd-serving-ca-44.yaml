@@ -1,0 +1,50 @@
+apiVersion: v1
+data:
+  ca-bundle.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDRTCCAi2gAwIBAgIIeyBmj7zj/hYwDQYJKoZIhvcNAQELBQAwMDEuMCwGA1UE
+
+    Awwlb3BlbnNoaWZ0LWV0Y2RfZXRjZC1zaWduZXJAMTc1NzU2OTQ2NTAeFw0yNTA5
+
+    MTEwNTQ0MjRaFw0zMDA5MTAwNTQ0MjVaMDAxLjAsBgNVBAMMJW9wZW5zaGlmdC1l
+
+    dGNkX2V0Y2Qtc2lnbmVyQDE3NTc1Njk0NjUwggEiMA0GCSqGSIb3DQEBAQUAA4IB
+
+    DwAwggEKAoIBAQC8RXXbelpdDlQsGBx9xp6yGORoERSkjeg1UhN5REO0Hu5V6WR8
+
+    9r0Z9+h85oA19pZl+lwP0ISzt6MmsmbiKtofcE1d3NNO0gFSr3bAjMMUj+n76+hg
+
+    MQgDJ2MraS7n/wHpi1OofNjySLYHrMxsO3NkQX/X5NF/3xA/POGTiNCr0gtbX73k
+
+    q/4pURWHc5cX7/bej5b1NKWILLfayf8WQvkJPuymHW8+Nklj9Di9E2tuuYAQ0oNo
+
+    TIAVkM+yxITUVphcgfwi5K6QQ96S0VokDrUMzZb6wSywJkoOEQp8eMvHrRhNCtG0
+
+    ZtwfW4UV8Ag/DRdjoE1ZsR3Ce5CTNsPzV6VpAgMBAAGjYzBhMA4GA1UdDwEB/wQE
+
+    AwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBSTIHH8G/Q05VrnTWNRGOd/
+
+    KPj5WDAfBgNVHSMEGDAWgBSTIHH8G/Q05VrnTWNRGOd/KPj5WDANBgkqhkiG9w0B
+
+    AQsFAAOCAQEAsaO4WqKOMq77UbS43zpE86IsSqBPEmK1hXPUCSGAfEX8F/N/OQrl
+
+    FJHMCy9Jp75RpCTK90SIypz1Yn8I+FkXMK8ChPnGUS1WFJ59hYNe6mUQCf314A5I
+
+    1OpkXfaAnPkFaAhdUof3qi3E8N+iaMgkM/hEaEp8Au2YkSb4qRU9HLtuJ4SBK1eY
+
+    4OcVQj07OxBA6NOpppwsCtchx4mFqjnSB0+txg89r+hclc/ibbN2NumdQZotDP5r
+
+    gYMXEJKp8BspCGDmT+HSfp9hpgBxWoL+ZwwXUCD6pcb77e+BWtbzmOmhXKe73UHz
+
+    Wuzj9rLmnQoZHU9yykGOtLwW0u6FwVxE7w==
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    auth.openshift.io/managed-certificate-type: ca-bundle
+    operator.openshift.io/controller-instance-name: kube-apiserver-RevisionController
+  name: etcd-serving-ca-44
+  namespace: openshift-kube-apiserver

@@ -1,0 +1,41 @@
+apiVersion: v1
+data:
+  cnibincopy.sh: "#!/bin/bash\nset -e\n\nfunction log()\n{\n    echo \"$(date --iso-8601=seconds)\
+    \ [cnibincopy] ${1}\"\n}\n\nDESTINATION_DIRECTORY=/host/opt/cni/bin/\n\n# Perform\
+    \ validation of usage\nif [ -z \"$RHEL8_SOURCE_DIRECTORY\" ] ||\n   [ -z \"$RHEL9_SOURCE_DIRECTORY\"\
+    \ ] ||\n   [ -z \"$DEFAULT_SOURCE_DIRECTORY\" ]; then\n  log \"FATAL ERROR: You\
+    \ must set env variables: RHEL8_SOURCE_DIRECTORY, RHEL9_SOURCE_DIRECTORY, DEFAULT_SOURCE_DIRECTORY\"\
+    \n  exit 1\nfi\n\nif [ ! -d \"$DESTINATION_DIRECTORY\" ]; then\n  log \"FATAL\
+    \ ERROR: Destination directory ($DESTINATION_DIRECTORY) does not exist\"\n  exit\
+    \ 1\nfi\n\n# Collect host OS information\n. /host/etc/os-release\nrhelmajor=\n\
+    # detect which version we're using in order to copy the proper binaries\ncase\
+    \ \"${ID}\" in\n  rhcos|scos)\n    RHEL_VERSION=$(echo \"${CPE_NAME}\" | cut -f\
+    \ 5 -d :)\n    rhelmajor=$(echo $RHEL_VERSION | sed -E 's/([0-9]+)\\.{1}[0-9]+(\\\
+    .[0-9]+)?/\\1/')\n  ;;\n  rhel|centos) rhelmajor=$(echo \"${VERSION_ID}\" | cut\
+    \ -f 1 -d .)\n  ;;\n  fedora)\n    if [ \"${VARIANT_ID}\" == \"coreos\" ]; then\n\
+    \      rhelmajor=8\n    else\n      log \"FATAL ERROR: Unsupported Fedora variant=${VARIANT_ID}\"\
+    \n      exit 1\n    fi\n  ;;\n  *) log \"FATAL ERROR: Unsupported OS ID=${ID}\"\
+    ; exit 1\n  ;;\nesac\n\n# Set which directory we'll copy from, detect if it exists\n\
+    sourcedir=\nfounddir=false\ncase \"${rhelmajor}\" in\n  8)\n    if [ -d \"${RHEL8_SOURCE_DIRECTORY}\"\
+    \ ]; then\n      sourcedir=${RHEL8_SOURCE_DIRECTORY}\n      founddir=true\n  \
+    \  fi\n  ;;\n  9)\n    if [ -d \"${RHEL9_SOURCE_DIRECTORY}\" ]; then\n      sourcedir=${RHEL9_SOURCE_DIRECTORY}\n\
+    \      founddir=true\n    fi\n  ;;\n  *)\n    log \"ERROR: RHEL Major Version\
+    \ Unsupported, rhelmajor=${rhelmajor}\"\n  ;;\nesac\n\n# When it doesn't exist,\
+    \ fall back to the original directory.\nif [ \"$founddir\" == false ]; then\n\
+    \  log \"Source directory unavailable for OS version: ${rhelmajor}\"\n  sourcedir=$DEFAULT_SOURCE_DIRECTORY\n\
+    fi\n\n# Use a subdirectory called \"upgrade\" so we can atomically move fully\
+    \ copied files.\n# We now use --remove-destination after running into an issue\
+    \ with -f not working over symlinks\nUPGRADE_DIRECTORY=${DESTINATION_DIRECTORY}upgrade_$(uuidgen)\n\
+    rm -Rf $UPGRADE_DIRECTORY\nmkdir -p $UPGRADE_DIRECTORY\ncp -r --remove-destination\
+    \ ${sourcedir}* $UPGRADE_DIRECTORY\nif [ $? -eq 0 ]; then\n  log \"Successfully\
+    \ copied files in ${sourcedir} to $UPGRADE_DIRECTORY\"\nelse\n  log \"Failed to\
+    \ copy files in ${sourcedir} to $UPGRADE_DIRECTORY\"\n  rm -Rf $UPGRADE_DIRECTORY\n\
+    \  exit 1\nfi\nmv -f $UPGRADE_DIRECTORY/* ${DESTINATION_DIRECTORY}/\nif [ $? -eq\
+    \ 0 ]; then\n  log \"Successfully moved files in $UPGRADE_DIRECTORY to ${DESTINATION_DIRECTORY}\"\
+    \nelse\n  log \"Failed to move files in $UPGRADE_DIRECTORY to ${DESTINATION_DIRECTORY}\"\
+    \n  rm -Rf $UPGRADE_DIRECTORY\n  exit 1\nfi\nrm -Rf $UPGRADE_DIRECTORY"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: cni-copy-resources
+  namespace: openshift-multus

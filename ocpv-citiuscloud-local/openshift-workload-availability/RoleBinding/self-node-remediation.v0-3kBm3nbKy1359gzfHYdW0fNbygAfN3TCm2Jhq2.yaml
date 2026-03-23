@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: self-node-remediation.v0.10.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-workload-availability
+    olm.permissions.hash: 4DCFpO7L78AtKhHsh9j6I9GM14ErbwtfseG3tK
+    operators.coreos.com/self-node-remediation.openshift-workload-availability: ''
+  name: self-node-remediation.v0-3kBm3nbKy1359gzfHYdW0fNbygAfN3TCm2Jhq2
+  namespace: openshift-workload-availability
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: self-node-remediation.v0-3kBm3nbKy1359gzfHYdW0fNbygAfN3TCm2Jhq2
+subjects:
+- kind: ServiceAccount
+  name: self-node-remediation-controller-manager
+  namespace: openshift-workload-availability

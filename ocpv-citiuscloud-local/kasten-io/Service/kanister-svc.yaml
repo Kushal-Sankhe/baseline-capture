@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/component: kanister
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    component: kanister
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+    run: kanister-svc
+  name: kanister-svc
+  namespace: kasten-io
+spec:
+  ports:
+  - name: http
+    port: 8000
+    protocol: TCP
+    targetPort: 8000
+  selector:
+    run: kanister-svc
+  type: ClusterIP

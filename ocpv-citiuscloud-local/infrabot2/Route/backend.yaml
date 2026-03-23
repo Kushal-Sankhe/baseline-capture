@@ -1,0 +1,16 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels: {}
+  name: backend
+  namespace: infrabot2
+spec:
+  host: infrabot2.backend.citiuscloud.local
+  port:
+    targetPort: 8088
+  tls:
+    termination: edge
+  to:
+    kind: Service
+    name: backend
+    weight: 100

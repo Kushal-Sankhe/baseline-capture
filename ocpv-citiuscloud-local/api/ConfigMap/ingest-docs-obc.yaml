@@ -1,0 +1,15 @@
+apiVersion: v1
+data:
+  BUCKET_HOST: s3.openshift-storage.svc
+  BUCKET_NAME: ingest-docs--8ff372e5-5746-4e0a-ad67-e4838be4da5d
+  BUCKET_PORT: '443'
+  BUCKET_REGION: ''
+  BUCKET_SUBREGION: ''
+kind: ConfigMap
+metadata:
+  labels:
+    app: noobaa
+    bucket-provisioner: openshift-storage.noobaa.io-obc
+    noobaa-domain: openshift-storage.noobaa.io
+  name: ingest-docs-obc
+  namespace: api

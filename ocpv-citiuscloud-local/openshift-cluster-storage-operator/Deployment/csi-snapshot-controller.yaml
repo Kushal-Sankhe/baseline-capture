@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: csi-snapshot-controller
+  namespace: openshift-cluster-storage-operator
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: csi-snapshot-controller
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:06da7d2653d7992bae6c74ec662f14a6019769450dc60c4307ed158ebcc50004
+        livenessProbe: null
+        name: snapshot-controller
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: csi-snapshot-controller
+      volumes: []

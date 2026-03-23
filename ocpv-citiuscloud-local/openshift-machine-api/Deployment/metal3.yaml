@@ -1,0 +1,190 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    baremetal.openshift.io/cluster-baremetal-operator: metal3-state
+    k8s-app: metal3
+  name: metal3
+  namespace: openshift-machine-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      baremetal.openshift.io/cluster-baremetal-operator: metal3-state
+      k8s-app: metal3
+  template:
+    spec:
+      containers:
+      - env:
+        - name: HTTP_PORT
+          value: '6180'
+        - name: PROVISIONING_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.hostIP
+        - name: PROVISIONING_INTERFACE
+        - name: IRONIC_RAMDISK_SSH_KEY
+          value: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC+JOLS1oOq1ydz0tzdyvIXn3mBd+1gy4aXddRhDJOn6oTpxD+TyAyWPo1WWQY5tStyY9X6W2930YvKVZmYBHnhzz7JkCK8l3eInFEoVXuoO99CQTWmDz7gnbuaXV1o7pDKHbgVDjo0GNr9V2EZmL9YltrDHpP+RU1tPU8YbXnMI3FhEVOLC0Oe8bNchBaZVNIDGq0S7IPMe5/L0l6+4O5wvYlX0H7lT5eEl54N7VtrAOXhomzbg/gJhApmGynVfvcVPtOBR1rqOm1/bhhyOVkhrV/DuN+q0wH8O4yJ5ZXSed2x1uCcZx4t+UTiYNsng0PPoXdFCIg7g9ODLBVu4aEMXSvIJo6JHV040WCPfqgpz9oMYqsghDqDfBqMvDBPUXUoLGqKXTC4QoDoYFtNW9g3QNpkU7LHDz0XwErGHlXOTDgPH05SOVrWyEyxqqiORxZMdREwIjYB8b+/ifYKi4tPaUYZXEUHo/HQBhzYJwjbpF63Miln+qfIijXNaqD/7Ls=
+        - name: PROVISIONING_MACS
+          value: 5c:ed:8c:6a:22:50,5c:ed:8c:6a:22:aa,5c:ed:8c:ef:23:52
+        - name: VMEDIA_TLS_PORT
+          value: '6183'
+        - name: IRONIC_REVERSE_PROXY_SETUP
+          value: 'true'
+        - name: IRONIC_PRIVATE_PORT
+          value: unix
+        - name: IRONIC_LISTEN_PORT
+          value: '6388'
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0ae23d6b957bf47c3f286e520fdec578eb1930290210ac622cf31227d455d48f
+        livenessProbe: null
+        name: metal3-httpd
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 5m
+            memory: 50Mi
+        securityContext:
+          capabilities:
+            drop:
+            - ALL
+          privileged: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /shared
+          name: metal3-shared
+        - mountPath: /auth/ironic
+          name: metal3-ironic-basic-auth
+          readOnly: true
+        - mountPath: /shared/html/images
+          name: metal3-shared-image-cache
+        - mountPath: /certs/ironic
+          name: metal3-ironic-tls
+          readOnly: true
+        - mountPath: /certs/vmedia
+          name: metal3-vmedia-tls
+          readOnly: true
+        - mountPath: /etc/pki/ca-trust/extracted/pem
+          name: trusted-ca
+          readOnly: true
+      - env:
+        - name: IRONIC_INSECURE
+          value: 'true'
+        - name: IRONIC_KERNEL_PARAMS
+          value: rd.net.timeout.carrier=30 ip=dhcp
+        - name: IRONIC_REVERSE_PROXY_SETUP
+          value: 'true'
+        - name: IRONIC_PRIVATE_PORT
+          value: unix
+        - name: HTTP_PORT
+          value: '6180'
+        - name: PROVISIONING_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.hostIP
+        - name: PROVISIONING_INTERFACE
+        - name: IRONIC_RAMDISK_SSH_KEY
+          value: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC+JOLS1oOq1ydz0tzdyvIXn3mBd+1gy4aXddRhDJOn6oTpxD+TyAyWPo1WWQY5tStyY9X6W2930YvKVZmYBHnhzz7JkCK8l3eInFEoVXuoO99CQTWmDz7gnbuaXV1o7pDKHbgVDjo0GNr9V2EZmL9YltrDHpP+RU1tPU8YbXnMI3FhEVOLC0Oe8bNchBaZVNIDGq0S7IPMe5/L0l6+4O5wvYlX0H7lT5eEl54N7VtrAOXhomzbg/gJhApmGynVfvcVPtOBR1rqOm1/bhhyOVkhrV/DuN+q0wH8O4yJ5ZXSed2x1uCcZx4t+UTiYNsng0PPoXdFCIg7g9ODLBVu4aEMXSvIJo6JHV040WCPfqgpz9oMYqsghDqDfBqMvDBPUXUoLGqKXTC4QoDoYFtNW9g3QNpkU7LHDz0XwErGHlXOTDgPH05SOVrWyEyxqqiORxZMdREwIjYB8b+/ifYKi4tPaUYZXEUHo/HQBhzYJwjbpF63Miln+qfIijXNaqD/7Ls=
+        - name: IRONIC_EXTERNAL_IP
+        - name: PROVISIONING_MACS
+          value: 5c:ed:8c:6a:22:50,5c:ed:8c:6a:22:aa,5c:ed:8c:ef:23:52
+        - name: VMEDIA_TLS_PORT
+          value: '6183'
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0ae23d6b957bf47c3f286e520fdec578eb1930290210ac622cf31227d455d48f
+        livenessProbe: null
+        name: metal3-ironic
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 50m
+            memory: 500Mi
+        securityContext:
+          capabilities:
+            drop:
+            - ALL
+          privileged: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /shared
+          name: metal3-shared
+        - mountPath: /shared/html/images
+          name: metal3-shared-image-cache
+        - mountPath: /certs/ironic
+          name: metal3-ironic-tls
+          readOnly: true
+        - mountPath: /certs/vmedia
+          name: metal3-vmedia-tls
+          readOnly: true
+        - mountPath: /etc/pki/ca-trust/extracted/pem
+          name: trusted-ca
+          readOnly: true
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0ae23d6b957bf47c3f286e520fdec578eb1930290210ac622cf31227d455d48f
+        livenessProbe: null
+        name: metal3-ramdisk-logs
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 5Mi
+        securityContext:
+          capabilities:
+            add:
+            - CAP_DAC_OVERRIDE
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /shared
+          name: metal3-shared
+        - mountPath: /etc/pki/ca-trust/extracted/pem
+          name: trusted-ca
+          readOnly: true
+      initContainers:
+      - image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:277c485d3fe561809c76a5d7577dd982828aff265b9a61c639733afd88922929
+        name: machine-os-images
+      securityContext:
+        runAsNonRoot: false
+      serviceAccountName: cluster-baremetal-operator
+      volumes:
+      - emptyDir: {}
+        name: metal3-shared
+      - hostPath:
+          path: /var/lib/metal3/images
+          type: DirectoryOrCreate
+        name: metal3-shared-image-cache
+      - name: metal3-ironic-basic-auth
+        secret:
+          defaultMode: 420
+          items:
+          - key: username
+            path: username
+          - key: password
+            path: password
+          - key: htpasswd
+            path: htpasswd
+          secretName: metal3-ironic-password
+      - name: cert
+        secret:
+          defaultMode: 420
+          secretName: baremetal-operator-webhook-server-cert
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: cbo-trusted-ca
+          optional: true
+        name: trusted-ca
+      - name: metal3-ironic-tls
+        secret:
+          defaultMode: 420
+          secretName: metal3-ironic-tls
+      - name: metal3-vmedia-tls
+        secret:
+          defaultMode: 420
+          secretName: metal3-ironic-tls

@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app: bridge-marker
+    app.kubernetes.io/component: network
+    app.kubernetes.io/managed-by: cnao-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    networkaddonsoperator.network.kubevirt.io/version: sha256_494e6565dd0a0f9458dd89979206f9862c06ddb6646dc1c840d7df32
+    prometheus.cnao.io: 'true'
+    tier: node
+  name: bridge-marker
+  namespace: openshift-cnv
+spec:
+  selector:
+    matchLabels:
+      name: bridge-marker
+  template:
+    spec:
+      containers:
+      - env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: registry.redhat.io/container-native-virtualization/bridge-marker-rhel9@sha256:08308aa28219d283af52e8afc940f7fbbcb098c207538a8224249913aa0d525f
+        livenessProbe: null
+        name: bridge-marker
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 15Mi
+        securityContext: {}
+        volumeMounts: []
+      securityContext: {}
+      serviceAccountName: bridge-marker
+      volumes: []

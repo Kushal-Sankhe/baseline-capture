@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: metallb-operator.v4.19.0-202602262001
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: metallb-system
+    olm.permissions.hash: UzJvzn6irulqWsZZ8jA9T90r8EV0ISXvrsiDd
+    operators.coreos.com/metallb-operator.metallb-system: ''
+  name: metallb-operator.v4.19.0-88UXLppcqFPp5CIm69ZhSJiuRJzXoAeWDKYXmy
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: metallb-operator.v4.19.0-88UXLppcqFPp5CIm69ZhSJiuRJzXoAeWDKYXmy
+subjects:
+- kind: ServiceAccount
+  name: controller
+  namespace: metallb-system

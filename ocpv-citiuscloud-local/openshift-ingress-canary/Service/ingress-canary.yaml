@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    ingress.openshift.io/canary: canary_controller
+  name: ingress-canary
+  namespace: openshift-ingress-canary
+spec:
+  ports:
+  - name: 8443-tcp
+    port: 8443
+    protocol: TCP
+    targetPort: 8443
+  - name: 8888-tcp
+    port: 8888
+    protocol: TCP
+    targetPort: 8888
+  selector:
+    ingresscanary.operator.openshift.io/daemonset-ingresscanary: canary_controller
+  type: ClusterIP

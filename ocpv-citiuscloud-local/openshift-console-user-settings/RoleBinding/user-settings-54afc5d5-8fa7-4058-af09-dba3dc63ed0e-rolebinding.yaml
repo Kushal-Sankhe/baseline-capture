@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels: {}
+  name: user-settings-54afc5d5-8fa7-4058-af09-dba3dc63ed0e-rolebinding
+  namespace: openshift-console-user-settings
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: user-settings-54afc5d5-8fa7-4058-af09-dba3dc63ed0e-role
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: User
+  name: ranjit

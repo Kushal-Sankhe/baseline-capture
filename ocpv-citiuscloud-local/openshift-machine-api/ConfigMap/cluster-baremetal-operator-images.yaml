@@ -1,0 +1,17 @@
+apiVersion: v1
+data:
+  images.json: "{\n  \"clusterBaremetalOperator\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7201bb36b0f060b53e66c8e650a66f95a657c10c378033f54f4a863e8de86464\"\
+    ,\n  \"kubeRBACProxy\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860\"\
+    ,\n  \"baremetalOperator\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:42787017942f6fca4ac7a95e28ddda174f7cd94fe2cef11551a6dabefbd85638\"\
+    ,\n  \"baremetalIronic\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0ae23d6b957bf47c3f286e520fdec578eb1930290210ac622cf31227d455d48f\"\
+    ,\n  \"baremetalMachineOsDownloader\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0c11c28c10a2e5c9bcd6c8e1684f8523cf044000d0029803d3d4fdd5d40cf45b\"\
+    ,\n  \"baremetalStaticIpManager\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0118d2a89d0eee047c390e49de6d27a7ae1d9bd96ae6c8a927d4817583f8d80d\"\
+    ,\n  \"baremetalIronicAgent\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2d2729b176787b48be10f44df9e0c9db03795014c4bf67e5b81b2c085be7defe\"\
+    ,\n  \"imageCustomizationController\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:34e8d48d1315750b991f677881aa7f2bb52fcc54a5f4fee88f159306c5c297fd\"\
+    ,\n  \"machineOSImages\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:277c485d3fe561809c76a5d7577dd982828aff265b9a61c639733afd88922929\"\
+    \n}\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: cluster-baremetal-operator-images
+  namespace: openshift-machine-api

@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-lightspeed-zskjt
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-lightspeed
+  name: olm.og.openshift-lightspeed-zskjt.edit-6dixaas3wsdZ5NgDvmCI1omhq8jeUNgT8y5wXP
+rules:
+- apiGroups:
+  - ols.openshift.io
+  resources:
+  - olsconfigs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

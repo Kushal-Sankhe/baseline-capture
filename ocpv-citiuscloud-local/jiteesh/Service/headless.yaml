@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels: {}
+  name: headless
+  namespace: jiteesh
+spec:
+  ports:
+  - name: headless
+    port: 5434
+    protocol: TCP
+    targetPort: 5434
+  selector:
+    network.kubevirt.io/headlessService: headless
+  type: ClusterIP

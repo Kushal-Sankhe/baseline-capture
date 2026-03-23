@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: kubernetes-nmstate-operator.4.19.0-202602262001
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-nmstate
+    olm.permissions.hash: 9IzByEPN0gswB2lnbyTQ9nY5O9jJ7MH1LNEElq
+    operators.coreos.com/kubernetes-nmstate-operator.openshift-nmstate: ''
+  name: kubernetes-nmstate-opera-an46S8gCpxdxc1Tr4EXb5SBFvI0N8oBm0yOgja
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kubernetes-nmstate-opera-an46S8gCpxdxc1Tr4EXb5SBFvI0N8oBm0yOgja
+subjects:
+- kind: ServiceAccount
+  name: nmstate-operator
+  namespace: openshift-nmstate

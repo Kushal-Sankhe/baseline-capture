@@ -1,0 +1,45 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    app: ipam-virt-workloads
+    app.kubernetes.io/component: network
+    app.kubernetes.io/managed-by: cnao-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    networkaddonsoperator.network.kubevirt.io/version: sha256_494e6565dd0a0f9458dd89979206f9862c06ddb6646dc1c840d7df32
+    prometheus.cnao.io: 'true'
+  name: kubevirt-ipam-controller-leader-election-role
+  namespace: openshift-cnv
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch

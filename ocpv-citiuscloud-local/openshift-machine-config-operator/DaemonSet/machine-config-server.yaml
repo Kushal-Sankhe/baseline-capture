@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels: {}
+  name: machine-config-server
+  namespace: openshift-machine-config-operator
+spec:
+  selector:
+    matchLabels:
+      k8s-app: machine-config-server
+  template:
+    spec:
+      containers:
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c1aa7673e6ae9e3cf3f8a2b1e90a4f402cdeb4234deb266ea23f9ae9b6ee5db9
+        livenessProbe: null
+        name: machine-config-server
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 20m
+            memory: 50Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /etc/ssl/mcs
+          name: certs
+        - mountPath: /etc/mcs/bootstrap-token
+          name: node-bootstrap-token
+      securityContext: {}
+      serviceAccountName: machine-config-server
+      volumes:
+      - name: node-bootstrap-token
+        secret:
+          defaultMode: 420
+          secretName: node-bootstrapper-token
+      - name: certs
+        secret:
+          defaultMode: 420
+          secretName: machine-config-server-tls

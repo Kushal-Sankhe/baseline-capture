@@ -1,0 +1,21 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app: containerized-data-importer
+    app.kubernetes.io/component: storage
+    app.kubernetes.io/managed-by: cdi-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    cdi.kubevirt.io: ''
+    operator.cdi.kubevirt.io/createVersion: 4.19.6
+    operator.cdi.kubevirt.io/updateVersion: 4.19.18
+  name: cdi-sa
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cdi
+subjects:
+- kind: ServiceAccount
+  name: cdi-sa
+  namespace: openshift-cnv

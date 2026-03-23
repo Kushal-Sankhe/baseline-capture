@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: eda-manager
+    app.kubernetes.io/created-by: eda-server-operator
+    app.kubernetes.io/instance: controller-manager
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: deployment
+    app.kubernetes.io/part-of: eda-server-operator
+    control-plane: controller-manager
+    olm.deployment-spec-hash: 468LXchf0iWCsToGU2Mg57QLRBcFGI5exbDCck
+    olm.managed: 'true'
+    olm.owner: aap-operator.v2.6.0-0.1772556720
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: aap
+    operators.coreos.com/ansible-automation-platform-operator.aap: ''
+  name: eda-server-operator-controller-manager
+  namespace: aap
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_CONDITION_NAME
+          value: aap-operator.v2.6.0-0.1772556720
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9:v4.18@sha256:784c4667a867abdbec6d31a4bbde52676a0f37f8e448eaae37568a46fcdeace7
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 5m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      - env:
+        - name: ANSIBLE_GATHERING
+          value: explicit
+        - name: ANSIBLE_VERBOSITY
+          value: '0'
+        - name: ANSIBLE_DEBUG_LOGS
+          value: 'false'
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: RELATED_IMAGE_EDA
+          value: registry.redhat.io/ansible-automation-platform-26/eda-controller-rhel9@sha256:0beb42b9bbf21e8c084680be9bac9de78c7a0ced8030a17b8a567fee9249dfd8
+        - name: RELATED_IMAGE_EDA_UI
+          value: registry.redhat.io/ansible-automation-platform-26/eda-controller-ui-rhel9@sha256:084f7fde7307cd0e78e07e8c2136c201cec0eab803137cf7dc0e0c5651aeb843
+        - name: RELATED_IMAGE_EDA_INIT_CONTAINER
+          value: registry.redhat.io/ubi9-minimal:latest@sha256:7c5495d5fad59aaee12abc3cbbd2b283818ee1e814b00dbc7f25bf2d14fa4f0c
+        - name: RELATED_IMAGE_EDA_REDIS
+          value: registry.redhat.io/rhel9/redis-6:1@sha256:0962d18bb5292c0e524354f319b63287c2298a4a2fd34556c68fa285df381427
+        - name: RELATED_IMAGE_EDA_POSTGRES
+          value: registry.redhat.io/rhel9/postgresql-15:1@sha256:5e225c1646251d2509b3a6e45fad23abfb11dd5c45d3224b59178f90deb38a70
+        - name: OPERATOR_CONDITION_NAME
+          value: aap-operator.v2.6.0-0.1772556720
+        envFrom: []
+        image: registry.redhat.io/ansible-automation-platform-26/eda-controller-rhel9-operator@sha256:4e54a45e910e7647eddb0fcdf504a6ce1f5f12e09b2eb5e91df0cdfa4e51ba33
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 6789
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: eda-manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 6789
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: '2'
+            memory: 4000Mi
+          requests:
+            cpu: 10m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: eda-server-operator-controller-manager
+      volumes: []

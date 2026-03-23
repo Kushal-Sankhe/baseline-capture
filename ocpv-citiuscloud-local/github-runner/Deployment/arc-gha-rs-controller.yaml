@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    actions.github.com/controller-service-account-name: arc-gha-rs-controller
+    actions.github.com/controller-service-account-namespace: github-runner
+    app.kubernetes.io/instance: arc
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: gha-rs-controller
+    app.kubernetes.io/namespace: github-runner
+    app.kubernetes.io/part-of: gha-rs-controller
+    app.kubernetes.io/version: 0.13.1
+    helm.sh/chart: gha-rs-controller-0.13.1
+  name: arc-gha-rs-controller
+  namespace: github-runner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: arc
+      app.kubernetes.io/name: gha-rs-controller
+      app.kubernetes.io/namespace: github-runner
+  template:
+    spec:
+      containers:
+      - env:
+        - name: CONTROLLER_MANAGER_CONTAINER_IMAGE
+          value: ghcr.io/actions/gha-runner-scale-set-controller:0.13.1
+        - name: CONTROLLER_MANAGER_POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        envFrom: []
+        image: ghcr.io/actions/gha-runner-scale-set-controller:0.13.1
+        livenessProbe: null
+        name: manager
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: arc-gha-rs-controller
+      volumes:
+      - emptyDir: {}
+        name: tmp

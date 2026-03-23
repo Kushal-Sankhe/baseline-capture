@@ -1,0 +1,80 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: mtc-operator.v1.8.14
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-migration
+    olm.permissions.hash: aVRU6sjpMKyDwBIukXeG15s2wGBvhYDiiyY8Ih
+    operators.coreos.com/mtc-operator.openshift-migration: ''
+  name: mtc-operator.v1.8.14-7qLe2vF3hMzX2Gef2iEbiA0zODLtWO0N0cXsTn
+rules:
+- apiGroups:
+  - oauth.openshift.io
+  resources:
+  - oauthclients
+  verbs:
+  - '*'
+- apiGroups:
+  - ''
+  resources:
+  - namespaces
+  verbs:
+  - '*'
+- apiGroups:
+  - config.openshift.io
+  resources:
+  - infrastructures
+  verbs:
+  - get
+- apiGroups:
+  - security.openshift.io
+  resources:
+  - securitycontextconstraints
+  verbs:
+  - create
+  - list
+  - get
+  - watch
+  - edit
+  - patch
+  - delete
+- apiGroups:
+  - cdi.kubevirt.io
+  resources:
+  - datavolumes
+  verbs:
+  - create
+  - delete
+  - list
+  - watch
+  - get
+- apiGroups:
+  - kubevirt.io
+  resources:
+  - virtualmachines
+  verbs:
+  - update
+  - list
+  - get
+  - watch
+- apiGroups:
+  - kubevirt.io
+  resources:
+  - virtualmachineinstances
+  - virtualmachineinstancemigrations
+  verbs:
+  - list
+  - get
+  - watch
+- apiGroups:
+  - monitoring.coreos.com
+  resourceNames:
+  - k8s
+  resources:
+  - prometheuses/api
+  verbs:
+  - get
+  - create
+  - update

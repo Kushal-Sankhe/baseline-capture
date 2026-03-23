@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-b6a64861c5a92d45-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: nodefeaturegroups.nfd.k8s-sigs.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - nfd.k8s-sigs.io
+  resources:
+  - nodefeaturegroups
+  verbs:
+  - '*'

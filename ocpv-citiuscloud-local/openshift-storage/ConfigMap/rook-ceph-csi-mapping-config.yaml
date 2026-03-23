@@ -1,0 +1,8 @@
+apiVersion: v1
+data:
+  csi-mapping-config-json: '[]'
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: rook-ceph-csi-mapping-config
+  namespace: openshift-storage

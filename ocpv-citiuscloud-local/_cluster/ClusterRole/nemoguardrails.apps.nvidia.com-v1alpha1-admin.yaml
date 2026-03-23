@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-4cbf1c7f807ee68b-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: nemoguardrails.apps.nvidia.com-v1alpha1-admin
+rules:
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoguardrails
+  verbs:
+  - '*'

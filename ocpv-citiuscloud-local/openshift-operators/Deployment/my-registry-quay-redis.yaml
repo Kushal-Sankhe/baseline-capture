@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    quay-component: redis
+    quay-operator/quayregistry: my-registry
+  name: my-registry-quay-redis
+  namespace: openshift-operators
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      quay-component: redis
+      quay-operator/quayregistry: my-registry
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/rhel8/redis-6@sha256:4296656185f16dabd5163d41854aa51f4b074d74ce50f3e38d35fc7dc4513def
+        livenessProbe: null
+        name: redis-master
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '4'
+            memory: 16Gi
+          requests:
+            cpu: 500m
+            memory: 1Gi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: my-registry-quay-redis
+      volumes: []

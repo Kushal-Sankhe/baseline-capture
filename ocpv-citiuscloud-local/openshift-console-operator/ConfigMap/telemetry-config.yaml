@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  SEGMENT_API_HOST: console.redhat.com/connections/api/v1
+  SEGMENT_JS_HOST: console.redhat.com/connections/cdn
+  SEGMENT_PUBLIC_API_KEY: BnuS1RP39EmLQjP21ko67oDjhbl9zpNU
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: telemetry-config
+  namespace: openshift-console-operator

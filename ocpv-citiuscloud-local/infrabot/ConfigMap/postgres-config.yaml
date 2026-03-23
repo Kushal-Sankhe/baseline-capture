@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  PGDATA: /var/lib/postgresql/data/rbl-pg/pgdata
+  POSTGRES_DIALECT: postgres
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: '5432'
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: postgres-config
+  namespace: infrabot

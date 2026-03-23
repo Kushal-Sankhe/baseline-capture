@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: prometheus
+    app.kubernetes.io/component: server
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/part-of: prometheus
+    app.kubernetes.io/version: v3.4.0
+    component: server
+    helm.sh/chart: prometheus-27.16.0
+    release: k10
+  name: prometheus-server
+  namespace: kasten-io
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+      component: server
+      release: k10
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: gcr.io/kasten-images/configmap-reload:8.5.2
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: metrics
+            scheme: HTTP
+          initialDelaySeconds: 2
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: prometheus-server-configmap-reload
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: metrics
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/config
+          name: config-volume
+          readOnly: true
+      - env: []
+        envFrom: []
+        image: gcr.io/kasten-images/prometheus:8.5.2
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /k10/prometheus/-/healthy
+            port: 9090
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 15
+          successThreshold: 1
+          timeoutSeconds: 10
+        name: prometheus-server
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /k10/prometheus/-/ready
+            port: 9090
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 4
+        resources:
+          requests:
+            cpu: 20m
+            memory: 200Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/config
+          name: config-volume
+        - mountPath: /data
+          name: storage-volume
+      initContainers: []
+      securityContext:
+        fsGroup: 65534
+        runAsGroup: 65534
+        runAsNonRoot: true
+        runAsUser: 65534
+      serviceAccountName: prometheus-server
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: k10-k10-prometheus-config
+        name: config-volume
+      - name: storage-volume
+        persistentVolumeClaim:
+          claimName: prometheus-server

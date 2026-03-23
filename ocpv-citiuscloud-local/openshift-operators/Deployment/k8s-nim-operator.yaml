@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    olm.deployment-spec-hash: 32PdTzyB14sYDJBnJxWxR8liq2vw1zTOBoLF0c
+    olm.managed: 'true'
+    olm.owner: nim-operator-certified.v3.0.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-operators
+    operators.coreos.com/nim-operator-certified.openshift-operators: ''
+  name: k8s-nim-operator
+  namespace: openshift-operators
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: nim-operator
+      app.kubernetes.io/name: k8s-nim-operator
+      control-plane: controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+        - name: OPERATOR_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: ENABLE_WEBHOOKS
+          value: 'true'
+        - name: OPERATOR_CONDITION_NAME
+          value: nim-operator-certified.v3.0.2
+        envFrom: []
+        image: nvcr.io/nvidia/cloud-native/k8s-nim-operator@sha256:fadaed25df7d447d9141dc69a25c90a18f7799d47ca6e231805eff5b4e6c4907
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: '1'
+            memory: 256Mi
+          requests:
+            cpu: 500m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /apiserver.local.config/certificates
+          name: apiservice-cert
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: webhook-cert
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: k8s-nim-operator
+      volumes:
+      - name: apiservice-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: apiserver.crt
+          - key: tls.key
+            path: apiserver.key
+          secretName: k8s-nim-operator-service-cert
+      - name: webhook-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: k8s-nim-operator-service-cert

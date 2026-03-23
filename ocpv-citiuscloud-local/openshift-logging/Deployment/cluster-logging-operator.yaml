@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    olm.deployment-spec-hash: 8VCM5a767p2gYjAnZdhYx6BSPp4caGu4nT0tZy
+    olm.managed: 'true'
+    olm.owner: cluster-logging.v6.4.3
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-logging
+    operators.coreos.com/cluster-logging.openshift-logging: ''
+  name: cluster-logging-operator
+  namespace: openshift-logging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: cluster-logging-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: OPERATOR_NAME
+          value: cluster-logging-operator
+        - name: RELATED_IMAGE_VECTOR
+          value: registry.redhat.io/openshift-logging/vector-rhel9@sha256:e8aa371eaef7064e065193b079412fe774cb8620397d6e8c941cbb0bf266f920
+        - name: RELATED_IMAGE_LOG_FILE_METRIC_EXPORTER
+          value: registry.redhat.io/openshift-logging/log-file-metric-exporter-rhel9@sha256:cf378520ceb13f62302469cc3d89025b384c680f581a76f65186c53c962f3001
+        - name: OPERATOR_CONDITION_NAME
+          value: cluster-logging.v6.4.3
+        envFrom: []
+        image: registry.redhat.io/openshift-logging/cluster-logging-rhel9-operator@sha256:68c58d0367283771671c81d8e028c1580d11c2b9cb80fd3af9182a62ba41c068
+        livenessProbe: null
+        name: cluster-logging-operator
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: cluster-logging-operator
+      volumes: []

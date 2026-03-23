@@ -1,0 +1,303 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/component: prometheus
+    app.kubernetes.io/instance: k8s
+    app.kubernetes.io/managed-by: cluster-monitoring-operator
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/part-of: openshift-monitoring
+    app.kubernetes.io/version: 3.2.1
+    managed-by: prometheus-operator
+    operator.prometheus.io/mode: server
+    operator.prometheus.io/name: k8s
+    operator.prometheus.io/shard: '0'
+  name: prometheus-k8s
+  namespace: openshift-monitoring
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: k8s
+      app.kubernetes.io/managed-by: prometheus-operator
+      app.kubernetes.io/name: prometheus
+      operator.prometheus.io/name: k8s
+      operator.prometheus.io/shard: '0'
+      prometheus: k8s
+  serviceName: prometheus-operated
+  template:
+    spec:
+      containers:
+      - env:
+        - name: HTTP_PROXY
+        - name: HTTPS_PROXY
+        - name: NO_PROXY
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b24e74ccc3c0334198237c96bb4f6cfc41cd2d34294b8fa9d9cac8520bfc25fc
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - if [ -x "$(command -v curl)" ]; then exec curl --fail http://localhost:9090/-/healthy;
+              elif [ -x "$(command -v wget)" ]; then exec wget -q -O /dev/null http://localhost:9090/-/healthy;
+              else exit 1; fi
+          failureThreshold: 6
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 3
+        name: prometheus
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - if [ -x "$(command -v curl)" ]; then exec curl --fail http://localhost:9090/-/ready;
+              elif [ -x "$(command -v wget)" ]; then exec wget -q -O /dev/null http://localhost:9090/-/ready;
+              else exit 1; fi
+          failureThreshold: 3
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 3
+        resources:
+          requests:
+            cpu: 70m
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/pki/ca-trust/extracted/pem/
+          name: prometheus-trusted-ca-bundle
+        - mountPath: /etc/prometheus/config_out
+          name: config-out
+          readOnly: true
+        - mountPath: /etc/prometheus/certs
+          name: tls-assets
+          readOnly: true
+        - mountPath: /prometheus
+          name: prometheus-k8s-db
+        - mountPath: /etc/prometheus/secrets/prometheus-k8s-tls
+          name: secret-prometheus-k8s-tls
+          readOnly: true
+        - mountPath: /etc/prometheus/secrets/prometheus-k8s-thanos-sidecar-tls
+          name: secret-prometheus-k8s-thanos-sidecar-tls
+          readOnly: true
+        - mountPath: /etc/prometheus/secrets/kube-rbac-proxy
+          name: secret-kube-rbac-proxy
+          readOnly: true
+        - mountPath: /etc/prometheus/secrets/prometheus-k8s-kube-rbac-proxy-web
+          name: secret-prometheus-k8s-kube-rbac-proxy-web
+          readOnly: true
+        - mountPath: /etc/prometheus/secrets/metrics-client-certs
+          name: secret-metrics-client-certs
+          readOnly: true
+        - mountPath: /etc/prometheus/configmaps/serving-certs-ca-bundle
+          name: configmap-serving-certs-ca-bundle
+          readOnly: true
+        - mountPath: /etc/prometheus/configmaps/kubelet-serving-ca-bundle
+          name: configmap-kubelet-serving-ca-bundle
+          readOnly: true
+        - mountPath: /etc/prometheus/configmaps/metrics-client-ca
+          name: configmap-metrics-client-ca
+          readOnly: true
+        - mountPath: /etc/prometheus/rules/prometheus-k8s-rulefiles-0
+          name: prometheus-k8s-rulefiles-0
+        - mountPath: /etc/prometheus/web_config/web-config.yaml
+          name: web-config
+          readOnly: true
+          subPath: web-config.yaml
+      - env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: SHARD
+          value: '0'
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:002688fde0222b6a747fa2c669dd8f706750d48d181a7a7494f0624bb1d180e4
+        livenessProbe: null
+        name: config-reloader
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 10Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/prometheus/config
+          name: config
+        - mountPath: /etc/prometheus/config_out
+          name: config-out
+        - mountPath: /etc/prometheus/web_config/web-config.yaml
+          name: web-config
+          readOnly: true
+          subPath: web-config.yaml
+        - mountPath: /etc/prometheus/rules/prometheus-k8s-rulefiles-0
+          name: prometheus-k8s-rulefiles-0
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b9d76d72e7c25bdf1b1584ca2ee33feaa860fe7e5d56831afaf679c7006c067d
+        livenessProbe: null
+        name: thanos-sidecar
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 25Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/tls/grpc
+          name: secret-grpc-tls
+        - mountPath: /etc/thanos/config
+          name: thanos-prometheus-http-client-file
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy-web
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 15Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: secret-prometheus-k8s-tls
+        - mountPath: /etc/kube-rbac-proxy
+          name: secret-prometheus-k8s-kube-rbac-proxy-web
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 15Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: secret-prometheus-k8s-tls
+        - mountPath: /etc/tls/client
+          name: configmap-metrics-client-ca
+          readOnly: true
+        - mountPath: /etc/kube-rbac-proxy
+          name: secret-kube-rbac-proxy
+      - env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.podIP
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy-thanos
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 10Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: secret-prometheus-k8s-thanos-sidecar-tls
+          readOnly: true
+        - mountPath: /etc/kube-rbac-proxy
+          name: secret-kube-rbac-proxy
+          readOnly: true
+        - mountPath: /etc/tls/client
+          name: configmap-metrics-client-ca
+          readOnly: true
+      securityContext:
+        fsGroup: 65534
+        runAsNonRoot: true
+        runAsUser: 65534
+      serviceAccountName: prometheus-k8s
+      volumes:
+      - name: config
+        secret:
+          defaultMode: 420
+          secretName: prometheus-k8s
+      - name: tls-assets
+        projected:
+          defaultMode: 420
+          sources:
+          - secret:
+              name: prometheus-k8s-tls-assets-0
+      - emptyDir:
+          medium: Memory
+        name: config-out
+      - name: secret-prometheus-k8s-tls
+        secret:
+          defaultMode: 420
+          secretName: prometheus-k8s-tls
+      - name: secret-prometheus-k8s-thanos-sidecar-tls
+        secret:
+          defaultMode: 420
+          secretName: prometheus-k8s-thanos-sidecar-tls
+      - name: secret-kube-rbac-proxy
+        secret:
+          defaultMode: 420
+          secretName: kube-rbac-proxy
+      - name: secret-prometheus-k8s-kube-rbac-proxy-web
+        secret:
+          defaultMode: 420
+          secretName: prometheus-k8s-kube-rbac-proxy-web
+      - name: secret-metrics-client-certs
+        secret:
+          defaultMode: 420
+          secretName: metrics-client-certs
+      - configMap:
+          defaultMode: 420
+          name: serving-certs-ca-bundle
+        name: configmap-serving-certs-ca-bundle
+      - configMap:
+          defaultMode: 420
+          name: kubelet-serving-ca-bundle
+        name: configmap-kubelet-serving-ca-bundle
+      - configMap:
+          defaultMode: 420
+          name: metrics-client-ca
+        name: configmap-metrics-client-ca
+      - configMap:
+          defaultMode: 420
+          name: prometheus-k8s-rulefiles-0
+        name: prometheus-k8s-rulefiles-0
+      - name: web-config
+        secret:
+          defaultMode: 420
+          secretName: prometheus-k8s-web-config
+      - name: thanos-prometheus-http-client-file
+        secret:
+          defaultMode: 420
+          secretName: prometheus-k8s-thanos-prometheus-http-client-file
+      - emptyDir: {}
+        name: prometheus-k8s-db
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: prometheus-trusted-ca-bundle
+        name: prometheus-trusted-ca-bundle
+      - name: secret-grpc-tls
+        secret:
+          defaultMode: 420
+          secretName: prometheus-k8s-grpc-tls-6ctkmoii1nvnv
+  volumeClaimTemplates: []

@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels: {}
+  name: system:openshift:scc:qdrant-fsgroup
+  namespace: vector
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:openshift:scc:qdrant-fsgroup
+subjects:
+- kind: ServiceAccount
+  name: qdrant
+  namespace: vector

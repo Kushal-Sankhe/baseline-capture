@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: logging-allow-internal
+  namespace: kasten-io
+spec:
+  egress: []
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          release: k10
+    ports:
+    - port: 24224
+      protocol: TCP
+    - port: 24225
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      release: k10
+      run: logging-svc
+  policyTypes:
+  - Ingress

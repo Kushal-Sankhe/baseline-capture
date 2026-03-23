@@ -1,0 +1,13 @@
+apiVersion: v1
+data:
+  disableVersionChecks: 'true'
+  generateRbdOMapInfo: 'true'
+  manageNoobaaSubscription: 'false'
+  useHostNetworkForCsiControllers: 'false'
+kind: ConfigMap
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/ocs-client-operator.openshift-storage: ''
+  name: ocs-client-operator-config
+  namespace: openshift-storage

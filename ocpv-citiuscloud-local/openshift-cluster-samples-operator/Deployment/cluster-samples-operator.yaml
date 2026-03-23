@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: cluster-samples-operator
+  namespace: openshift-cluster-samples-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: cluster-samples-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: OPERATOR_NAME
+          value: cluster-samples-operator
+        - name: RELEASE_VERSION
+          value: 4.19.10
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:19e188fd1a5ed0b144af89d76f2838e64153631a15f2bc1ee20f96d44ebe2d2c
+        livenessProbe: null
+        name: cluster-samples-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/secrets
+          name: samples-operator-tls
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:19e188fd1a5ed0b144af89d76f2838e64153631a15f2bc1ee20f96d44ebe2d2c
+        livenessProbe: null
+        name: cluster-samples-operator-watch
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: cluster-samples-operator
+      volumes:
+      - name: samples-operator-tls
+        secret:
+          defaultMode: 420
+          secretName: samples-operator-tls

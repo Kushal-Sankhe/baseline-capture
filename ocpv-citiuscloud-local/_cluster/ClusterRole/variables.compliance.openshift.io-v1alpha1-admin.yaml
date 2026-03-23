@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-1592ac5e044b30c4-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: variables.compliance.openshift.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - compliance.openshift.io
+  resources:
+  - variables
+  verbs:
+  - '*'

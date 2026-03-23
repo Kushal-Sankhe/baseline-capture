@@ -1,0 +1,9 @@
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/lightspeed-operator.openshift-lightspeed: ''
+  name: lightspeed-operator-controller-manager
+  namespace: openshift-lightspeed

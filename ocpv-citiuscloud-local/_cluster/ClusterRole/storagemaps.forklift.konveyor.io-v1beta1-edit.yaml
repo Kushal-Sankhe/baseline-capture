@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-810818dfd5eee9ec-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: storagemaps.forklift.konveyor.io-v1beta1-edit
+rules:
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - storagemaps
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

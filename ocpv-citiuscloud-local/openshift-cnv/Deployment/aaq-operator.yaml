@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: quota-management
+    app.kubernetes.io/managed-by: olm
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    olm.deployment-spec-hash: 5iuMK2HR40366PzD8IdQFaXQjUaqsGLTzbJ0s0
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-operator.v4.19.18
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cnv
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: aaq-operator
+  namespace: openshift-cnv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: aaq-operator
+      operator.aaq.kubevirt.io: ''
+  template:
+    spec:
+      containers:
+      - env:
+        - name: DEPLOY_CLUSTER_RESOURCES
+          value: 'true'
+        - name: OPERATOR_VERSION
+          value: 4.19.18
+        - name: CONTROLLER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/aaq-controller-rhel9@sha256:53452bdea5a7e596d47cd21af250a12c313c25d5a20e6e133d6459dcf5d501bf
+        - name: AAQ_SERVER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/aaq-server-rhel9@sha256:eaa34f906713a75a86c3c3cfb84858992bb8289b3448a660b6b748c65616caaf
+        - name: VERBOSITY
+          value: '1'
+        - name: PULL_POLICY
+          value: IfNotPresent
+        - name: MONITORING_NAMESPACE
+        - name: OPERATOR_CONDITION_NAME
+          value: kubevirt-hyperconverged-operator.v4.19.18
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/aaq-operator-rhel9@sha256:ff8fe733f48135c1984e880d966bdbcee8642e3718430ab0cf86ec93db1a9253
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: aaq-operator
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 150Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: aaq-operator
+      volumes: []

@@ -1,0 +1,103 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: schedule
+    app.kubernetes.io/managed-by: olm
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    control-plane: ssp-operator
+    name: ssp-operator
+    olm.deployment-spec-hash: 25k7oJAKnWzGhS4fuNvyQ9jqnOuxbNWFfERrGp
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-operator.v4.19.18
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cnv
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: ssp-operator
+  namespace: openshift-cnv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: ssp-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: VALIDATOR_IMAGE
+          value: registry.redhat.io/container-native-virtualization/kubevirt-template-validator-rhel9@sha256:25fea97c5b852a3cf9f2ab1b1ee8b222512f1cbed4196bc120a7183ab58c9cf6
+        - name: OPERATOR_VERSION
+          value: 4.19.18
+        - name: VM_CONSOLE_PROXY_IMAGE
+          value: registry.redhat.io/container-native-virtualization/vm-console-proxy-rhel9@sha256:e5b76457057f076ee06aea8bdcc4f4274cdaf2b1078d84d060eeccb852ed5fe8
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: OPERATOR_CONDITION_NAME
+          value: kubevirt-hyperconverged-operator.v4.19.18
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/kubevirt-ssp-operator-rhel9@sha256:b99b08f9838b5d0a670c408dc8030538e55dab4d9501881b79d43143927b87aa
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 200m
+            memory: 150Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /apiserver.local.config/certificates
+          name: apiservice-cert
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: webhook-cert
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: ssp-operator
+      volumes:
+      - name: apiservice-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: apiserver.crt
+          - key: tls.key
+            path: apiserver.key
+          secretName: ssp-operator-service-cert
+      - name: webhook-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: ssp-operator-service-cert

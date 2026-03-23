@@ -1,0 +1,34 @@
+apiVersion: v1
+data:
+  nginx.conf: "\n# Do not comment/un-comment without any reference.\n\nworker_processes\
+    \ auto;\nerror_log /var/log/nginx/error.log;\npid /var/lib/nginx/tmp/nginx.pid;\n\
+    \n# Load dynamic modules. See /usr/share/doc/nginx/README.dynamic.\ninclude /usr/share/nginx/modules/*.conf;\n\
+    \nevents {\n    worker_connections 1024;\n}\n\nhttp {\n    # Use directories writable\
+    \ by unprivileged users.\n    client_body_temp_path /var/lib/nginx/tmp/client_temp;\n\
+    \    proxy_temp_path       /var/lib/nginx/tmp/proxy_temp_path;\n    fastcgi_temp_path\
+    \     /var/lib/nginx/tmp/fastcgi_temp;\n    uwsgi_temp_path       /var/lib/nginx/tmp/uwsgi_temp;\n\
+    \    scgi_temp_path        /var/lib/nginx/tmp/scgi_temp;\n\n    log_format  main\
+    \  '$remote_addr - $remote_user [$time_local] \"$request\" '\n               \
+    \       '$status $body_bytes_sent \"$http_referer\" '\n                      '\"\
+    $http_user_agent\" \"$http_x_forwarded_for\"';\n\n    access_log  /var/log/nginx/access.log\
+    \  main;\n\n    sendfile            on;\n    tcp_nopush          on;\n    tcp_nodelay\
+    \         on;\n    keepalive_timeout   65;\n    types_hash_max_size 4096;\n\n\
+    \    include             /etc/nginx/mime.types;\n    default_type        application/octet-stream;\n\
+    \n    # Load modular configuration files from the /etc/nginx/conf.d directory.\n\
+    \    # See http://nginx.org/en/docs/ngx_core_module.html#include\n    # for more\
+    \ information.\n    include /opt/app-root/etc/nginx.d/*.conf;\n\n    server {\n\
+    \        listen       9001 ssl;\n        listen       [::]:9001 ssl;\n       \
+    \ ssl_certificate /var/serving-cert/tls.crt;\n        ssl_certificate_key /var/serving-cert/tls.key;\n\
+    \        location / {\n            root   /opt/app-root/src;\n        }\n    \
+    \    location /compatibility/ {\n            root   /opt/app-root/src;\n     \
+    \   }\n        error_page   500 502 503 504  /50x.html;\n        location = /50x.html\
+    \ {\n            root   /usr/share/nginx/html;\n        }\n        ssi on;\n \
+    \       add_header Last-Modified $date_gmt;\n        add_header Cache-Control\
+    \ 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0';\n      \
+    \  if_modified_since off;\n        expires off;\n        etag off;\n    }\n\n\
+    }\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: odf-console-nginx-conf
+  namespace: openshift-storage

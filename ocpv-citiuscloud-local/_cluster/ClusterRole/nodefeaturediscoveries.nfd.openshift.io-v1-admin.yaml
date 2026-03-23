@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-e14b8143da34776a-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: nodefeaturediscoveries.nfd.openshift.io-v1-admin
+rules:
+- apiGroups:
+  - nfd.openshift.io
+  resources:
+  - nodefeaturediscoveries
+  verbs:
+  - '*'

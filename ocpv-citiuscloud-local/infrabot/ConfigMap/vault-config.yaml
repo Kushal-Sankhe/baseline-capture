@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  vault.hcl: "ui = true\n\nlistener \"tcp\" {\n  address     = \"0.0.0.0:8200\"\n\
+    \  tls_disable = 1\n}\n\nstorage \"raft\" {\n  path = \"/vault/data\"\n  node_id\
+    \ = \"vault-0\"\n}\n\ndisable_mlock = true\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: vault-config
+  namespace: infrabot

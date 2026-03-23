@@ -1,0 +1,22 @@
+apiVersion: v1
+data:
+  ceph.conf: '
+
+    [global]
+
+    auth_cluster_required = cephx
+
+    auth_service_required = cephx
+
+    auth_client_required = cephx
+
+    '
+  keyring: ''
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/component: ocs-metrics-exporter
+    app.kubernetes.io/name: ocs-metrics-exporter
+    app.kubernetes.io/version: 4.19.6
+  name: ocs-metrics-exporter-ceph-conf
+  namespace: openshift-storage

@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  config-file.yaml: "authorization:\n  resourceAttributes:\n    apiVersion: v1\n \
+    \   resource: namespace\n    subresource: metrics\n    namespace: openshift-machine-config-operator"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: kube-rbac-proxy
+  namespace: openshift-machine-config-operator

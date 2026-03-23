@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: cephcsi-operator.v4.19.6-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    olm.permissions.hash: 2hS9f9vRqOy8pks6VQW8e1O9FcsfqlxOshuVIk
+    operators.coreos.com/cephcsi-operator.openshift-storage: ''
+  name: cephcsi-operator.v4.19.6--RfxJTJDBsPfa17CTyIpHa3f8cfoDXaQhWvq79
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cephcsi-operator.v4.19.6--RfxJTJDBsPfa17CTyIpHa3f8cfoDXaQhWvq79
+subjects:
+- kind: ServiceAccount
+  name: ceph-csi-cephfs-nodeplugin-sa
+  namespace: openshift-storage

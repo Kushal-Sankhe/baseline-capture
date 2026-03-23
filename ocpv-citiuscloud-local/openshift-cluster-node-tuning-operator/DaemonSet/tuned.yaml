@@ -1,0 +1,138 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    openshift-app: tuned
+  name: tuned
+  namespace: openshift-cluster-node-tuning-operator
+spec:
+  selector:
+    matchLabels:
+      openshift-app: tuned
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: OCP_NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: RESYNC_PERIOD
+          value: '600'
+        - name: RELEASE_VERSION
+          value: 4.19.10
+        - name: CLUSTER_NODE_TUNED_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:84327395118eb7630accba4413155f83a4afff0e52177b3a1db21c9369d4db41
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:84327395118eb7630accba4413155f83a4afff0e52177b3a1db21c9369d4db41
+        livenessProbe: null
+        name: tuned
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          privileged: true
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/modprobe.d
+          mountPropagation: HostToContainer
+          name: etc-modprobe-d
+        - mountPath: /etc/sysconfig
+          mountPropagation: HostToContainer
+          name: etc-sysconfig
+        - mountPath: /etc/kubernetes
+          mountPropagation: HostToContainer
+          name: etc-kubernetes
+          readOnly: true
+        - mountPath: /etc/sysctl.d
+          mountPropagation: HostToContainer
+          name: etc-sysctl-d
+          readOnly: true
+        - mountPath: /etc/sysctl.conf
+          mountPropagation: HostToContainer
+          name: etc-sysctl-conf
+          readOnly: true
+        - mountPath: /etc/systemd
+          mountPropagation: HostToContainer
+          name: etc-systemd
+        - mountPath: /etc/tuned
+          name: etc-tuned
+        - mountPath: /run
+          mountPropagation: HostToContainer
+          name: run
+        - mountPath: /sys
+          mountPropagation: HostToContainer
+          name: sys
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /lib/modules
+          mountPropagation: HostToContainer
+          name: lib-modules
+          readOnly: true
+        - mountPath: /var/lib/kubelet
+          mountPropagation: HostToContainer
+          name: var-lib-kubelet
+          readOnly: true
+        - mountPath: /host
+          mountPropagation: HostToContainer
+          name: host
+      securityContext: {}
+      serviceAccountName: tuned
+      volumes:
+      - hostPath:
+          path: /etc/modprobe.d
+          type: Directory
+        name: etc-modprobe-d
+      - hostPath:
+          path: /etc/sysconfig
+          type: Directory
+        name: etc-sysconfig
+      - hostPath:
+          path: /etc/kubernetes
+          type: Directory
+        name: etc-kubernetes
+      - hostPath:
+          path: /etc/sysctl.d
+          type: Directory
+        name: etc-sysctl-d
+      - hostPath:
+          path: /etc/sysctl.conf
+          type: File
+        name: etc-sysctl-conf
+      - hostPath:
+          path: /etc/systemd
+          type: Directory
+        name: etc-systemd
+      - hostPath:
+          path: /run
+          type: Directory
+        name: run
+      - hostPath:
+          path: /sys
+          type: Directory
+        name: sys
+      - hostPath:
+          path: /lib/modules
+          type: Directory
+        name: lib-modules
+      - hostPath:
+          path: /var/lib/kubelet
+          type: Directory
+        name: var-lib-kubelet
+      - hostPath:
+          path: /
+          type: Directory
+        name: host
+      - emptyDir:
+          medium: Memory
+        name: etc-tuned
+      - emptyDir:
+          medium: Memory
+        name: tmp

@@ -1,0 +1,15 @@
+apiVersion: v1
+data:
+  nginx.conf: "error_log /dev/stdout info;\nevents {}\nhttp {\n  access_log      \
+    \   /dev/stdout;\n  include            /etc/nginx/mime.types;\n  default_type\
+    \       application/octet-stream;\n  keepalive_timeout  65;\n  server {\n    listen\
+    \              9443 ssl;\n    ssl_certificate     /var/serving-cert/tls.crt;\n\
+    \    ssl_certificate_key /var/serving-cert/tls.key;\n    root                /opt/app-root/src;\n\
+    \  }\n}\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: forklift
+    service: forklift-ui-plugin
+  name: nginx-conf
+  namespace: openshift-mtv

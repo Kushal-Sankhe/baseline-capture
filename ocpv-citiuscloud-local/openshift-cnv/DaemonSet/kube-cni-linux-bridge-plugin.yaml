@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app: cni-linux-bridge-plugin
+    app.kubernetes.io/component: network
+    app.kubernetes.io/managed-by: cnao-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    networkaddonsoperator.network.kubevirt.io/version: sha256_494e6565dd0a0f9458dd89979206f9862c06ddb6646dc1c840d7df32
+    prometheus.cnao.io: 'true'
+    tier: node
+  name: kube-cni-linux-bridge-plugin
+  namespace: openshift-cnv
+spec:
+  selector:
+    matchLabels:
+      name: kube-cni-linux-bridge-plugin
+  template:
+    spec:
+      containers:
+      - env: []
+        image: registry.redhat.io/container-native-virtualization/cnv-containernetworking-plugins-rhel9@sha256:1c730d4ad7e05e9405baa9721115f5bf77494a43c79d96a0b0429ced54009f33
+        livenessProbe: null
+        name: cni-plugins
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 15Mi
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - mountPath: /opt/cni/bin
+          name: cnibin
+      securityContext: {}
+      serviceAccountName: linux-bridge
+      volumes:
+      - hostPath:
+          path: /var/lib/cni/bin
+          type: ''
+        name: cnibin

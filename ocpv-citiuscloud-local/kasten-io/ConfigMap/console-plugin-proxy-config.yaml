@@ -1,0 +1,26 @@
+apiVersion: v1
+data:
+  nginx.conf: "pid /var/run/nginx/nginx.pid;\nerror_log /dev/stdout info;\nevents\
+    \ {\n    worker_connections 1024;\n}\nhttp {\n    access_log /dev/stdout;\n  \
+    \  server {\n        listen 8080;\n        server_name console-plugin-proxy.dashboardbff;\n\
+    \        location / {\n            proxy_pass http://dashboardbff-svc.kasten-io:8000;\n\
+    \        }\n    }\n    server {\n        listen 9443 ssl;\n        server_name\
+    \ console-plugin-proxy.dashboardbff;\n        ssl_certificate /etc/nginx/ssl/tls.crt;\n\
+    \        ssl_certificate_key /etc/nginx/ssl/tls.key;\n        location / {\n \
+    \           proxy_pass http://dashboardbff-svc.kasten-io:8000;\n        }\n  \
+    \  }\n}\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/component: console-plugin-proxy
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    component: console-plugin-proxy
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: console-plugin-proxy-config
+  namespace: kasten-io

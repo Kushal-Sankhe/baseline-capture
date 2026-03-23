@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels: {}
+  name: mongo
+  namespace: sts-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mongo
+  serviceName: mongo
+  template:
+    spec:
+      containers:
+      - env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: mongodb-secret
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: mongodb-secret
+        image: docker.io/library/mongo:6.0
+        livenessProbe:
+          exec:
+            command:
+            - mongosh
+            - --quiet
+            - --username
+            - $(MONGO_INITDB_ROOT_USERNAME)
+            - --password
+            - $(MONGO_INITDB_ROOT_PASSWORD)
+            - --authenticationDatabase
+            - admin
+            - --eval
+            - 'db.adminCommand({ ping: 1 })'
+          failureThreshold: 5
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: mongo
+        readinessProbe:
+          exec:
+            command:
+            - mongosh
+            - --quiet
+            - --username
+            - $(MONGO_INITDB_ROOT_USERNAME)
+            - --password
+            - $(MONGO_INITDB_ROOT_PASSWORD)
+            - --authenticationDatabase
+            - admin
+            - --eval
+            - 'db.adminCommand({ ping: 1 })'
+          failureThreshold: 3
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources: {}
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /data/db
+          name: mongo-volume
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      creationTimestamp: null
+      name: mongo-volume
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 1Gi
+      storageClassName: ocs-storagecluster-ceph-rbd
+      volumeMode: Filesystem
+    status:
+      phase: Pending

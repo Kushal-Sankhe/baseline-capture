@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-74150a7350b0d139-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: miganalytics.migration.openshift.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - miganalytics
+  verbs:
+  - '*'

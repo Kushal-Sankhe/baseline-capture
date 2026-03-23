@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels: {}
+  name: apiserver
+  namespace: openshift-kube-apiserver
+spec:
+  ports:
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: 6443
+  - name: insecure-readyz
+    port: 6080
+    protocol: TCP
+    targetPort: 6080
+  - name: check-endpoints
+    port: 17697
+    protocol: TCP
+    targetPort: 17697
+  selector:
+    apiserver: 'true'
+  type: ClusterIP

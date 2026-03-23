@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: storage
+    app.kubernetes.io/managed-by: olm
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    olm.deployment-spec-hash: 7cciuCFtGHzUgddWhs5qc2l1l3GJ5SBLHHwJg1
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-operator.v4.19.18
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cnv
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: cdi-operator
+  namespace: openshift-cnv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: cdi-operator
+      operator.cdi.kubevirt.io: ''
+  template:
+    spec:
+      containers:
+      - env:
+        - name: DEPLOY_CLUSTER_RESOURCES
+          value: 'true'
+        - name: OPERATOR_VERSION
+          value: 4.19.18
+        - name: CONTROLLER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-cdi-controller-rhel9@sha256:a0e8b0ffe659c5c47704c04ff80a250a465acdc7a9f1e8abd39779f96465514d
+        - name: IMPORTER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-cdi-importer-rhel9@sha256:2d752dbd77abbd728b3bdb60fe6995618db80707c85d4d576cbd4341af276a9b
+        - name: CLONER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-cdi-cloner-rhel9@sha256:5bfcc792bac6b09c5fab1528c4c3facc2754fdbc79d561ee98210bdefd01d13a
+        - name: OVIRT_POPULATOR_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-rhv-populator-rhel8@sha256:4b7d449287c66448040e531be9b7ac92c977356b8aa75d30de0720e52f7b7566
+        - name: APISERVER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-cdi-apiserver-rhel9@sha256:d741f310448d37efd583b0d77431298097c1940ebfc2a78c48cd771d2193e57b
+        - name: UPLOAD_SERVER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-cdi-uploadserver-rhel9@sha256:1aaca341946ad329a8b5e1c330c997176ace98b6eb6a6f0daaf181f5346f1959
+        - name: UPLOAD_PROXY_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-cdi-uploadproxy-rhel9@sha256:a6596290f2ccc674582c5133a3c670802ebddf7b262f82b83e38fcbbf8ce62b0
+        - name: VERBOSITY
+          value: '1'
+        - name: PULL_POLICY
+          value: IfNotPresent
+        - name: MONITORING_NAMESPACE
+        - name: OPERATOR_CONDITION_NAME
+          value: kubevirt-hyperconverged-operator.v4.19.18
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/virt-cdi-operator-rhel9@sha256:690f01ed5c9395efc3bfcfc7728866e256454e0b5a0ee8e4501d45c0e5ba7472
+        livenessProbe: null
+        name: cdi-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 100m
+            memory: 150Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: cdi-operator
+      volumes: []

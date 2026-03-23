@@ -1,0 +1,32 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: compliance-operator.v1.8.2
+  namespace: openshift-compliance
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: compliance-operator.v1.8.2
+subjects:
+- kind: ServiceAccount
+  name: api-resource-collector
+- kind: ServiceAccount
+  name: compliance-operator
+- kind: ServiceAccount
+  name: remediation-aggregator
+- kind: ServiceAccount
+  name: api-resource-collector
+- kind: ServiceAccount
+  name: compliance-operator
+- kind: ServiceAccount
+  name: profileparser
+- kind: ServiceAccount
+  name: remediation-aggregator
+- kind: ServiceAccount
+  name: rerunner
+- kind: ServiceAccount
+  name: resultscollector
+- kind: ServiceAccount
+  name: resultserver

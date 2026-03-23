@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    olm.deployment-spec-hash: bexsGGZTTspDPgbn8FSg6Ifm8khbVtbhZuUmos
+    olm.managed: 'true'
+    olm.owner: portworx-operator.v25.6.0
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-operators
+    operators.coreos.com/portworx-certified.openshift-operators: ''
+  name: portworx-operator
+  namespace: openshift-operators
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: portworx-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_NAME
+          value: portworx-operator
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: OPERATOR_CONDITION_NAME
+          value: portworx-operator.v25.6.0
+        envFrom: []
+        image: registry.connect.redhat.com/portworx/openstorage-operator@sha256:05bae3723b40ba5c6ae9d78109bfc4ef1f4bbc9247fc4e17bb8c494f1d1a2412
+        livenessProbe: null
+        name: portworx-operator
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: portworx-operator
+      volumes: []

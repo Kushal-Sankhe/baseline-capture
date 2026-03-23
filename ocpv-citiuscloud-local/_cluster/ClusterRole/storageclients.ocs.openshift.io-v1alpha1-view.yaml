@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a669c6897808109e-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: storageclients.ocs.openshift.io-v1alpha1-view
+rules:
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - storageclients
+  verbs:
+  - get
+  - list
+  - watch

@@ -1,0 +1,21 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: kasten-io-k10-k10-mc-admin
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: k10-mc-admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: k10:admins

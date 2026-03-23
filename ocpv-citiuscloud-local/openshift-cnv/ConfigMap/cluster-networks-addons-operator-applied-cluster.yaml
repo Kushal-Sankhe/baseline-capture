@@ -1,0 +1,14 @@
+apiVersion: v1
+data:
+  applied: '{"multus":{},"linuxBridge":{},"kubeMacPool":{"rangeStart":"02:b2:9c:00:00:00","rangeEnd":"02:b2:9c:ff:ff:ff"},"imagePullPolicy":"IfNotPresent","kubevirtIpamController":{},"selfSignConfiguration":{"caRotateInterval":"48h0m0s","caOverlapInterval":"24h0m0s","certRotateInterval":"24h0m0s","certOverlapInterval":"12h0m0s"},"placementConfiguration":{"infra":{"affinity":{"nodeAffinity":{"preferredDuringSchedulingIgnoredDuringExecution":[{"weight":10,"preference":{"matchExpressions":[{"key":"node-role.kubernetes.io/control-plane","operator":"Exists"}]}},{"weight":1,"preference":{"matchExpressions":[{"key":"node-role.kubernetes.io/master","operator":"Exists"}]}}]}}},"workloads":{"nodeSelector":{"kubernetes.io/os":"linux"},"affinity":{},"tolerations":[{"key":"node.kubernetes.io/unschedulable","operator":"Exists","effect":"NoSchedule"}]}},"tlsSecurityProfile":{"type":"Intermediate","intermediate":{}}}'
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/component: network
+    app.kubernetes.io/managed-by: cnao-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    networkaddonsoperator.network.kubevirt.io/version: sha256_494e6565dd0a0f9458dd89979206f9862c06ddb6646dc1c840d7df32
+    prometheus.cnao.io: 'true'
+  name: cluster-networks-addons-operator-applied-cluster
+  namespace: openshift-cnv

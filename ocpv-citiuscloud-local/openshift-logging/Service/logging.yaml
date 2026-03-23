@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/component: collector
+    app.kubernetes.io/instance: logging
+    app.kubernetes.io/managed-by: cluster-logging-operator
+    app.kubernetes.io/name: vector
+    app.kubernetes.io/part-of: cluster-logging
+    app.kubernetes.io/version: 6.4.0
+    logging.observability.openshift.io/service-type: metrics
+  name: logging
+  namespace: openshift-logging
+spec:
+  ports:
+  - name: metrics
+    port: 24231
+    protocol: TCP
+    targetPort: metrics
+  selector:
+    app.kubernetes.io/component: collector
+    app.kubernetes.io/instance: logging
+    app.kubernetes.io/managed-by: cluster-logging-operator
+    app.kubernetes.io/name: vector
+    app.kubernetes.io/part-of: cluster-logging
+  type: ClusterIP

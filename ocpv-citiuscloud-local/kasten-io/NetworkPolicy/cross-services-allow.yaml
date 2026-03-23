@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cross-services-allow
+  namespace: kasten-io
+spec:
+  egress: []
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          release: k10
+    ports:
+    - port: 8000
+      protocol: TCP
+    - port: 11211
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      release: k10
+  policyTypes:
+  - Ingress

@@ -1,0 +1,164 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    apiserver: 'true'
+    app: openshift-apiserver
+    revision: '1'
+  name: apiserver
+  namespace: openshift-apiserver
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      apiserver: 'true'
+      app: openshift-apiserver-a
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9052cf7dfe3f248bab69a0cdab928fce2c948dc646bc87ae434351430cb60b21
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: livez?exclude=etcd
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 10
+        name: openshift-apiserver
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: readyz?exclude=etcd&exclude=etcd-readiness
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 200Mi
+        securityContext:
+          privileged: true
+          readOnlyRootFilesystem: false
+          runAsUser: 0
+        startupProbe:
+          failureThreshold: 30
+          httpGet:
+            path: livez
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 10
+        volumeMounts:
+        - mountPath: /var/lib/kubelet/
+          name: node-pullsecrets
+          readOnly: true
+        - mountPath: /var/run/configmaps/config
+          name: config
+        - mountPath: /var/run/configmaps/audit
+          name: audit
+        - mountPath: /var/run/secrets/etcd-client
+          name: etcd-client
+        - mountPath: /var/run/configmaps/etcd-serving-ca
+          name: etcd-serving-ca
+        - mountPath: /var/run/configmaps/image-import-ca
+          name: image-import-ca
+        - mountPath: /var/run/configmaps/trusted-ca-bundle
+          name: trusted-ca-bundle
+        - mountPath: /var/run/secrets/serving-cert
+          name: serving-cert
+        - mountPath: /var/run/secrets/encryption-config
+          name: encryption-config
+        - mountPath: /var/log/openshift-apiserver
+          name: audit-dir
+      - env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:47f505ef3bc17e5032fbd3bd109523240a1e334171753395cb07ba0e7261bc5f
+        livenessProbe: null
+        name: openshift-apiserver-check-endpoints
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers:
+      - image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9052cf7dfe3f248bab69a0cdab928fce2c948dc646bc87ae434351430cb60b21
+        name: fix-audit-permissions
+      securityContext: {}
+      serviceAccountName: openshift-apiserver-sa
+      volumes:
+      - hostPath:
+          path: /var/lib/kubelet/
+          type: Directory
+        name: node-pullsecrets
+      - configMap:
+          defaultMode: 420
+          name: config
+        name: config
+      - configMap:
+          defaultMode: 420
+          name: audit-1
+        name: audit
+      - name: etcd-client
+        secret:
+          defaultMode: 384
+          secretName: etcd-client
+      - configMap:
+          defaultMode: 420
+          name: etcd-serving-ca
+        name: etcd-serving-ca
+      - configMap:
+          defaultMode: 420
+          name: image-import-ca
+          optional: true
+        name: image-import-ca
+      - name: serving-cert
+        secret:
+          defaultMode: 384
+          secretName: serving-cert
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: trusted-ca-bundle
+          optional: true
+        name: trusted-ca-bundle
+      - name: encryption-config
+        secret:
+          defaultMode: 384
+          optional: true
+          secretName: encryption-config-1
+      - hostPath:
+          path: /var/log/openshift-apiserver
+          type: ''
+        name: audit-dir

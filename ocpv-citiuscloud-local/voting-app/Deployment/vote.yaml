@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: vote
+  name: vote
+  namespace: voting-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: vote
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: dockersamples/examplevotingapp_vote
+        livenessProbe: null
+        name: vote
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

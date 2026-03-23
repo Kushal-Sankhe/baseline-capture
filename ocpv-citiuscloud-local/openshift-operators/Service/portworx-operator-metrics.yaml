@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    name: portworx-operator
+  name: portworx-operator-metrics
+  namespace: openshift-operators
+spec:
+  ports:
+  - name: metrics
+    port: 8999
+    protocol: TCP
+    targetPort: 8999
+  selector:
+    name: portworx-operator
+  type: ClusterIP

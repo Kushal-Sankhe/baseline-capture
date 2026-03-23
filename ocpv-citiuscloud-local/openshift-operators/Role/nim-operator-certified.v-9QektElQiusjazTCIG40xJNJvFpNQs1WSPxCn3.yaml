@@ -1,0 +1,48 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: nim-operator-certified.v3.0.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-operators
+    olm.permissions.hash: cBslS439IjVa6AoBYiOlaYE5yAJ7SwJgp6vEbB
+    operators.coreos.com/nim-operator-certified.openshift-operators: ''
+  name: nim-operator-certified.v-9QektElQiusjazTCIG40xJNJvFpNQs1WSPxCn3
+  namespace: openshift-operators
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - get
+  - create
+  - patch
+  - update
+  - list
+  - watch

@@ -1,0 +1,84 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels: {}
+  name: insights-operator
+rules:
+- apiGroups:
+  - insights.openshift.io
+  resources:
+  - datagathers
+  - datagathers/status
+  verbs:
+  - create
+  - get
+  - update
+  - patch
+  - list
+  - delete
+  - watch
+- apiGroups:
+  - operator.openshift.io
+  resources:
+  - insightsoperators/status
+  - insightsoperators
+  verbs:
+  - list
+  - watch
+  - get
+  - update
+  - patch
+- apiGroups:
+  - config.openshift.io
+  resources:
+  - clusteroperators
+  - clusteroperators/status
+  - insightsdatagathers
+  verbs:
+  - create
+  - get
+  - update
+  - patch
+  - list
+  - watch
+- apiGroups:
+  - config.openshift.io
+  resources:
+  - clusterversions
+  - featuregates
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - namespaces
+  - persistentvolumeclaims
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.coreos.com
+  resources:
+  - prometheusrules
+  - prometheuses/api
+  verbs:
+  - create
+  - get
+  - list
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  verbs:
+  - get
+  - list

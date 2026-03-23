@@ -1,0 +1,389 @@
+apiVersion: v1
+data:
+  run-vector.sh: '#!/bin/bash
+
+
+    set -uo pipefail
+
+
+    # The directory used for persisting Vector state, such as on-disk buffers, file
+    checkpoints, and more.
+
+    VECTOR_DATA_DIR=/var/lib/vector/openshift-logging/logging
+
+    echo "Creating the directory used for persisting Vector state $VECTOR_DATA_DIR"
+
+    mkdir -p ${VECTOR_DATA_DIR}
+
+
+    echo "Starting Vector process..."
+
+    exec /usr/bin/vector --config-toml /etc/vector/vector.toml
+
+    '
+  vector.toml: "expire_metrics_secs = 60\ndata_dir = \"/var/lib/vector/openshift-logging/logging\"\
+    \n\n[api]\nenabled = true\n\n# Load sensitive data from files\n[secret.kubernetes_secret]\n\
+    type = \"directory\"\npath = \"/var/run/ocp-collector/secrets\"\n\n[sources.internal_metrics]\n\
+    type = \"internal_metrics\"\n\n# Logs from host audit\n[sources.input_audit_host]\n\
+    type = \"file\"\ninclude = [\"/var/log/audit/audit.log\"]\nhost_key = \"hostname\"\
+    \nglob_minimum_cooldown_ms = 15000\nignore_older_secs = 3600\nmax_line_bytes =\
+    \ 3145728\nmax_read_bytes =  262144\nrotate_wait_secs = 5\n\n[transforms.input_audit_host_meta]\n\
+    type = \"remap\"\ninputs = [\"input_audit_host\"]\nsource = '''\n  . = {\"_internal\"\
+    : .}\n  ._internal.log_source = \"auditd\"\n  ._internal.log_type = \"audit\"\n\
+    \  ._internal.hostname = get_env_var(\"VECTOR_SELF_NODE_NAME\") ?? \"\"\n  ._internal.openshift\
+    \ = { \"cluster_id\": \"${OPENSHIFT_CLUSTER_ID:-}\"}\n  ._internal.openshift.sequence\
+    \ = to_unix_timestamp(now(), unit: \"nanoseconds\")\n  if !exists(._internal.level)\
+    \ {\n    level = null\n    message = ._internal.message\n    # attempt 1: parse\
+    \ as logfmt (e.g. level=error msg=\"Failed to connect\")\n    parsed_logfmt, err\
+    \ = parse_logfmt(message)  \n    if err == null && is_string(parsed_logfmt.level)\
+    \ {\n      level = downcase!(parsed_logfmt.level)\n    }\n    # attempt 2: parse\
+    \ as klog (e.g. I0920 14:22:00.089385 1 scheduler.go:592] \"Successfully bound\
+    \ pod to node\")\n    if level == null {\n      parsed_klog, err = parse_klog(message)\
+    \  \n      if err == null && is_string(parsed_klog.level) {\n        level = parsed_klog.level\n\
+    \      }\n    }\n    # attempt 3: parse with groks template (if previous attempts\
+    \ failed) for classic text logs like Logback, Log4j etc. \n    if level == null\
+    \ {\n      parsed_grok, err = parse_groks(message,\n        patterns: [\n    \
+    \      \"%{common_prefix} %{_message}\"\n        ],\n        aliases: {\n    \
+    \      \"common_prefix\": \"%{_timestamp} %{_loglevel}\",\n          \"_timestamp\"\
+    : \"%{TIMESTAMP_ISO8601:timestamp}\",\n          \"_loglevel\": \"%{LOGLEVEL:level}\"\
+    ,\n          \"_message\": \"%{GREEDYDATA:message}\"\n        }\n      )\n   \
+    \   if err == null && is_string(parsed_grok.level) {\n        level = downcase!(parsed_grok.level)\
+    \      \n      }\n    }\n    if level == null {\n      level = \"default\"\n \
+    \     # attempt 4: Match on well known structured patterns\n      # Order: emergency,\
+    \ alert, critical, error, warn, notice, info, debug, trace\n      if match!(message,\
+    \ r'^EM[0-9]+|level=emergency|Value:emergency|\"level\":\"emergency\"') {\n  \
+    \      level = \"emergency\"\n      } else if match!(message, r'^A[0-9]+|level=alert|Value:alert|\"\
+    level\":\"alert\"') {\n        level = \"alert\"\n      } else if match!(message,\
+    \ r'^C[0-9]+|level=critical|Value:critical|\"level\":\"critical\"') {\n      \
+    \  level = \"critical\"\n      } else if match!(message, r'^E[0-9]+|level=error|Value:error|\"\
+    level\":\"error\"') {\n        level = \"error\"\n      } else if match!(message,\
+    \ r'^W[0-9]+|level=warn|Value:warn|\"level\":\"warn\"') {\n        level = \"\
+    warn\"\n      } else if match!(message, r'^N[0-9]+|level=notice|Value:notice|\"\
+    level\":\"notice\"') {\n        level = \"notice\"\n      } else if match!(message,\
+    \ r'^I[0-9]+|level=info|Value:info|\"level\":\"info\"') {\n        level = \"\
+    info\"\n      } else if match!(message, r'^D[0-9]+|level=debug|Value:debug|\"\
+    level\":\"debug\"') {\n        level = \"debug\"\n      } else if match!(message,\
+    \ r'^T[0-9]+|level=trace|Value:trace|\"level\":\"trace\"') {\n        level =\
+    \ \"trace\"\n      }\n      # attempt 5: Match on the keyword that appears earliest\
+    \ in the message\n  \tif level == \"default\" {\n  \t  level_patterns = r'(?i)(?<emergency>emergency|<emergency>)|(?<alert>alert|<alert>)|(?<critical>critical|<critical>)|(?<error>error|<error>)|(?<warn>warn(?:ing)?|<warn>)|(?<notice>notice|<notice>)|(?:\\\
+    b(?<info>info)\\b|<info>)|(?<debug>debug|<debug>)|(?<trace>trace|<trace>)'\n \
+    \ \t  parsed, err = parse_regex(message, level_patterns)\n  \t  if err == null\
+    \ {\n  \t\tif is_string(parsed.emergency) {\n  \t\t  level = \"emergency\"\n \
+    \ \t\t} else if is_string(parsed.alert) {\n  \t\t  level = \"alert\"\n  \t\t}\
+    \ else if is_string(parsed.critical) {\n  \t\t  level = \"critical\"\n  \t\t}\
+    \ else if is_string(parsed.error) {\n  \t\t  level = \"error\"\n  \t\t} else if\
+    \ is_string(parsed.warn) {\n  \t\t  level = \"warn\"\n  \t\t} else if is_string(parsed.notice)\
+    \ {\n  \t\t  level = \"notice\"\n  \t\t} else if is_string(parsed.info) {\n  \t\
+    \t  level = \"info\"\n  \t\t} else if is_string(parsed.debug) {\n  \t\t  level\
+    \ = \"debug\"\n  \t\t} else if is_string(parsed.trace) {\n  \t\t  level = \"trace\"\
+    \n  \t\t}\n  \t  }\n  \t}\n    }\n    ._internal.level = level\n  }\n  match1\
+    \ = parse_regex(._internal.message, r'type=(?P<type>[^ ]+)') ?? {}\n  envelop\
+    \ = {}\n  envelop |= {\"type\": match1.type}\n  match2, err = parse_regex(._internal.message,\
+    \ r'msg=audit\\((?P<ts_record>[^ ]+)\\):')\n  if err == null {\n    sp, err =\
+    \ split(match2.ts_record,\":\")\n    if err == null && length(sp) == 2 {\n   \
+    \     ts = parse_timestamp(sp[0],\"%s.%3f\") ?? \"\"\n        if ts != \"\" {\
+    \ ._internal.timestamp = ts }\n        envelop |= {\"record_id\": sp[1]}\n   \
+    \     ._internal |= {\"audit.linux\" : envelop}\n        ._internal.timestamp\
+    \ =  format_timestamp(ts,\"%+\") ?? \"\"\n    }\n  } else {\n    log(\"could not\
+    \ parse host audit msg. err=\" + err, rate_limit_secs: 0)\n  }\n'''\n\n# Logs\
+    \ from kubernetes audit\n[sources.input_audit_kube]\ntype = \"file\"\ninclude\
+    \ = [\"/var/log/kube-apiserver/audit.log\"]\nhost_key = \"hostname\"\nglob_minimum_cooldown_ms\
+    \ = 15000\nignore_older_secs = 3600\nmax_line_bytes = 3145728\nmax_read_bytes\
+    \ =  262144\nrotate_wait_secs = 5\n\n[transforms.input_audit_kube_meta]\ntype\
+    \ = \"remap\"\ninputs = [\"input_audit_kube\"]\nsource = '''\n  . = {\"_internal\"\
+    : .}\n  ._internal.structured = parse_json!(string!(._internal.message))\n  ._internal\
+    \ = merge!(._internal,._internal.structured)\n  ._internal.log_source = \"kubeAPI\"\
+    \n  ._internal.log_type = \"audit\"\n  ._internal.hostname = get_env_var(\"VECTOR_SELF_NODE_NAME\"\
+    ) ?? \"\"\n  ._internal.openshift = { \"cluster_id\": \"${OPENSHIFT_CLUSTER_ID:-}\"\
+    }\n  ._internal.openshift.sequence = to_unix_timestamp(now(), unit: \"nanoseconds\"\
+    )\n'''\n\n# Logs from openshift audit\n[sources.input_audit_openshift]\ntype =\
+    \ \"file\"\ninclude = [\"/var/log/oauth-apiserver/audit.log\",\"/var/log/openshift-apiserver/audit.log\"\
+    ,\"/var/log/oauth-server/audit.log\"]\nhost_key = \"hostname\"\nglob_minimum_cooldown_ms\
+    \ = 15000\nignore_older_secs = 3600\nmax_line_bytes = 3145728\nmax_read_bytes\
+    \ =  262144\nrotate_wait_secs = 5\n\n[transforms.input_audit_openshift_meta]\n\
+    type = \"remap\"\ninputs = [\"input_audit_openshift\"]\nsource = '''\n  . = {\"\
+    _internal\": .}\n  ._internal.structured = parse_json!(string!(._internal.message))\n\
+    \  ._internal = merge!(._internal,._internal.structured)\n  ._internal.log_source\
+    \ = \"openshiftAPI\"\n  ._internal.log_type = \"audit\"\n  ._internal.hostname\
+    \ = get_env_var(\"VECTOR_SELF_NODE_NAME\") ?? \"\"\n  ._internal.openshift = {\
+    \ \"cluster_id\": \"${OPENSHIFT_CLUSTER_ID:-}\"}\n  ._internal.openshift.sequence\
+    \ = to_unix_timestamp(now(), unit: \"nanoseconds\")\n'''\n\n# Logs from ovn audit\n\
+    [sources.input_audit_ovn]\ntype = \"file\"\ninclude = [\"/var/log/ovn/acl-audit-log.log\"\
+    ]\nhost_key = \"hostname\"\nglob_minimum_cooldown_ms = 15000\nignore_older_secs\
+    \ = 3600\nmax_line_bytes = 3145728\nmax_read_bytes =  262144\nrotate_wait_secs\
+    \ = 5\n\n[transforms.input_audit_ovn_meta]\ntype = \"remap\"\ninputs = [\"input_audit_ovn\"\
+    ]\nsource = '''\n  . = {\"_internal\": .}\n  ._internal.log_source = \"ovn\"\n\
+    \  ._internal.log_type = \"audit\"\n  ._internal.hostname = get_env_var(\"VECTOR_SELF_NODE_NAME\"\
+    ) ?? \"\"\n  ._internal.openshift = { \"cluster_id\": \"${OPENSHIFT_CLUSTER_ID:-}\"\
+    }\n  ._internal.openshift.sequence = to_unix_timestamp(now(), unit: \"nanoseconds\"\
+    )\n  if !exists(._internal.level) {\n    level = null\n    message = ._internal.message\n\
+    \    # attempt 1: parse as logfmt (e.g. level=error msg=\"Failed to connect\"\
+    )\n    parsed_logfmt, err = parse_logfmt(message)  \n    if err == null && is_string(parsed_logfmt.level)\
+    \ {\n      level = downcase!(parsed_logfmt.level)\n    }\n    # attempt 2: parse\
+    \ as klog (e.g. I0920 14:22:00.089385 1 scheduler.go:592] \"Successfully bound\
+    \ pod to node\")\n    if level == null {\n      parsed_klog, err = parse_klog(message)\
+    \  \n      if err == null && is_string(parsed_klog.level) {\n        level = parsed_klog.level\n\
+    \      }\n    }\n    # attempt 3: parse with groks template (if previous attempts\
+    \ failed) for classic text logs like Logback, Log4j etc. \n    if level == null\
+    \ {\n      parsed_grok, err = parse_groks(message,\n        patterns: [\n    \
+    \      \"%{common_prefix} %{_message}\"\n        ],\n        aliases: {\n    \
+    \      \"common_prefix\": \"%{_timestamp} %{_loglevel}\",\n          \"_timestamp\"\
+    : \"%{TIMESTAMP_ISO8601:timestamp}\",\n          \"_loglevel\": \"%{LOGLEVEL:level}\"\
+    ,\n          \"_message\": \"%{GREEDYDATA:message}\"\n        }\n      )\n   \
+    \   if err == null && is_string(parsed_grok.level) {\n        level = downcase!(parsed_grok.level)\
+    \      \n      }\n    }\n    if level == null {\n      level = \"default\"\n \
+    \     # attempt 4: Match on well known structured patterns\n      # Order: emergency,\
+    \ alert, critical, error, warn, notice, info, debug, trace\n      if match!(message,\
+    \ r'^EM[0-9]+|level=emergency|Value:emergency|\"level\":\"emergency\"') {\n  \
+    \      level = \"emergency\"\n      } else if match!(message, r'^A[0-9]+|level=alert|Value:alert|\"\
+    level\":\"alert\"') {\n        level = \"alert\"\n      } else if match!(message,\
+    \ r'^C[0-9]+|level=critical|Value:critical|\"level\":\"critical\"') {\n      \
+    \  level = \"critical\"\n      } else if match!(message, r'^E[0-9]+|level=error|Value:error|\"\
+    level\":\"error\"') {\n        level = \"error\"\n      } else if match!(message,\
+    \ r'^W[0-9]+|level=warn|Value:warn|\"level\":\"warn\"') {\n        level = \"\
+    warn\"\n      } else if match!(message, r'^N[0-9]+|level=notice|Value:notice|\"\
+    level\":\"notice\"') {\n        level = \"notice\"\n      } else if match!(message,\
+    \ r'^I[0-9]+|level=info|Value:info|\"level\":\"info\"') {\n        level = \"\
+    info\"\n      } else if match!(message, r'^D[0-9]+|level=debug|Value:debug|\"\
+    level\":\"debug\"') {\n        level = \"debug\"\n      } else if match!(message,\
+    \ r'^T[0-9]+|level=trace|Value:trace|\"level\":\"trace\"') {\n        level =\
+    \ \"trace\"\n      }\n      # attempt 5: Match on the keyword that appears earliest\
+    \ in the message\n  \tif level == \"default\" {\n  \t  level_patterns = r'(?i)(?<emergency>emergency|<emergency>)|(?<alert>alert|<alert>)|(?<critical>critical|<critical>)|(?<error>error|<error>)|(?<warn>warn(?:ing)?|<warn>)|(?<notice>notice|<notice>)|(?:\\\
+    b(?<info>info)\\b|<info>)|(?<debug>debug|<debug>)|(?<trace>trace|<trace>)'\n \
+    \ \t  parsed, err = parse_regex(message, level_patterns)\n  \t  if err == null\
+    \ {\n  \t\tif is_string(parsed.emergency) {\n  \t\t  level = \"emergency\"\n \
+    \ \t\t} else if is_string(parsed.alert) {\n  \t\t  level = \"alert\"\n  \t\t}\
+    \ else if is_string(parsed.critical) {\n  \t\t  level = \"critical\"\n  \t\t}\
+    \ else if is_string(parsed.error) {\n  \t\t  level = \"error\"\n  \t\t} else if\
+    \ is_string(parsed.warn) {\n  \t\t  level = \"warn\"\n  \t\t} else if is_string(parsed.notice)\
+    \ {\n  \t\t  level = \"notice\"\n  \t\t} else if is_string(parsed.info) {\n  \t\
+    \t  level = \"info\"\n  \t\t} else if is_string(parsed.debug) {\n  \t\t  level\
+    \ = \"debug\"\n  \t\t} else if is_string(parsed.trace) {\n  \t\t  level = \"trace\"\
+    \n  \t\t}\n  \t  }\n  \t}\n    }\n    ._internal.level = level\n  }\n'''\n\n#\
+    \ Logs from containers (including openshift containers)\n[sources.input_infrastructure_container]\n\
+    type = \"kubernetes_logs\"\nmax_read_bytes = 3145728\nglob_minimum_cooldown_ms\
+    \ = 15000\nauto_partial_merge = true\ninclude_paths_glob_patterns = [\"/var/log/pods/default_*/*/*.log\"\
+    , \"/var/log/pods/kube*_*/*/*.log\", \"/var/log/pods/openshift*_*/*/*.log\"]\n\
+    exclude_paths_glob_patterns = [\"/var/log/pods/*/*/*.gz\", \"/var/log/pods/*/*/*.log.*\"\
+    , \"/var/log/pods/*/*/*.tmp\", \"/var/log/pods/openshift-logging_*/gateway/*.log\"\
+    , \"/var/log/pods/openshift-logging_*/loki*/*.log\", \"/var/log/pods/openshift-logging_*/opa/*.log\"\
+    , \"/var/log/pods/openshift-logging_elasticsearch-*/*/*.log\", \"/var/log/pods/openshift-logging_kibana-*/*/*.log\"\
+    , \"/var/log/pods/openshift-logging_logfilesmetricexporter-*/*/*.log\"]\npod_annotation_fields.pod_labels\
+    \ = \"kubernetes.labels\"\npod_annotation_fields.pod_namespace = \"kubernetes.namespace_name\"\
+    \npod_annotation_fields.pod_annotations = \"kubernetes.annotations\"\npod_annotation_fields.pod_uid\
+    \ = \"kubernetes.pod_id\"\npod_annotation_fields.pod_node_name = \"hostname\"\n\
+    namespace_annotation_fields.namespace_uid = \"kubernetes.namespace_id\"\nrotate_wait_secs\
+    \ = 5\nuse_apiserver_cache = true\n\n[transforms.input_infrastructure_container_meta]\n\
+    type = \"remap\"\ninputs = [\"input_infrastructure_container\"]\nsource = '''\n\
+    \  . = {\"_internal\": .}\n  if exists(._internal.stream) {._internal.kubernetes.container_iostream\
+    \ = ._internal.stream}\n  ._internal.log_source = \"container\"\n    # If namespace\
+    \ is infra, label log_type as infra\n    if match_any(string!(._internal.kubernetes.namespace_name),\
+    \ [r'^default$', r'^openshift(-.+)?$', r'^kube(-.+)?$']) {\n        ._internal.log_type\
+    \ = \"infrastructure\"\n    } else {\n        ._internal.log_type = \"application\"\
+    \n    }\n  ._internal.hostname = get_env_var(\"VECTOR_SELF_NODE_NAME\") ?? \"\"\
+    \n  ._internal.openshift = { \"cluster_id\": \"${OPENSHIFT_CLUSTER_ID:-}\"}\n\
+    \  ._internal.openshift.sequence = to_unix_timestamp(now(), unit: \"nanoseconds\"\
+    )\n  if !exists(._internal.level) {\n    level = null\n    message = ._internal.message\n\
+    \    # attempt 1: parse as logfmt (e.g. level=error msg=\"Failed to connect\"\
+    )\n    parsed_logfmt, err = parse_logfmt(message)  \n    if err == null && is_string(parsed_logfmt.level)\
+    \ {\n      level = downcase!(parsed_logfmt.level)\n    }\n    # attempt 2: parse\
+    \ as klog (e.g. I0920 14:22:00.089385 1 scheduler.go:592] \"Successfully bound\
+    \ pod to node\")\n    if level == null {\n      parsed_klog, err = parse_klog(message)\
+    \  \n      if err == null && is_string(parsed_klog.level) {\n        level = parsed_klog.level\n\
+    \      }\n    }\n    # attempt 3: parse with groks template (if previous attempts\
+    \ failed) for classic text logs like Logback, Log4j etc. \n    if level == null\
+    \ {\n      parsed_grok, err = parse_groks(message,\n        patterns: [\n    \
+    \      \"%{common_prefix} %{_message}\"\n        ],\n        aliases: {\n    \
+    \      \"common_prefix\": \"%{_timestamp} %{_loglevel}\",\n          \"_timestamp\"\
+    : \"%{TIMESTAMP_ISO8601:timestamp}\",\n          \"_loglevel\": \"%{LOGLEVEL:level}\"\
+    ,\n          \"_message\": \"%{GREEDYDATA:message}\"\n        }\n      )\n   \
+    \   if err == null && is_string(parsed_grok.level) {\n        level = downcase!(parsed_grok.level)\
+    \      \n      }\n    }\n    if level == null {\n      level = \"default\"\n \
+    \     # attempt 4: Match on well known structured patterns\n      # Order: emergency,\
+    \ alert, critical, error, warn, notice, info, debug, trace\n      if match!(message,\
+    \ r'^EM[0-9]+|level=emergency|Value:emergency|\"level\":\"emergency\"') {\n  \
+    \      level = \"emergency\"\n      } else if match!(message, r'^A[0-9]+|level=alert|Value:alert|\"\
+    level\":\"alert\"') {\n        level = \"alert\"\n      } else if match!(message,\
+    \ r'^C[0-9]+|level=critical|Value:critical|\"level\":\"critical\"') {\n      \
+    \  level = \"critical\"\n      } else if match!(message, r'^E[0-9]+|level=error|Value:error|\"\
+    level\":\"error\"') {\n        level = \"error\"\n      } else if match!(message,\
+    \ r'^W[0-9]+|level=warn|Value:warn|\"level\":\"warn\"') {\n        level = \"\
+    warn\"\n      } else if match!(message, r'^N[0-9]+|level=notice|Value:notice|\"\
+    level\":\"notice\"') {\n        level = \"notice\"\n      } else if match!(message,\
+    \ r'^I[0-9]+|level=info|Value:info|\"level\":\"info\"') {\n        level = \"\
+    info\"\n      } else if match!(message, r'^D[0-9]+|level=debug|Value:debug|\"\
+    level\":\"debug\"') {\n        level = \"debug\"\n      } else if match!(message,\
+    \ r'^T[0-9]+|level=trace|Value:trace|\"level\":\"trace\"') {\n        level =\
+    \ \"trace\"\n      }\n      # attempt 5: Match on the keyword that appears earliest\
+    \ in the message\n  \tif level == \"default\" {\n  \t  level_patterns = r'(?i)(?<emergency>emergency|<emergency>)|(?<alert>alert|<alert>)|(?<critical>critical|<critical>)|(?<error>error|<error>)|(?<warn>warn(?:ing)?|<warn>)|(?<notice>notice|<notice>)|(?:\\\
+    b(?<info>info)\\b|<info>)|(?<debug>debug|<debug>)|(?<trace>trace|<trace>)'\n \
+    \ \t  parsed, err = parse_regex(message, level_patterns)\n  \t  if err == null\
+    \ {\n  \t\tif is_string(parsed.emergency) {\n  \t\t  level = \"emergency\"\n \
+    \ \t\t} else if is_string(parsed.alert) {\n  \t\t  level = \"alert\"\n  \t\t}\
+    \ else if is_string(parsed.critical) {\n  \t\t  level = \"critical\"\n  \t\t}\
+    \ else if is_string(parsed.error) {\n  \t\t  level = \"error\"\n  \t\t} else if\
+    \ is_string(parsed.warn) {\n  \t\t  level = \"warn\"\n  \t\t} else if is_string(parsed.notice)\
+    \ {\n  \t\t  level = \"notice\"\n  \t\t} else if is_string(parsed.info) {\n  \t\
+    \t  level = \"info\"\n  \t\t} else if is_string(parsed.debug) {\n  \t\t  level\
+    \ = \"debug\"\n  \t\t} else if is_string(parsed.trace) {\n  \t\t  level = \"trace\"\
+    \n  \t\t}\n  \t  }\n  \t}\n    }\n    ._internal.level = level\n  }\n'''\n\n[sources.input_infrastructure_journal]\n\
+    type = \"journald\"\njournal_directory = \"/var/log/journal\"\n\n[transforms.input_infrastructure_journal_meta]\n\
+    type = \"remap\"\ninputs = [\"input_infrastructure_journal\"]\nsource = '''\n\
+    \  . = {\"_internal\": .}\n  ._internal.log_source = \"node\"\n  ._internal.log_type\
+    \ = \"infrastructure\"\n  ._internal.openshift = { \"cluster_id\": \"${OPENSHIFT_CLUSTER_ID:-}\"\
+    }\n  ._internal.openshift.sequence = to_unix_timestamp(now(), unit: \"nanoseconds\"\
+    )\n  if ._internal.PRIORITY == \"8\" || ._internal.PRIORITY == 8 {\n  \t._internal.level\
+    \ = \"trace\"\n  } else {\n  \tpriority = to_int!(._internal.PRIORITY)\n  \t._internal.level,\
+    \ err = to_syslog_level(priority)\n  \tif err != null {\n  \t\tlog(\"Unable to\
+    \ determine level from PRIORITY: \" + err, level: \"error\")\n  \t\tlog(., level:\
+    \ \"error\")\n  \t\t._internal.level = \"unknown\"\n  \t} else {\n  \t\tdel(._internal.PRIORITY)\n\
+    \  \t}\n  }\n  if exists(._internal.MESSAGE) {._internal.message = del(._internal.MESSAGE)}\n\
+    \  # systemd’s kernel-specific metadata.\n  # .systemd.k = {}\n  if exists(._internal.KERNEL_DEVICE)\
+    \ { ._internal.systemd.k.KERNEL_DEVICE = del(._internal.KERNEL_DEVICE) }\n  if\
+    \ exists(._internal.KERNEL_SUBSYSTEM) { ._internal.systemd.k.KERNEL_SUBSYSTEM\
+    \ = del(._internal.KERNEL_SUBSYSTEM) }\n  if exists(._internal.UDEV_DEVLINK) {\
+    \ ._internal.systemd.k.UDEV_DEVLINK = del(._internal.UDEV_DEVLINK) }\n  if exists(._internal.UDEV_DEVNODE)\
+    \ { ._internal.systemd.k.UDEV_DEVNODE = del(._internal.UDEV_DEVNODE) }\n  if exists(._internal.UDEV_SYSNAME)\
+    \ { ._internal.systemd.k.UDEV_SYSNAME = del(._internal.UDEV_SYSNAME) }\n  # trusted\
+    \ journal fields, fields that are implicitly added by the journal and cannot be\
+    \ altered by client code.\n  ._internal.systemd.t = {}\n  if exists(._internal._AUDIT_LOGINUID)\
+    \ { ._internal.systemd.t.AUDIT_LOGINUID = del(._internal._AUDIT_LOGINUID) }\n\
+    \  if exists(._internal._BOOT_ID) { ._internal.systemd.t.BOOT_ID = del(._internal._BOOT_ID)\
+    \ }\n  if exists(._internal._AUDIT_SESSION) { ._internal.systemd.t.AUDIT_SESSION\
+    \ = del(._internal._AUDIT_SESSION) }\n  if exists(._internal._CAP_EFFECTIVE) {\
+    \ ._internal.systemd.t.CAP_EFFECTIVE = del(._internal._CAP_EFFECTIVE) }\n  if\
+    \ exists(._internal._CMDLINE) { ._internal.systemd.t.CMDLINE = del(._internal._CMDLINE)\
+    \ }\n  if exists(._internal._COMM) { ._internal.systemd.t.COMM = del(._internal._COMM)\
+    \ }\n  if exists(._internal._EXE) { ._internal.systemd.t.EXE = del(._internal._EXE)\
+    \ }\n  if exists(._internal._GID) { ._internal.systemd.t.GID = del(._internal._GID)\
+    \ }\n  if exists(._internal._HOSTNAME) { ._internal.systemd.t.HOSTNAME = ._internal.hostname\
+    \ }\n  if exists(._internal._LINE_BREAK) { ._internal.systemd.t.LINE_BREAK = del(._internal._LINE_BREAK)\
+    \ }\n  if exists(._internal._MACHINE_ID) { ._internal.systemd.t.MACHINE_ID = del(._internal._MACHINE_ID)\
+    \ }\n  if exists(._internal._PID) { ._internal.systemd.t.PID = del(._internal._PID)\
+    \ }\n  if exists(._internal._SELINUX_CONTEXT) { ._internal.systemd.t.SELINUX_CONTEXT\
+    \ = del(._internal._SELINUX_CONTEXT) }\n  if exists(._internal._SOURCE_REALTIME_TIMESTAMP)\
+    \ { ._internal.systemd.t.SOURCE_REALTIME_TIMESTAMP = del(._internal._SOURCE_REALTIME_TIMESTAMP)\
+    \ }\n  if exists(._internal._STREAM_ID) { ._internal.systemd.t.STREAM_ID = ._internal._STREAM_ID\
+    \ }\n  if exists(._internal._SYSTEMD_CGROUP) { ._internal.systemd.t.SYSTEMD_CGROUP\
+    \ = del(._internal._SYSTEMD_CGROUP) }\n  if exists(._internal._SYSTEMD_INVOCATION_ID)\
+    \ {._internal.systemd.t.SYSTEMD_INVOCATION_ID = ._internal._SYSTEMD_INVOCATION_ID}\n\
+    \  if exists(._internal._SYSTEMD_OWNER_UID) { ._internal.systemd.t.SYSTEMD_OWNER_UID\
+    \ = del(._internal._SYSTEMD_OWNER_UID) }\n  if exists(._internal._SYSTEMD_SESSION)\
+    \ { ._internal.systemd.t.SYSTEMD_SESSION = del(._internal._SYSTEMD_SESSION) }\n\
+    \  if exists(._internal._SYSTEMD_SLICE) { ._internal.systemd.t.SYSTEMD_SLICE =\
+    \ del(._internal._SYSTEMD_SLICE) }\n  if exists(._internal._SYSTEMD_UNIT) { ._internal.systemd.t.SYSTEMD_UNIT\
+    \ = del(._internal._SYSTEMD_UNIT) }\n  if exists(._internal._SYSTEMD_USER_UNIT)\
+    \ { ._internal.systemd.t.SYSTEMD_USER_UNIT = del(._internal._SYSTEMD_USER_UNIT)\
+    \ }\n  if exists(._internal._TRANSPORT) { ._internal.systemd.t.TRANSPORT = del(._internal._TRANSPORT)\
+    \ }\n  if exists(._internal._UID) { ._internal.systemd.t.UID = del(._internal._UID)\
+    \ }\n  # fields that are directly passed from clients and stored in the journal.\n\
+    \  ._internal.systemd.u = {}\n  if exists(._internal.CODE_FILE) { ._internal.systemd.u.CODE_FILE\
+    \ = del(._internal.CODE_FILE) }\n  if exists(._internal.CODE_FUNC) { ._internal.systemd.u.CODE_FUNCTION\
+    \ = del(._internal.CODE_FUNC) }\n  if exists(._internal.CODE_LINE) { ._internal.systemd.u.CODE_LINE\
+    \ = del(._internal.CODE_LINE) }\n  if exists(._internal.ERRNO) { ._internal.systemd.u.ERRNO\
+    \ = del(._internal.ERRNO) }\n  if exists(._internal.MESSAGE_ID) { ._internal.systemd.u.MESSAGE_ID\
+    \ = del(._internal.MESSAGE_ID) }\n  if exists(._internal.SYSLOG_FACILITY) { ._internal.systemd.u.SYSLOG_FACILITY\
+    \ = del(._internal.SYSLOG_FACILITY) }\n  if exists(._internal.SYSLOG_IDENTIFIER)\
+    \ { ._internal.systemd.u.SYSLOG_IDENTIFIER = del(._internal.SYSLOG_IDENTIFIER)\
+    \ }\n  if exists(._internal.SYSLOG_PID) { ._internal.systemd.u.SYSLOG_PID = del(._internal.SYSLOG_PID)\
+    \ }\n  if exists(._internal.RESULT) { ._internal.systemd.u.RESULT = del(._internal.RESULT)\
+    \ }\n  if exists(._internal.UNIT) { ._internal.systemd.u.UNIT = del(._internal.UNIT)\
+    \ }\n'''\n\n[transforms.pipeline_forward_audit_logs_viaq_0]\ntype = \"remap\"\n\
+    inputs = [\"input_audit_host_meta\",\"input_audit_kube_meta\",\"input_audit_openshift_meta\"\
+    ,\"input_audit_ovn_meta\"]\nsource = '''\n   if exists(._internal.hostname) {\
+    \ .hostname = ._internal.hostname }\n  .log_type = ._internal.log_type\n  .log_source\
+    \ = ._internal.log_source\n  if exists(._internal.openshift) {.openshift = ._internal.openshift}\n\
+    \  if exists(._internal.dedot_openshift_labels) {.openshift.labels = del(._internal.dedot_openshift_labels)\
+    \ }\n  if ._internal.log_type == \"audit\" && ._internal.log_source == \"auditd\"\
+    \ {\n  if !exists(._internal.structured) {\n    .message = ._internal.message\n\
+    \  }\n  .\"audit.linux\" = ._internal.\"audit.linux\"\n  .level = \"default\"\n\
+    \  }\n  if ._internal.log_type == \"audit\" && ._internal.log_source == \"kubeAPI\"\
+    \ {\n  .k8s_audit_level = ._internal.structured.level\n  }\n  if ._internal.log_type\
+    \ == \"audit\" && ._internal.log_source == \"openshiftAPI\" {\n  .openshift_audit_level\
+    \ = ._internal.structured.level\n  }\n  if ._internal.log_type == \"audit\" &&\
+    \ ._internal.log_source == \"ovn\" {\n  if !exists(._internal.structured) {\n\
+    \    .message = ._internal.message\n  }\n  .level = ._internal.level\n  }\n  if\
+    \ ._internal.log_type == \"audit\" && exists(._internal.structured) {. = merge!(.,._internal.structured)\
+    \ }\n  if ._internal.log_source == \"syslog\" && exists(._internal.structured)\
+    \ {. = merge!(.,._internal.structured) }\n  if ._internal.log_source == \"container\"\
+    \ && exists(._internal.structured) {.structured = ._internal.structured }\n  .timestamp\
+    \ = ._internal.timestamp\n  .\"@timestamp\" = ._internal.timestamp\n  if ._internal.log_type\
+    \ != \"audit\" && exists(._internal.level) {\n    .level = ._internal.level\n\
+    \  }\n'''\n\n[transforms.pipeline_forward_infra_logs_viaq_0]\ntype = \"remap\"\
+    \ninputs = [\"input_infrastructure_container_meta\",\"input_infrastructure_journal_meta\"\
+    ]\nsource = '''\n   if exists(._internal.hostname) { .hostname = ._internal.hostname\
+    \ }\n  .log_type = ._internal.log_type\n  .log_source = ._internal.log_source\n\
+    \  if exists(._internal.openshift) {.openshift = ._internal.openshift}\n  if exists(._internal.dedot_openshift_labels)\
+    \ {.openshift.labels = del(._internal.dedot_openshift_labels) }\n  if .log_source\
+    \ == \"container\" {\n    if exists(._internal.kubernetes.pod_name) && starts_with(string!(._internal.kubernetes.pod_name),\
+    \ \"eventrouter-\") {\n    parsed, err = parse_json(._internal.message)\n    if\
+    \ err != null {\n      log(\"Unable to process EventRouter log: \" + err, level:\
+    \ \"info\")\n    } else {\n      ._internal.event = parsed\n      if exists(._internal.event.event)\
+    \ && is_object(._internal.event.event) {\n          ._internal.kubernetes.event\
+    \ = del(._internal.event.event)\n          ._internal.kubernetes.event.verb =\
+    \ del(._internal.event.verb)\n          # escape 'new line' symbol see: LOG-8090\
+    \ \n          msg = to_string!(del(._internal.kubernetes.event.message))\n   \
+    \       ._internal.message = replace(msg, \"\\n\", s'\\n')\n          ._internal.\"\
+    @timestamp\" = .kubernetes.event.metadata.creationTimestamp\n      } else {\n\
+    \        log(\"Unable to merge EventRouter log message into record: \" + err,\
+    \ level: \"info\")\n      }\n    }\n  }\n  if ._internal.log_source == \"container\"\
+    \ {\n    if exists(._internal.kubernetes.namespace_labels) {\n      ._internal.dedot_namespace_labels\
+    \ = {}\n      for_each(object!(._internal.kubernetes.namespace_labels)) -> |key,value|\
+    \ { \n        newkey = replace(key, r'[\\./]', \"_\") \n        ._internal.dedot_namespace_labels\
+    \ = set!(._internal.dedot_namespace_labels,[newkey],value)\n      }\n    }\n \
+    \   if exists(._internal.kubernetes.labels) {\n      ._internal.dedot_labels =\
+    \ {}\n      for_each(object!(._internal.kubernetes.labels)) -> |key,value| { \n\
+    \        newkey = replace(key, r'[\\./]', \"_\") \n        ._internal.dedot_labels\
+    \ = set!(._internal.dedot_labels,[newkey],value)\n      }\n    }\n  }\n  if exists(._internal.openshift.labels)\
+    \ {for_each(object!(._internal.openshift.labels)) -> |key,value| {\n    ._internal.dedot_openshift_labels\
+    \ = {}\n    newkey = replace(key, r'[\\./]', \"_\") \n    ._internal.dedot_openshift_labels\
+    \ = set!(._internal.dedot_openshift_labels,[newkey],value)\n  }}\n  .kubernetes\
+    \ = ._internal.kubernetes\n  if exists(._internal.dedot_labels) {.kubernetes.labels\
+    \ = del(._internal.dedot_labels) }\n  if exists(._internal.dedot_namespace_labels)\
+    \ {.kubernetes.namespace_labels = del(._internal.dedot_namespace_labels) }\n \
+    \ del(.kubernetes.node_labels)\n  del(.kubernetes.container_image_id)\n  del(.kubernetes.pod_ips)\n\
+    \  if !exists(._internal.structured) {\n    .message = ._internal.message\n  }\n\
+    \  }\n  if ._internal.log_source == \"node\" {\n    .tag = \".journal.system\"\
+    \n  .hostname = del(._internal.host)\n  .systemd = ._internal.systemd\n  if !exists(._internal.structured)\
+    \ {\n    .message = ._internal.message\n  }\n  }\n  if ._internal.log_type ==\
+    \ \"audit\" && exists(._internal.structured) {. = merge!(.,._internal.structured)\
+    \ }\n  if ._internal.log_source == \"syslog\" && exists(._internal.structured)\
+    \ {. = merge!(.,._internal.structured) }\n  if ._internal.log_source == \"container\"\
+    \ && exists(._internal.structured) {.structured = ._internal.structured }\n  .timestamp\
+    \ = ._internal.timestamp\n  .\"@timestamp\" = ._internal.timestamp\n  if ._internal.log_type\
+    \ != \"audit\" && exists(._internal.level) {\n    .level = ._internal.level\n\
+    \  }\n'''\n\n# Elasticsearch Index\n[transforms.output_elasticsearch_audit_index]\n\
+    type = \"remap\"\ninputs = [\"pipeline_forward_audit_logs_viaq_0\"]\nsource =\
+    \ '''\n  ._internal.output_elasticsearch_audit_index = \"ocp-audit-logs\"\n'''\n\
+    \n[sinks.output_elasticsearch_audit]\ntype = \"elasticsearch\"\ninputs = [\"output_elasticsearch_audit_index\"\
+    ]\nendpoints = [\"http://192.168.228.17:9200\"]\nbulk.index = \"{{ _internal.output_elasticsearch_audit_index\
+    \ }}\"\nbulk.action = \"create\"\napi_version = \"v8\"\n\n[sinks.output_elasticsearch_audit.encoding]\n\
+    except_fields = [\"_internal\"]\n\n[sinks.output_elasticsearch_audit.auth]\nstrategy\
+    \ = \"basic\"\nuser = \"SECRET[kubernetes_secret.elasticsearch-password/username]\"\
+    \npassword = \"SECRET[kubernetes_secret.elasticsearch-password/password]\"\n#\
+    \ Elasticsearch Index\n[transforms.output_elasticsearch_infra_index]\ntype = \"\
+    remap\"\ninputs = [\"pipeline_forward_infra_logs_viaq_0\"]\nsource = '''\n  ._internal.output_elasticsearch_infra_index\
+    \ = \"ocp-infra-logs\"\n'''\n\n[sinks.output_elasticsearch_infra]\ntype = \"elasticsearch\"\
+    \ninputs = [\"output_elasticsearch_infra_index\"]\nendpoints = [\"http://192.168.228.17:9200\"\
+    ]\nbulk.index = \"{{ _internal.output_elasticsearch_infra_index }}\"\nbulk.action\
+    \ = \"create\"\napi_version = \"v8\"\n\n[sinks.output_elasticsearch_infra.encoding]\n\
+    except_fields = [\"_internal\"]\n\n[sinks.output_elasticsearch_infra.auth]\nstrategy\
+    \ = \"basic\"\nuser = \"SECRET[kubernetes_secret.elasticsearch-password/username]\"\
+    \npassword = \"SECRET[kubernetes_secret.elasticsearch-password/password]\"\n\n\
+    [transforms.add_nodename_to_metric]\ntype = \"remap\"\ninputs = [\"internal_metrics\"\
+    ]\nsource = '''\n.tags.hostname = get_env_var!(\"VECTOR_SELF_NODE_NAME\")\n'''\n\
+    \n[sinks.prometheus_output]\ntype = \"prometheus_exporter\"\ninputs = [\"add_nodename_to_metric\"\
+    ]\naddress = \"[::]:24231\"\ndefault_namespace = \"collector\"\n\n[sinks.prometheus_output.tls]\n\
+    enabled = true\nkey_file = \"/etc/collector/metrics/tls.key\"\ncrt_file = \"/etc/collector/metrics/tls.crt\"\
+    \nmin_tls_version = \"VersionTLS12\"\nciphersuites = \"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,ECDHE-ECDSA-AES128-GCM-SHA256,ECDHE-RSA-AES128-GCM-SHA256,ECDHE-ECDSA-AES256-GCM-SHA384,ECDHE-RSA-AES256-GCM-SHA384,ECDHE-ECDSA-CHACHA20-POLY1305,ECDHE-RSA-CHACHA20-POLY1305,DHE-RSA-AES128-GCM-SHA256,DHE-RSA-AES256-GCM-SHA384\""
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/component: collector
+    app.kubernetes.io/instance: logging
+    app.kubernetes.io/managed-by: cluster-logging-operator
+    app.kubernetes.io/name: vector
+    app.kubernetes.io/part-of: cluster-logging
+    app.kubernetes.io/version: 6.4.0
+  name: logging-config
+  namespace: openshift-logging

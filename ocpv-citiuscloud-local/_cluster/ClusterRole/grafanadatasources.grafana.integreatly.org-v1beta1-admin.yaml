@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-cb18c17b44ea2db4-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: grafanadatasources.grafana.integreatly.org-v1beta1-admin
+rules:
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanadatasources
+  verbs:
+  - '*'

@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels: {}
+  name: system:openshift:scc:anyuid
+  namespace: github-runner
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:openshift:scc:anyuid
+subjects:
+- kind: ServiceAccount
+  name: arc-runner-set
+  namespace: github-runner
+- kind: ServiceAccount
+  name: arc-runner-set-gha-rs-no-permission
+  namespace: github-runner

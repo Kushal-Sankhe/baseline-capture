@@ -1,0 +1,117 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    control-plane: controller-manager
+    olm.deployment-spec-hash: cJfqnKOyXvpWMJHEYCS3NvdPHIjtnbftSIIfwg
+    olm.managed: 'true'
+    olm.owner: oadp-operator.v1.5.5
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-migration
+    operators.coreos.com/redhat-oadp-operator.openshift-migration: ''
+  name: openshift-adp-controller-manager
+  namespace: openshift-migration
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: FS_PV_HOSTPATH
+        - name: PLUGINS_HOSTPATH
+        - name: RELATED_IMAGE_VELERO
+          value: registry.redhat.io/oadp/oadp-velero-rhel9@sha256:6f55dd26ea1d64b9469cdc88b392a285d6c2101e05a289e41e48096657e84e05
+        - name: RELATED_IMAGE_OPENSHIFT_VELERO_PLUGIN
+          value: registry.redhat.io/oadp/oadp-velero-plugin-rhel9@sha256:abe619ae4b85301564045db76295726180038d297c759ee9d6c5ff3ef433f796
+        - name: RELATED_IMAGE_VELERO_PLUGIN_FOR_AWS
+          value: registry.redhat.io/oadp/oadp-velero-plugin-for-aws-rhel9@sha256:5b73e1aec380bc604cdf8dc3084b81b5f52c5505af393f0bf54e74c1926cd348
+        - name: RELATED_IMAGE_VELERO_PLUGIN_FOR_LEGACY_AWS
+          value: registry.redhat.io/oadp/oadp-velero-plugin-for-legacy-aws-rhel9@sha256:21a8305b5b9d4d8d47b5a75478b6151d7b3163124d623ac81a99deba65cbe96f
+        - name: RELATED_IMAGE_VELERO_PLUGIN_FOR_MICROSOFT_AZURE
+          value: registry.redhat.io/oadp/oadp-velero-plugin-for-microsoft-azure-rhel9@sha256:2984271cb214b7f3a1ada23921dc5e2c0e5ec7ed7bda0896314f57096a120d66
+        - name: RELATED_IMAGE_VELERO_PLUGIN_FOR_GCP
+          value: registry.redhat.io/oadp/oadp-velero-plugin-for-gcp-rhel9@sha256:7bb5864a9d1abeeeff87e45fefcc1800b1f114e948a8ef75503f51264c5777f4
+        - name: RELATED_IMAGE_KUBEVIRT_VELERO_PLUGIN
+          value: registry.redhat.io/oadp/oadp-kubevirt-velero-plugin-rhel9@sha256:6f650c2cdefdec057e37cdcc77b284c5040645f33d9979a8116489caf50c4ea2
+        - name: RELATED_IMAGE_HYPERSHIFT_VELERO_PLUGIN
+          value: registry.redhat.io/oadp/oadp-hypershift-velero-plugin-rhel9@sha256:381926cbc8ac3a769b17174452453ddc98c731981332374de7a0927617513a96
+        - name: RELATED_IMAGE_MUSTGATHER
+          value: registry.redhat.io/oadp/oadp-mustgather-rhel9@sha256:47f50a5d0e343c6f30e77c2cf266a5b64f57c41c8c302e2ba939a119d6473697
+        - name: RELATED_IMAGE_NON_ADMIN_CONTROLLER
+          value: registry.redhat.io/oadp/oadp-non-admin-rhel9@sha256:e12b742fa1af6aba517c456749f957a6bb4ebe5b66856150e2342bd43a91ba91
+        - name: OPERATOR_CONDITION_NAME
+          value: oadp-operator.v1.5.5
+        envFrom: []
+        image: registry.redhat.io/oadp/oadp-rhel9-operator@sha256:62d5ab30e8bfaaf6ee36fba2e099c441e3423772a042040add140de604d5ea9f
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: '1'
+            memory: 512Mi
+          requests:
+            cpu: 500m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe:
+          failureThreshold: 12
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        volumeMounts:
+        - mountPath: /var/run/secrets/openshift/serviceaccount
+          name: bound-sa-token
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp-dir
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: openshift-adp-controller-manager
+      volumes:
+      - name: bound-sa-token
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              audience: openshift
+              expirationSeconds: 3600
+              path: token
+      - emptyDir: {}
+        name: tmp-dir

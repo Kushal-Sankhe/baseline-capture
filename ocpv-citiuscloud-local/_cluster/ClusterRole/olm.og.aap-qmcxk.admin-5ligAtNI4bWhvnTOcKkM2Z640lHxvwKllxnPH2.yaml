@@ -1,0 +1,154 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: aap-qmcxk
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: aap
+  name: olm.og.aap-qmcxk.admin-5ligAtNI4bWhvnTOcKkM2Z640lHxvwKllxnPH2
+rules:
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollermeshingresses
+  verbs:
+  - '*'
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleworkflows
+  verbs:
+  - '*'
+- apiGroups:
+  - lightspeed.ansible.com
+  resources:
+  - ansiblelightspeeds
+  verbs:
+  - '*'
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollerrestores
+  verbs:
+  - '*'
+- apiGroups:
+  - eda.ansible.com
+  resources:
+  - edabackups
+  verbs:
+  - '*'
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleinstancegroups
+  verbs:
+  - '*'
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - workflowtemplates
+  verbs:
+  - '*'
+- apiGroups:
+  - mcpserver.ansible.com
+  resources:
+  - ansiblemcpservers
+  verbs:
+  - '*'
+- apiGroups:
+  - aap.ansible.com
+  resources:
+  - ansibleautomationplatformrestores
+  verbs:
+  - '*'
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansiblejobs
+  verbs:
+  - '*'
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - jobtemplates
+  verbs:
+  - '*'
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansiblecredentials
+  verbs:
+  - '*'
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleinventories
+  verbs:
+  - '*'
+- apiGroups:
+  - automationhub.ansible.com
+  resources:
+  - automationhubbackups
+  verbs:
+  - '*'
+- apiGroups:
+  - automationhub.ansible.com
+  resources:
+  - automationhubrestores
+  verbs:
+  - '*'
+- apiGroups:
+  - eda.ansible.com
+  resources:
+  - edas
+  verbs:
+  - '*'
+- apiGroups:
+  - automationhub.ansible.com
+  resources:
+  - automationhubs
+  verbs:
+  - '*'
+- apiGroups:
+  - aap.ansible.com
+  resources:
+  - ansibleautomationplatformbackups
+  verbs:
+  - '*'
+- apiGroups:
+  - aap.ansible.com
+  resources:
+  - ansibleautomationplatforms
+  verbs:
+  - '*'
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleprojects
+  verbs:
+  - '*'
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollers
+  verbs:
+  - '*'
+- apiGroups:
+  - eda.ansible.com
+  resources:
+  - edarestores
+  verbs:
+  - '*'
+- apiGroups:
+  - tower.ansible.com
+  resources:
+  - ansibleschedules
+  verbs:
+  - '*'
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollerbackups
+  verbs:
+  - '*'

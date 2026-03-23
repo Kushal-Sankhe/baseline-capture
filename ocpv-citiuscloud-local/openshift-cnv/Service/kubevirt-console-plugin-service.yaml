@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: kubevirt-hyperconverged
+    app.kubernetes.io/component: kubevirt-console-plugin
+    app.kubernetes.io/managed-by: hco-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+  name: kubevirt-console-plugin-service
+  namespace: openshift-cnv
+spec:
+  ports:
+  - name: kubevirt-console-plugin-port
+    port: 9443
+    protocol: TCP
+    targetPort: 9443
+  selector:
+    app.kubernetes.io/component: kubevirt-console-plugin
+  type: ClusterIP

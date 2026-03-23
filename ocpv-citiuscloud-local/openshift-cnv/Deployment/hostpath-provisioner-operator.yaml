@@ -1,0 +1,130 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: storage
+    app.kubernetes.io/managed-by: olm
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    olm.deployment-spec-hash: 8IRdIasKQzsbg47xaPL4R6vn5AGTtVQwKCSUCC
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-operator.v4.19.18
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cnv
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: hostpath-provisioner-operator
+  namespace: openshift-cnv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: hostpath-provisioner-operator
+      operator.hostpath-provisioner.kubevirt.io: ''
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: INSTALLER_PART_OF_LABEL
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.labels['app.kubernetes.io/part-of']
+        - name: INSTALLER_VERSION_LABEL
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.labels['app.kubernetes.io/version']
+        - name: OPERATOR_NAME
+          value: hostpath-provisioner-operator
+        - name: OPERATOR_IMAGE
+          value: registry.redhat.io/container-native-virtualization/hostpath-provisioner-operator-rhel9@sha256:af80b88596e6f1bfe18d87352b8b22d1e370db364d7a7cfc1322f4f5c500e75b
+        - name: PROVISIONER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/hostpath-provisioner-rhel9@sha256:5ffbb3baade2eab7ed17a86d6209b9b61e0b9f521c74a32436877518a55fe549
+        - name: CSI_PROVISIONER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/hostpath-csi-driver-rhel9@sha256:ed77ada978e7954bbc44b99618cd60ebddd0789782f5efc720f8a000ec496afe
+        - name: NODE_DRIVER_REG_IMAGE
+          value: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:288ce5f1f832851dcc9093cc78c75df1f6c21bf62e61eb602cbb31528a7a69d6
+        - name: LIVENESS_PROBE_IMAGE
+          value: registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:b350a25a6a101c89388d7c30f5d648910c7e24651db422a52960f9acf0ee8660
+        - name: CSI_SNAPSHOT_IMAGE
+          value: registry.redhat.io/openshift4/ose-csi-external-snapshotter-rhel9@sha256:5e83e2516ef155e78ec94886b7a621dd1ea5b519aad95beb46d3dcfe65e0810a
+        - name: CSI_SIG_STORAGE_PROVISIONER_IMAGE
+          value: registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:69a97a57ba90230f3e9d63108c8ff659f4de64898c5794288e77a4e46e0f1fcb
+        - name: VERBOSITY
+          value: '1'
+        - name: MONITORING_NAMESPACE
+        - name: PRIORITY_CLASS
+          value: kubevirt-cluster-critical
+        - name: OPERATOR_CONDITION_NAME
+          value: kubevirt-hyperconverged-operator.v4.19.18
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/hostpath-provisioner-operator-rhel9@sha256:af80b88596e6f1bfe18d87352b8b22d1e370db364d7a7cfc1322f4f5c500e75b
+        livenessProbe:
+          failureThreshold: 1
+          httpGet:
+            path: /livez
+            port: 6060
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: hostpath-provisioner-operator
+        readinessProbe:
+          failureThreshold: 1
+          httpGet:
+            path: /readyz
+            port: 6060
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 150Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: webhook-cert
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: hostpath-provisioner-operator
+      volumes:
+      - name: apiservice-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: apiserver.crt
+          - key: tls.key
+            path: apiserver.key
+          secretName: hostpath-provisioner-operator-service-cert
+      - name: webhook-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: hostpath-provisioner-operator-service-cert

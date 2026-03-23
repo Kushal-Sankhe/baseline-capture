@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-gitops-operator.v1.19.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-gitops-operator
+    olm.permissions.hash: 78VpYdqsSwuSYTvxxcSU4UwkKOBeamZ2mWjfBz
+    operators.coreos.com/openshift-gitops-operator.openshift-gitops-operator: ''
+  name: openshift-gitops-operato-9a3JBXbAmcmYgildhTgl4xERnPT9yaPztj2jpo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: openshift-gitops-operato-9a3JBXbAmcmYgildhTgl4xERnPT9yaPztj2jpo
+subjects:
+- kind: ServiceAccount
+  name: openshift-gitops-operator-controller-manager
+  namespace: openshift-gitops-operator

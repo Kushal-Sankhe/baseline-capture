@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    networkoperator.openshift.io/generates-operator-status: ''
+  name: network-check-source
+  namespace: openshift-network-diagnostics
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: network-check-source
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:462f10b8f1ee9c91574d6d2444a9ab82b058bc54946a3a7595aded47f403db29
+        livenessProbe: null
+        name: check-endpoints
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 40Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: network-diagnostics
+      volumes: []

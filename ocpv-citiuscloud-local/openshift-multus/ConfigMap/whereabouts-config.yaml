@@ -1,0 +1,12 @@
+apiVersion: v1
+data:
+  whereabouts.conf: "{\n  \"datastore\": \"kubernetes\",\n  \"kubernetes\": {\n  \
+    \  \"kubeconfig\": \"/etc/kubernetes/cni/net.d/whereabouts.d/whereabouts.kubeconfig\"\
+    \n  },\n  \"reconciler_cron_expression\": \"30 4 * * *\",\n  \"log_level\": \"\
+    debug\",\n  \"log_file\": \"/tmp/whereabouts.log\",\n  \"configuration_path\"\
+    : \"/etc/kubernetes/cni/net.d/whereabouts.d\"\n}\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: whereabouts-config
+  namespace: openshift-multus

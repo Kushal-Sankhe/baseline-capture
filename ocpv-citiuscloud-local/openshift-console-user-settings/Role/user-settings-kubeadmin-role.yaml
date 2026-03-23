@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels: {}
+  name: user-settings-kubeadmin-role
+  namespace: openshift-console-user-settings
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - user-settings-kubeadmin
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - patch
+  - update
+  - watch

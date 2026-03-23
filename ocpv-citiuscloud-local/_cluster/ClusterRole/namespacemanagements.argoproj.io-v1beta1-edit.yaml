@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-24d6dc12460ffd21-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: namespacemanagements.argoproj.io-v1beta1-edit
+rules:
+- apiGroups:
+  - argoproj.io
+  resources:
+  - namespacemanagements
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

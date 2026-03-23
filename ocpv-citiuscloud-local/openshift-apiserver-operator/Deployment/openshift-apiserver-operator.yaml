@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: openshift-apiserver-operator
+  name: openshift-apiserver-operator
+  namespace: openshift-apiserver-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: openshift-apiserver-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9052cf7dfe3f248bab69a0cdab928fce2c948dc646bc87ae434351430cb60b21
+        - name: OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:89113e75151919b9d92bb810b493cf9d9445d92b892d25101a84ac1e58342496
+        - name: OPERATOR_IMAGE_VERSION
+          value: 4.19.10
+        - name: OPERAND_IMAGE_VERSION
+          value: 4.19.10
+        - name: KUBE_APISERVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:47f505ef3bc17e5032fbd3bd109523240a1e334171753395cb07ba0e7261bc5f
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:89113e75151919b9d92bb810b493cf9d9445d92b892d25101a84ac1e58342496
+        livenessProbe: null
+        name: openshift-apiserver-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/configmaps/config
+          name: config
+        - mountPath: /var/run/secrets/serving-cert
+          name: serving-cert
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: openshift-apiserver-operator
+      volumes:
+      - name: serving-cert
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: openshift-apiserver-operator-serving-cert
+      - configMap:
+          defaultMode: 420
+          name: openshift-apiserver-operator-config
+        name: config

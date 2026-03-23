@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: backend
+  namespace: three-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    spec:
+      containers:
+      - env:
+        - name: MONGO_URI
+          value: mongodb://mongo:27017/careerdb
+        envFrom: []
+        image: suju1221/backend:1.0
+        livenessProbe: null
+        name: backend
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

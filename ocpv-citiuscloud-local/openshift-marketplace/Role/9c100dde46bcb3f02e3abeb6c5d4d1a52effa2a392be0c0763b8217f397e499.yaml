@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: 9c100dde46bcb3f02e3abeb6c5d4d1a52effa2a392be0c0763b8217f397e499
+  namespace: openshift-marketplace
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - 9c100dde46bcb3f02e3abeb6c5d4d1a52effa2a392be0c0763b8217f397e499
+  resources:
+  - configmaps
+  verbs:
+  - create
+  - get
+  - update

@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: aap-operator.v2.6.0-0.1772556720
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: aap
+    olm.permissions.hash: 9vle3FeJOjMSElFChPbU8DsGdok1gbW83Pdprt
+    operators.coreos.com/ansible-automation-platform-operator.aap: ''
+  name: aap-operator.v2.6.0-0.17-3nqkYbX3lZV3yyAjH0og1PaJCASJNYf8ZbUmqv
+rules:
+- apiGroups:
+  - config.openshift.io
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: noobaa
+    noobaa-syslog-svc: 'true'
+  name: noobaa-syslog
+  namespace: openshift-storage
+spec:
+  ports:
+  - name: syslog
+    port: 514
+    protocol: UDP
+    targetPort: 5140
+  selector:
+    noobaa-mgmt: noobaa
+  type: ClusterIP

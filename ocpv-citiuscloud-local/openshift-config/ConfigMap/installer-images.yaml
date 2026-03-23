@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  images.json: "{\n  \"installer\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:935b01ad0086d411d19cf87bcc53134e4fa52858c88c2234c78769955e8051c9\"\
+    ,\n  \"machine-os-images\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:277c485d3fe561809c76a5d7577dd982828aff265b9a61c639733afd88922929\"\
+    \n}\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: installer-images
+  namespace: openshift-config

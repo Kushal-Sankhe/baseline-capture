@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: local-storage-operator.v4.19.0-202602262001
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-local-storage
+    olm.permissions.hash: 6ZhHsYpV6y97xo8oSkSBh8RSoxwZCil20OUwLi
+    operators.coreos.com/local-storage-operator.openshift-local-storage: ''
+  name: local-storage-operator.v4-TKAices3arILCvbdsn4LDeuWuKWZKQ4KwQwza
+  namespace: openshift-local-storage
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: local-storage-operator.v4-TKAices3arILCvbdsn4LDeuWuKWZKQ4KwQwza
+subjects:
+- kind: ServiceAccount
+  name: local-storage-operator
+  namespace: openshift-local-storage

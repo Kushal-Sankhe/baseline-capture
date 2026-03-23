@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.service-spec-hash: 9y90X0LnOAvWXlE7PZKqH0sBNEP83PNwaUfqVB
+  name: community-operators
+  namespace: openshift-marketplace
+spec:
+  ports:
+  - name: grpc
+    port: 50051
+    protocol: TCP
+    targetPort: 50051
+  selector:
+    olm.catalogSource: community-operators
+    olm.managed: 'true'
+  type: ClusterIP

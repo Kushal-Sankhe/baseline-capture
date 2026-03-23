@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/component: database
+    app.kubernetes.io/instance: postgres-15-my-controller
+    app.kubernetes.io/managed-by: automationcontroller-operator
+    app.kubernetes.io/name: postgres-15
+    app.kubernetes.io/operator-version: ''
+    app.kubernetes.io/part-of: my-controller
+  name: my-controller-postgres-15
+  namespace: aap
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: database
+      app.kubernetes.io/instance: postgres-15-my-controller
+      app.kubernetes.io/managed-by: automationcontroller-operator
+      app.kubernetes.io/name: postgres-15
+  serviceName: my-controller
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POSTGRESQL_MAX_CONNECTIONS
+          value: '1024'
+        - name: POSTGRESQL_DATABASE
+          valueFrom:
+            secretKeyRef:
+              key: database
+              name: my-controller-postgres-configuration
+        - name: POSTGRESQL_USER
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: my-controller-postgres-configuration
+        - name: POSTGRESQL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: my-controller-postgres-configuration
+        - name: POSTGRES_DB
+          valueFrom:
+            secretKeyRef:
+              key: database
+              name: my-controller-postgres-configuration
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: my-controller-postgres-configuration
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: my-controller-postgres-configuration
+        - name: PGDATA
+          value: /var/lib/pgsql/data/userdata
+        - name: POSTGRES_INITDB_ARGS
+          value: --auth-host=scram-sha-256
+        - name: POSTGRES_HOST_AUTH_METHOD
+          value: scram-sha-256
+        image: registry.redhat.io/rhel9/postgresql-15:1@sha256:5e225c1646251d2509b3a6e45fad23abfb11dd5c45d3224b59178f90deb38a70
+        livenessProbe: null
+        name: postgres
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /var/lib/pgsql/data
+          name: postgres-15
+          subPath: data
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      creationTimestamp: null
+      name: postgres-15
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 8Gi
+      volumeMode: Filesystem
+    status:
+      phase: Pending

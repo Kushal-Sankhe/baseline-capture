@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-c00eb8de3ae67bbe-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: imagecatalogs.postgresql.cnpg.noobaa.io-v1-crdview
+rules:
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - imagecatalogs.postgresql.cnpg.noobaa.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get

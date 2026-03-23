@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: manager
+    app.kubernetes.io/created-by: lightspeed-operator
+    app.kubernetes.io/instance: controller-manager
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: deployment
+    app.kubernetes.io/part-of: lightspeed-operator
+    control-plane: controller-manager
+    olm.deployment-spec-hash: 5PG0S2WuYvugNTojmZy31dZerdEGuRwPHMUgGy
+    olm.managed: 'true'
+    olm.owner: lightspeed-operator.v1.0.10
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-lightspeed
+    operators.coreos.com/lightspeed-operator.openshift-lightspeed: ''
+  name: lightspeed-operator-controller-manager
+  namespace: openshift-lightspeed
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: OPERATOR_CONDITION_NAME
+          value: lightspeed-operator.v1.0.10
+        envFrom: []
+        image: registry.redhat.io/openshift-lightspeed/lightspeed-rhel9-operator@sha256:f2d6441a930fa4ad5211dd9e839105d62de7304aa8761c6dcd979ad0fc8b8fa2
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 10m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: controller-manager-tls
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: lightspeed-operator-controller-manager
+      volumes:
+      - name: controller-manager-tls
+        secret:
+          defaultMode: 420
+          secretName: controller-manager-tls

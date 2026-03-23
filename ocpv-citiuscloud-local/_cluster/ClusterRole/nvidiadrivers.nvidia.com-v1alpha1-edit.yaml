@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-9d1810a56fe8395a-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: nvidiadrivers.nvidia.com-v1alpha1-edit
+rules:
+- apiGroups:
+  - nvidia.com
+  resources:
+  - nvidiadrivers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

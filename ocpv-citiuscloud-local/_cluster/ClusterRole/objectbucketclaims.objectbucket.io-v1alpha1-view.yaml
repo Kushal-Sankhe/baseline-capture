@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-97beeaad9521bbe7-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: objectbucketclaims.objectbucket.io-v1alpha1-view
+rules:
+- apiGroups:
+  - objectbucket.io
+  resources:
+  - objectbucketclaims
+  verbs:
+  - get
+  - list
+  - watch

@@ -1,0 +1,19 @@
+apiVersion: v1
+data:
+  recycler-pod.yaml: "apiVersion: v1\nkind: Pod\nmetadata:\n  name: recycler-pod\n\
+    \  namespace: openshift-infra\n  annotations:\n    target.workload.openshift.io/management:\
+    \ '{\"effect\": \"PreferredDuringScheduling\"}'\nspec:\n  activeDeadlineSeconds:\
+    \ 60\n  restartPolicy: Never\n  serviceAccountName: pv-recycler-controller\n \
+    \ containers:\n    - name: recycler-container\n      image: \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:25f3f9913c492846c93f76a0c418797b50e00f9f9186d6e9053d5656d594efec\"\
+    \n      command:\n      - \"/bin/bash\"\n      args:\n      - \"-c\"\n      -\
+    \ \"test -e /scrub && rm -rf /scrub/..?* /scrub/.[!.]* /scrub/*  && test -z \\\
+    \"$(ls -A /scrub)\\\" || exit 1\"\n      volumeMounts:\n        - mountPath: /scrub\n\
+    \          name: vol\n      securityContext:\n        runAsUser: 0\n      priorityClassName:\
+    \ openshift-user-critical\n      resources:\n        requests:\n          memory:\
+    \ 50Mi\n          cpu: 10m\n  volumes:\n    - name: vol\n"
+kind: ConfigMap
+metadata:
+  labels:
+    operator.openshift.io/controller-instance-name: kube-controller-manager-RevisionController
+  name: recycler-config-7
+  namespace: openshift-kube-controller-manager

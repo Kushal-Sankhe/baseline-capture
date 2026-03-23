@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: oadp-operator.v1.5.5
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-migration
+    olm.permissions.hash: 937fcEbDoHV6eQ1Npzpm8Ial7CoMyoaycHUpsn
+    operators.coreos.com/redhat-oadp-operator.openshift-migration: ''
+  name: oadp-operator.v1.5.5-1343zQTMSpWSGdcmv8iI3EM2BeWX2DY1X1q2Ku
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: oadp-operator.v1.5.5-1343zQTMSpWSGdcmv8iI3EM2BeWX2DY1X1q2Ku
+subjects:
+- kind: ServiceAccount
+  name: velero
+  namespace: openshift-migration

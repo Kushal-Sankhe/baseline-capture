@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-bb8c489bb2ea4034-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: localvolumesets.local.storage.openshift.io-v1alpha1-edit
+rules:
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumesets
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

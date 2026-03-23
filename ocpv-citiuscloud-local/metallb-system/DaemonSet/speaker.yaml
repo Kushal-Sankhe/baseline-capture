@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app: metallb
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/version: v0.0.0
+    component: speaker
+    helm.sh/chart: metallb-0.0.0
+  name: speaker
+  namespace: metallb-system
+spec:
+  selector:
+    matchLabels:
+      app: metallb
+      component: speaker
+  template:
+    spec:
+      containers:
+      - env:
+        - name: METALLB_NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: METALLB_HOST
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.hostIP
+        - name: METALLB_ML_BIND_ADDR
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.podIP
+        - name: METALLB_ML_LABELS
+          value: app=metallb,component=speaker
+        - name: METALLB_ML_BIND_PORT
+          value: '9122'
+        - name: METALLB_ML_SECRET_KEY_PATH
+          value: /etc/ml_secret_key
+        - name: METALLB_BGP_TYPE
+          value: frr-k8s
+        - name: METALLB_POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        image: registry.redhat.io/openshift4/metallb-rhel9@sha256:3161228a62ce6458bfa7c3c616b29ecf3450c7d70220174d7e0babb2e8bb6b9a
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            host: localhost
+            path: /metrics
+            port: monitoring
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: speaker
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            host: localhost
+            path: /metrics
+            port: monitoring
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - NET_RAW
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/ml_secret_key
+          name: memberlist
+        - mountPath: /etc/metallb
+          name: metallb-excludel2
+      - env: []
+        image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:713984db2494024559a3aaa97c250fee019c715b7496cc6ce40391e455977098
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /etc/metrics
+          name: metrics-certs
+          readOnly: true
+      securityContext: {}
+      serviceAccountName: speaker
+      volumes:
+      - name: metrics-certs
+        secret:
+          defaultMode: 420
+          secretName: speaker-certs-secret
+      - name: memberlist
+        secret:
+          defaultMode: 420
+          secretName: metallb-memberlist
+      - configMap:
+          defaultMode: 256
+          name: metallb-excludel2
+        name: metallb-excludel2

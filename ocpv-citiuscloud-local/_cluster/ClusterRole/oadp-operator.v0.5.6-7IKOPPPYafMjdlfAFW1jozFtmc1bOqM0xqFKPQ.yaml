@@ -1,0 +1,27 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: oadp-operator.v0.5.6
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-adp
+    olm.permissions.hash: 5Cw3v5fALJZnh3BVHbC7XHDfTJNrGy9ohz3jpj
+    operators.coreos.com/oadp-operator.openshift-adp: ''
+  name: oadp-operator.v0.5.6-7IKOPPPYafMjdlfAFW1jozFtmc1bOqM0xqFKPQ
+rules:
+- apiGroups:
+  - '*'
+  resources:
+  - '*'
+  verbs:
+  - '*'
+- apiGroups:
+  - security.openshift.io
+  resourceNames:
+  - privileged
+  - velero-privileged
+  resources:
+  - securitycontextconstraints
+  verbs:
+  - use

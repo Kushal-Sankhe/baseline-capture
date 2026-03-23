@@ -1,0 +1,153 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    networkoperator.openshift.io/generates-operator-status: stand-alone
+  name: multus
+  namespace: openshift-multus
+spec:
+  selector:
+    matchLabels:
+      app: multus
+  template:
+    spec:
+      containers:
+      - env:
+        - name: RHEL8_SOURCE_DIRECTORY
+          value: /usr/src/multus-cni/rhel8/bin/
+        - name: RHEL9_SOURCE_DIRECTORY
+          value: /usr/src/multus-cni/rhel9/bin/
+        - name: DEFAULT_SOURCE_DIRECTORY
+          value: /usr/src/multus-cni/bin/
+        - name: KUBERNETES_SERVICE_PORT
+          value: '6443'
+        - name: KUBERNETES_SERVICE_HOST
+          value: api-int.ocpv.citiuscloud.local
+        - name: MULTUS_NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: K8S_NODE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:375aa97235cf019eb07063c78392e6a695e9142fab36d12687f4963eba1b3a51
+        livenessProbe: null
+        name: kube-multus
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 65Mi
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - mountPath: /entrypoint
+          name: cni-binary-copy
+        - mountPath: /host/etc/os-release
+          name: os-release
+        - mountPath: /host/etc/cni/net.d
+          name: system-cni-dir
+        - mountPath: /host/run/multus/cni/net.d
+          name: multus-cni-dir
+        - mountPath: /host/opt/cni/bin
+          name: cnibin
+        - mountPath: /host/run/multus
+          mountPropagation: HostToContainer
+          name: multus-socket-dir-parent
+        - mountPath: /run/k8s.cni.cncf.io
+          name: host-run-k8s-cni-cncf-io
+        - mountPath: /run/netns
+          mountPropagation: HostToContainer
+          name: host-run-netns
+        - mountPath: /var/lib/cni/bin
+          name: host-var-lib-cni-bin
+        - mountPath: /var/lib/cni/multus
+          name: host-var-lib-cni-multus
+        - mountPath: /var/lib/kubelet
+          mountPropagation: HostToContainer
+          name: host-var-lib-kubelet
+        - mountPath: /hostroot
+          mountPropagation: HostToContainer
+          name: hostroot
+        - mountPath: /etc/cni/multus/net.d
+          name: multus-conf-dir
+        - mountPath: /etc/cni/net.d/multus.d
+          name: multus-daemon-config
+          readOnly: true
+        - mountPath: /etc/cni/multus/certs
+          name: host-run-multus-certs
+        - mountPath: /etc/kubernetes
+          name: etc-kubernetes
+      securityContext: {}
+      serviceAccountName: default
+      volumes:
+      - hostPath:
+          path: /etc/kubernetes/cni/net.d
+          type: Directory
+        name: system-cni-dir
+      - hostPath:
+          path: /var/run/multus/cni/net.d
+          type: Directory
+        name: multus-cni-dir
+      - hostPath:
+          path: /var/lib/cni/bin
+          type: Directory
+        name: cnibin
+      - hostPath:
+          path: /etc/os-release
+          type: File
+        name: os-release
+      - configMap:
+          defaultMode: 484
+          name: cni-copy-resources
+        name: cni-binary-copy
+      - hostPath:
+          path: /run/multus
+          type: DirectoryOrCreate
+        name: multus-socket-dir-parent
+      - hostPath:
+          path: /run/k8s.cni.cncf.io
+          type: ''
+        name: host-run-k8s-cni-cncf-io
+      - hostPath:
+          path: /run/netns/
+          type: ''
+        name: host-run-netns
+      - hostPath:
+          path: /var/lib/cni/bin
+          type: ''
+        name: host-var-lib-cni-bin
+      - hostPath:
+          path: /var/lib/cni/multus
+          type: ''
+        name: host-var-lib-cni-multus
+      - hostPath:
+          path: /var/lib/kubelet
+          type: ''
+        name: host-var-lib-kubelet
+      - hostPath:
+          path: /
+          type: ''
+        name: hostroot
+      - hostPath:
+          path: /etc/cni/multus/net.d
+          type: ''
+        name: multus-conf-dir
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: daemon-config.json
+            path: daemon-config.json
+          name: multus-daemon-config
+        name: multus-daemon-config
+      - hostPath:
+          path: /etc/cni/multus/certs
+          type: ''
+        name: host-run-multus-certs
+      - hostPath:
+          path: /etc/kubernetes
+          type: ''
+        name: etc-kubernetes

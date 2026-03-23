@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    apiserver: 'true'
+    app: openshift-oauth-apiserver
+    revision: '1'
+  name: apiserver
+  namespace: openshift-oauth-apiserver
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      apiserver: 'true'
+      app: openshift-oauth-apiserver
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fb364d9c4d4fe3b196a40e18a47ba82190e5582d76da3bc09b7e6bf456ed2fa6
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: livez?exclude=etcd
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 10
+        name: oauth-apiserver
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: readyz?exclude=etcd&exclude=etcd-readiness
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 200Mi
+        securityContext:
+          privileged: true
+          runAsUser: 0
+        startupProbe:
+          failureThreshold: 30
+          httpGet:
+            path: livez
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 10
+        volumeMounts:
+        - mountPath: /var/run/configmaps/audit
+          name: audit-policies
+        - mountPath: /var/run/secrets/etcd-client
+          name: etcd-client
+        - mountPath: /var/run/configmaps/etcd-serving-ca
+          name: etcd-serving-ca
+        - mountPath: /var/run/configmaps/trusted-ca-bundle
+          name: trusted-ca-bundle
+        - mountPath: /var/run/secrets/serving-cert
+          name: serving-cert
+        - mountPath: /var/run/secrets/encryption-config
+          name: encryption-config
+        - mountPath: /var/log/oauth-apiserver
+          name: audit-dir
+      initContainers:
+      - image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fb364d9c4d4fe3b196a40e18a47ba82190e5582d76da3bc09b7e6bf456ed2fa6
+        name: fix-audit-permissions
+      securityContext: {}
+      serviceAccountName: oauth-apiserver-sa
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: audit-1
+        name: audit-policies
+      - name: etcd-client
+        secret:
+          defaultMode: 420
+          secretName: etcd-client
+      - configMap:
+          defaultMode: 420
+          name: etcd-serving-ca
+        name: etcd-serving-ca
+      - name: serving-cert
+        secret:
+          defaultMode: 420
+          secretName: serving-cert
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: trusted-ca-bundle
+          optional: true
+        name: trusted-ca-bundle
+      - name: encryption-config
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: encryption-config-1
+      - hostPath:
+          path: /var/log/oauth-apiserver
+          type: ''
+        name: audit-dir

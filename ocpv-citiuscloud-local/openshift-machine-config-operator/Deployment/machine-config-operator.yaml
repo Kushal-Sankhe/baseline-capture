@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    k8s-app: machine-config-operator
+  name: machine-config-operator
+  namespace: openshift-machine-config-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      k8s-app: machine-config-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: RELEASE_VERSION
+          value: 4.19.10
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c1aa7673e6ae9e3cf3f8a2b1e90a4f402cdeb4234deb266ea23f9ae9b6ee5db9
+        livenessProbe: null
+        name: machine-config-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 20m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/mco/images
+          name: images
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 20m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: proxy-tls
+        - mountPath: /etc/kube-rbac-proxy
+          name: auth-proxy-config
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+      serviceAccountName: machine-config-operator
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: machine-config-operator-images
+        name: images
+      - name: proxy-tls
+        secret:
+          defaultMode: 420
+          secretName: mco-proxy-tls
+      - configMap:
+          defaultMode: 420
+          name: kube-rbac-proxy
+        name: auth-proxy-config

@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-eb6d2faf0a8211c2-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: hooks.forklift.konveyor.io-v1beta1-view
+rules:
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - hooks
+  verbs:
+  - get
+  - list
+  - watch

@@ -1,0 +1,28 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-logging-2pgjg
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-logging
+  name: olm.og.openshift-logging-2pgjg.edit-GH2e6GjQNEF0bJ7ASjNgbztLtYya52RHSbOj9
+rules:
+- apiGroups:
+  - logging.openshift.io
+  resources:
+  - logfilemetricexporters
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - observability.openshift.io
+  resources:
+  - clusterlogforwarders
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

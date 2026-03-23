@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: odf-console
+  name: odf-console-service
+  namespace: openshift-storage
+spec:
+  ports:
+  - name: console-port
+    port: 9001
+    protocol: TCP
+    targetPort: 9001
+  selector:
+    app: odf-console
+  type: ClusterIP

@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  config.yaml: "authorization:\n  static:\n    - path: /gather_runtime_info\n    \
+    \  resourceRequest: false\n      user:\n        name: system:serviceaccount:openshift-insights:operator\n\
+    \      verb: get\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: kube-rbac-proxy
+  namespace: openshift-insights

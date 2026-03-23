@@ -1,0 +1,49 @@
+apiVersion: v1
+data:
+  grafana.ini: '[auth]
+
+    disable_login_form = false
+
+
+    [dashboards]
+
+    versions_to_keep = 20
+
+
+    [log]
+
+    mode = console
+
+
+    [paths]
+
+    data = /var/lib/grafana
+
+    logs = /var/log/grafana
+
+    plugins = /var/lib/grafana/plugins
+
+    provisioning = /etc/grafana/provisioning/
+
+
+    [security]
+
+    admin_password = password
+
+    admin_user = root
+
+
+    [unified_alerting]
+
+    rule_version_record_limit = 5
+
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: grafana-operator
+    dashboards: grafana
+    folders: grafana
+  name: grafana-ini
+  namespace: grafana

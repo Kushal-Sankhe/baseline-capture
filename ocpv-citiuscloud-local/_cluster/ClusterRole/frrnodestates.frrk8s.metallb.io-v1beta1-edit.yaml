@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-23806ab78992d02d-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: frrnodestates.frrk8s.metallb.io-v1beta1-edit
+rules:
+- apiGroups:
+  - frrk8s.metallb.io
+  resources:
+  - frrnodestates
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

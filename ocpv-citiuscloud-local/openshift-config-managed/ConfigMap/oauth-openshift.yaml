@@ -1,0 +1,17 @@
+apiVersion: v1
+data:
+  oauthMetadata: "{\n  \"issuer\": \"https://oauth-openshift.apps.ocpv.citiuscloud.local\"\
+    ,\n  \"authorization_endpoint\": \"https://oauth-openshift.apps.ocpv.citiuscloud.local/oauth/authorize\"\
+    ,\n  \"token_endpoint\": \"https://oauth-openshift.apps.ocpv.citiuscloud.local/oauth/token\"\
+    ,\n  \"scopes_supported\": [\n    \"user:check-access\",\n    \"user:full\",\n\
+    \    \"user:info\",\n    \"user:list-projects\",\n    \"user:list-scoped-projects\"\
+    \n  ],\n  \"response_types_supported\": [\n    \"code\",\n    \"token\"\n  ],\n\
+    \  \"grant_types_supported\": [\n    \"authorization_code\",\n    \"implicit\"\
+    \n  ],\n  \"code_challenge_methods_supported\": [\n    \"plain\",\n    \"S256\"\
+    \n  ]\n}"
+kind: ConfigMap
+metadata:
+  labels:
+    app: oauth-openshift
+  name: oauth-openshift
+  namespace: openshift-config-managed

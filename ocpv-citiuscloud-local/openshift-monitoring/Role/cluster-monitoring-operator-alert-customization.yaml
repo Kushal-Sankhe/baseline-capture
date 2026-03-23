@@ -1,0 +1,25 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: cluster-version-operator
+    app.kubernetes.io/part-of: openshift-monitoring
+  name: cluster-monitoring-operator-alert-customization
+  namespace: openshift-monitoring
+rules:
+- apiGroups:
+  - monitoring.openshift.io
+  resources:
+  - alertingrules
+  - alertrelabelconfigs
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - monitoring.openshift.io
+  resources:
+  - alertingrules/finalizers
+  - alertingrules/status
+  verbs:
+  - '*'

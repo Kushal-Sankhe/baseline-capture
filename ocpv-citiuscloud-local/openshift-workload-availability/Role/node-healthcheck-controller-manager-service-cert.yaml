@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/node-healthcheck-operator.openshift-workload-availability: ''
+  name: node-healthcheck-controller-manager-service-cert
+  namespace: openshift-workload-availability
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - node-healthcheck-controller-manager-service-cert
+  resources:
+  - secrets
+  verbs:
+  - get

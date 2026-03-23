@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: olm-operator
+  name: olm-operator
+  namespace: openshift-operator-lifecycle-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: olm-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: OPERATOR_NAME
+          value: olm-operator
+        - name: RELEASE_VERSION
+          value: 4.19.10
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6a9b23dbc7a79bd28b48503d14b8cb264d53317ad1a7562c702680b8dc33cbc4
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: olm-operator
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 160Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /srv-cert
+          name: srv-cert
+          readOnly: true
+        - mountPath: /profile-collector-cert
+          name: profile-collector-cert
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: olm-operator-serviceaccount
+      volumes:
+      - name: srv-cert
+        secret:
+          defaultMode: 420
+          secretName: olm-operator-serving-cert
+      - name: profile-collector-cert
+        secret:
+          defaultMode: 420
+          secretName: pprof-cert

@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: ocs-operator.v4.19.6-rhodf
+  namespace: openshift-storage
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: ocs-operator.v4.19.6-rhodf
+subjects:
+- kind: ServiceAccount
+  name: ocs-operator
+- kind: ServiceAccount
+  name: ocs-provider-server
+- kind: ServiceAccount
+  name: ux-backend-server

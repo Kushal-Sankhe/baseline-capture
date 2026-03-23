@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-all-api
+  namespace: kasten-io
+spec:
+  egress: []
+  ingress:
+  - ports:
+    - port: 10250
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      release: k10
+      run: aggregatedapis-svc
+  policyTypes:
+  - Ingress

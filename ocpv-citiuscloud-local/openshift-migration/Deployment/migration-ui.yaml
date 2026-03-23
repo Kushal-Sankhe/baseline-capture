@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: migration
+    service: migration-ui
+  name: migration-ui
+  namespace: openshift-migration
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: migration
+      service: migration-ui
+  template:
+    spec:
+      containers:
+      - env:
+        - name: CLUSTER_API_URL
+          value: https://kubernetes.default.svc.cluster.local
+        - name: DISCOVERY_SVC_URL
+          value: http://discovery.openshift-migration.svc.cluster.local
+        envFrom: []
+        image: registry.redhat.io/rhmtc/openshift-migration-ui-rhel8@sha256:d7b079d96b855a546d11f7c2d904282b49e9caac3685d0b918aff21f5db52973
+        livenessProbe: null
+        name: mig-ui
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/mig-ui
+          name: mig-ui-config
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: mig-ui-config
+        name: mig-ui-config

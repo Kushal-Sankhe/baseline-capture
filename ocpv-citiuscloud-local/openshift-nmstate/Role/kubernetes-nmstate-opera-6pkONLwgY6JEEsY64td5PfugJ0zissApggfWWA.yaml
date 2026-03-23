@@ -1,0 +1,28 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: kubernetes-nmstate-operator.4.19.0-202602262001
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-nmstate
+    olm.permissions.hash: adRPhjAcgmPP6d9Gjk4mE1boivTnC18FwRqw2U
+    operators.coreos.com/kubernetes-nmstate-operator.openshift-nmstate: ''
+  name: kubernetes-nmstate-opera-6pkONLwgY6JEEsY64td5PfugJ0zissApggfWWA
+  namespace: openshift-nmstate
+rules:
+- apiGroups:
+  - apps
+  resources:
+  - daemonsets
+  - deployments
+  - replicasets
+  - statefulsets
+  verbs:
+  - '*'
+- apiGroups:
+  - policy
+  resources:
+  - poddisruptionbudgets
+  verbs:
+  - '*'

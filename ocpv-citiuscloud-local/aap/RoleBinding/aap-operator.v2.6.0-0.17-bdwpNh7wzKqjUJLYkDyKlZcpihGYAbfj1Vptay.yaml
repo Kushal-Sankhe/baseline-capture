@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: aap-operator.v2.6.0-0.1772556720
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: aap
+    olm.permissions.hash: 8HI1Ct6Uss8jKsQu7TBnuFrpiBqlLV7gAzmYJ
+    operators.coreos.com/ansible-automation-platform-operator.aap: ''
+  name: aap-operator.v2.6.0-0.17-bdwpNh7wzKqjUJLYkDyKlZcpihGYAbfj1Vptay
+  namespace: aap
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: aap-operator.v2.6.0-0.17-bdwpNh7wzKqjUJLYkDyKlZcpihGYAbfj1Vptay
+subjects:
+- kind: ServiceAccount
+  name: resource-operator-controller-manager
+  namespace: aap

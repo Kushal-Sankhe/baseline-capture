@@ -1,0 +1,127 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: deployment
+    app.kubernetes.io/managed-by: olm
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    name: hyperconverged-cluster-operator
+    olm.deployment-spec-hash: 20BeJLrO9OC2wAmYsQWkfF9vn3tFXKPVBZMB3i
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-operator.v4.19.18
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cnv
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: hco-operator
+  namespace: openshift-cnv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: hyperconverged-cluster-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WEBHOOK_MODE
+          value: 'false'
+        - name: APP
+          value: OPERATOR
+        - name: KVM_EMULATION
+        - name: OPERATOR_IMAGE
+          value: registry.redhat.io/container-native-virtualization/hyperconverged-cluster-operator-rhel9@sha256:8856f832b6d7ae1c11eb29f1cbf77f71a688df3b66e268bb0c82a90bb5a12bbc
+        - name: OPERATOR_NAME
+          value: hyperconverged-cluster-operator
+        - name: OPERATOR_NAMESPACE
+          value: openshift-cnv
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: VIRTIOWIN_CONTAINER
+          value: registry.redhat.io/container-native-virtualization/virtio-win-rhel9@sha256:c39fc47451ea317ac7b08bb42e259cebd376f6dfa4c05ec364e90a835fdd675e
+        - name: SMBIOS
+          value: 'Family: Red Hat
+
+            Product: OpenShift Virtualization
+
+            Manufacturer: Red Hat
+
+            Sku: 4.19.18
+
+            Version: 4.19.18'
+        - name: MACHINETYPE
+        - name: AMD64_MACHINETYPE
+          value: pc-q35-rhel9.6.0
+        - name: ARM64_MACHINETYPE
+          value: virt-rhel9.6.0
+        - name: HCO_KV_IO_VERSION
+          value: 4.19.18
+        - name: KUBEVIRT_VERSION
+          value: sha256:4c2edebf6543193985f8471339195c9fa0a112e6c532682d78b9e7f5ddd258ef
+        - name: CDI_VERSION
+          value: 4.19.18
+        - name: NETWORK_ADDONS_VERSION
+          value: sha256:494e6565dd0a0f9458dd89979206f9862c06ddb6646dc1c840d7df3299eae20d
+        - name: SSP_VERSION
+          value: 4.19.18
+        - name: HPPO_VERSION
+          value: 4.19.18
+        - name: AAQ_VERSION
+          value: 4.19.18
+        - name: KV_CONSOLE_PLUGIN_IMAGE
+          value: registry.redhat.io/container-native-virtualization/kubevirt-console-plugin-rhel9@sha256:5e1deb2a764dd8c49e9a8b9428745ea262a0dd3b2bd3006cba846b63fef93429
+        - name: KV_CONSOLE_PROXY_IMAGE
+          value: registry.redhat.io/container-native-virtualization/kubevirt-apiserver-proxy-rhel9@sha256:4ddaf628a0f3926f416e4309e65afd6894944d2dd305d753fdf1501d0fc8865e
+        - name: VIRTCTL_DOWNLOAD_URL
+          value: https://access.redhat.com/downloads/content/473
+        - name: VIRTCTL_DOWNLOAD_TEXT
+          value: Red Hat Customer Portal binary download (Linux, MacOSX, and Microsoft
+            Windows)
+        - name: VIRT_LAUNCHER_OS_VERSION
+          value: '9'
+        - name: OPERATOR_CONDITION_NAME
+          value: kubevirt-hyperconverged-operator.v4.19.18
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/hyperconverged-cluster-operator-rhel9@sha256:8856f832b6d7ae1c11eb29f1cbf77f71a688df3b66e268bb0c82a90bb5a12bbc
+        livenessProbe:
+          failureThreshold: 1
+          httpGet:
+            path: /livez
+            port: 6060
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: hyperconverged-cluster-operator
+        readinessProbe:
+          failureThreshold: 1
+          httpGet:
+            path: /readyz
+            port: 6060
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 96Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: hyperconverged-cluster-operator
+      volumes: []

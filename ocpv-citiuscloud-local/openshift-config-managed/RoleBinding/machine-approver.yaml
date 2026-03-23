@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels: {}
+  name: machine-approver
+  namespace: openshift-config-managed
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: machine-approver
+subjects:
+- kind: ServiceAccount
+  name: machine-approver-sa
+  namespace: openshift-cluster-machine-approver

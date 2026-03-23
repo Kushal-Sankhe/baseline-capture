@@ -1,0 +1,224 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app: frr-k8s
+    component: frr-k8s
+    networkoperator.openshift.io/generates-operator-status: stand-alone
+  name: frr-k8s
+  namespace: openshift-frr-k8s
+spec:
+  selector:
+    matchLabels:
+      app: frr-k8s
+      component: frr-k8s
+  template:
+    spec:
+      containers:
+      - env:
+        - name: FRR_CONFIG_FILE
+          value: /etc/frr_reloader/frr.conf
+        - name: FRR_RELOADER_PID_FILE
+          value: /etc/frr_reloader/reloader.pid
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              key: frrk8s-loglevel
+              name: env-overrides
+              optional: true
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:67d6523354e918e6381ea545ccc4d35785a2d3d1891d0fa96fc3a8800478b300
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            host: 127.0.0.1
+            path: /metrics
+            port: monitoring
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: controller
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            host: 127.0.0.1
+            path: /metrics
+            port: monitoring
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 100m
+            memory: 200Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - NET_RAW
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/frr_reloader
+          name: reloader
+      - env:
+        - name: TINI_SUBREAPER
+          value: 'true'
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:67d6523354e918e6381ea545ccc4d35785a2d3d1891d0fa96fc3a8800478b300
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            host: 127.0.0.1
+            path: /livez
+            port: 7573
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: frr
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 100m
+            memory: 200Mi
+        securityContext:
+          capabilities:
+            add:
+            - NET_ADMIN
+            - NET_RAW
+            - SYS_ADMIN
+            - NET_BIND_SERVICE
+        volumeMounts:
+        - mountPath: /var/run/frr
+          name: frr-sockets
+        - mountPath: /etc/frr
+          name: frr-conf
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:67d6523354e918e6381ea545ccc4d35785a2d3d1891d0fa96fc3a8800478b300
+        livenessProbe: null
+        name: reloader
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /var/run/frr
+          name: frr-sockets
+        - mountPath: /etc/frr
+          name: frr-conf
+        - mountPath: /etc/frr_reloader
+          name: reloader
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:67d6523354e918e6381ea545ccc4d35785a2d3d1891d0fa96fc3a8800478b300
+        livenessProbe: null
+        name: frr-metrics
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /var/run/frr
+          name: frr-sockets
+        - mountPath: /etc/frr
+          name: frr-conf
+        - mountPath: /etc/frr_metrics
+          name: metrics
+      - env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:67d6523354e918e6381ea545ccc4d35785a2d3d1891d0fa96fc3a8800478b300
+        livenessProbe: null
+        name: frr-status
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /var/run/frr
+          name: frr-sockets
+        - mountPath: /etc/frr
+          name: frr-conf
+        - mountPath: /etc/frr_status
+          name: frr-status
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /etc/metrics
+          name: metrics-certs
+          readOnly: true
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy-frr
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /etc/metrics
+          name: metrics-certs
+          readOnly: true
+      securityContext: {}
+      serviceAccountName: frr-k8s-daemon
+      volumes:
+      - emptyDir: {}
+        name: frr-sockets
+      - configMap:
+          defaultMode: 420
+          name: frr-startup
+        name: frr-startup
+      - emptyDir: {}
+        name: frr-conf
+      - emptyDir: {}
+        name: reloader
+      - emptyDir: {}
+        name: metrics
+      - emptyDir: {}
+        name: frr-status
+      - name: metrics-certs
+        secret:
+          defaultMode: 420
+          secretName: frr-k8s-certs-secret

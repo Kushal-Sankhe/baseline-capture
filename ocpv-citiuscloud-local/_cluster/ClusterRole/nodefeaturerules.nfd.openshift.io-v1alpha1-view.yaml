@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-49e13c8104113f3d-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: nodefeaturerules.nfd.openshift.io-v1alpha1-view
+rules:
+- apiGroups:
+  - nfd.openshift.io
+  resources:
+  - nodefeaturerules
+  verbs:
+  - get
+  - list
+  - watch

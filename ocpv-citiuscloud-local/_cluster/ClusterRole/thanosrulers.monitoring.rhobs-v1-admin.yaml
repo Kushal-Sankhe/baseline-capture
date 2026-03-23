@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-61da5709bdb133ab-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: thanosrulers.monitoring.rhobs-v1-admin
+rules:
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - thanosrulers
+  verbs:
+  - '*'

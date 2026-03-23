@@ -1,0 +1,17 @@
+apiVersion: v1
+data:
+  addons: registry.redhat.io/odf4/odf-csi-addons-sidecar-rhel9@sha256:7144bc3bc872f7459f8416b4784e0d980a710451f29a674a1b3d5ff1ddfd4a6a
+  attacher: registry.redhat.io/openshift4/ose-csi-external-attacher-rhel9@sha256:693a60d6a1162659213ae554b1c6ee200b0300a7da72c01415044cf507acab49
+  plugin: registry.redhat.io/odf4/cephcsi-rhel9@sha256:7fd1a528cd268be7ffc7d5b000d309526533f8036201e21c1684f3dc34dab75b
+  provisioner: registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:c11a599bfd09b9b22888e03eabdbe1054d4049718a591d2a45bf0ed89800111e
+  registrar: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:80c01633a6bfca44df37ac38f764035be6998fce965c8709e4f6d54d17eeaa7b
+  resizer: registry.redhat.io/openshift4/ose-csi-external-resizer-rhel9@sha256:6fee56851da3a87b9f7f477fc59e3385e118dc0b398861a8f13459c998a5af77
+  snapshotter: registry.redhat.io/openshift4/ose-csi-external-snapshotter-rhel9@sha256:82a4b481028195cfd75471656fe40c1cbbade4c7b2d170d6bf9422d9d3b84fa7
+kind: ConfigMap
+metadata:
+  labels:
+    ocs.openshift.io/csi-images-version: v4.16
+    olm.managed: 'true'
+    operators.coreos.com/ocs-client-operator.openshift-storage: ''
+  name: csi-images-v4.16
+  namespace: openshift-storage

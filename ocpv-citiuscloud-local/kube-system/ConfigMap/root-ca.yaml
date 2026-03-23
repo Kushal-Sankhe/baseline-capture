@@ -1,0 +1,46 @@
+apiVersion: v1
+data:
+  ca.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDEDCCAfigAwIBAgIIDh1r+9QGZY4wDQYJKoZIhvcNAQELBQAwJjESMBAGA1UE
+
+    CxMJb3BlbnNoaWZ0MRAwDgYDVQQDEwdyb290LWNhMB4XDTI1MDkxMTA1MzIwOFoX
+
+    DTM1MDkwOTA1MzIwOFowJjESMBAGA1UECxMJb3BlbnNoaWZ0MRAwDgYDVQQDEwdy
+
+    b290LWNhMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt3kjo4lhduzS
+
+    CBF9lOgM1HCzgEgz/J9j0uaJbHaR6om0e9b3TuSEhkuaywchFn1S+0/dcx5aq3tn
+
+    WXcuoxfonJpSuGl8aGYGsQjb2/9+BJVu653wjI7uTM8sWaIZZb649kjt4RLlG4Sk
+
+    VFZMrnjhTltnmAk2rPSkWkScRXORik86y2ZIsCFbQcM5lP+UqmOEVBMVogJoLfc/
+
+    O1gR2IKxwSulPW9LBY1N4Z18xIzd4o8Nwq/IraGK1NL47+toA3Wx6fD+mgTL/zb2
+
+    9QWsUUzZidHVgMyoYGVqUfiZlbO+9VF5z1js5VpOWBSzOD2pGisZ/98LrNIzKzl0
+
+    GXiicjyfkQIDAQABo0IwQDAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB
+
+    /zAdBgNVHQ4EFgQUlOIuhIyWl203b1y5B2rRUmdUaXUwDQYJKoZIhvcNAQELBQAD
+
+    ggEBAGFOUR+ZAjEOszy8nbMDQQC6Ya2ObzPQUECYgTixRs0OK0EOWfCvNKT96gpT
+
+    Lorml8WsiIayxLFephln1jCPzVMlzXJUGJywACsiz68gtzbgGlrNSwaVwNwlxtIk
+
+    n+dZJj4mqHKitQHx3n2fxXl+mls4+Y/0V/SYrJLc52SfVNl+l/vC1Z0BS2uUjNMf
+
+    TH/TrfWdUEafoA+0rPaAhcgTVvEiAh1nKZlJarKXrVE7eUDl8JUNhJ4UL/qPImrY
+
+    P6VKmQj5EDFxGj31QsIYfLrTeZDmcGBXtBUD3b7qfqWFQ5Hnrm7gqvUQDrLDrhir
+
+    CHf2q+POBd+WO7Gi3VUL4AwiIB4=
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: root-ca
+  namespace: kube-system

@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-ca13f6cd334b1083-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: noobaas.noobaa.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - noobaa.io
+  resources:
+  - noobaas
+  verbs:
+  - '*'

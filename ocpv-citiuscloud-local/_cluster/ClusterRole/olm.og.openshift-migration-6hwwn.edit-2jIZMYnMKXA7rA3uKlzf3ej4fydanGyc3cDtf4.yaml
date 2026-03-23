@@ -1,0 +1,298 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-migration-6hwwn
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-migration
+  name: olm.og.openshift-migration-6hwwn.edit-2jIZMYnMKXA7rA3uKlzf3ej4fydanGyc3cDtf4
+rules:
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - migmigrations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - mighooks
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - dataprotectionapplications
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - backuprepositories
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - migrationcontrollers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - podvolumerestores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - downloadrequests
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - migclusters
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - directvolumemigrationprogresses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - cloudstorages
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadminbackupstoragelocationrequests
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadminrestores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - datauploads
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - serverstatusrequests
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - migplans
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadmindownloadrequests
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - miganalytics
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - directimagemigrations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - dataprotectiontests
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - podvolumebackups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - migstorages
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - datadownloads
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - deletebackuprequests
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - directimagestreammigrations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - backups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - schedules
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadminbackupstoragelocations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadminbackups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - backupstoragelocations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - directvolumemigrations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - volumesnapshotlocations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - velero.io
+  resources:
+  - restores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

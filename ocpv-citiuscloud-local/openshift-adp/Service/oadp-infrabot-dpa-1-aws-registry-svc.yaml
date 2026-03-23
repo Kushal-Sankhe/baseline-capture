@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    component: oadp-infrabot-dpa-1-aws-registry
+    openshift.io/oadp: 'True'
+  name: oadp-infrabot-dpa-1-aws-registry-svc
+  namespace: openshift-adp
+spec:
+  ports:
+  - name: 5000-tcp
+    port: 5000
+    protocol: TCP
+    targetPort: 5000
+  selector:
+    component: oadp-infrabot-dpa-1-aws-registry
+  type: ClusterIP

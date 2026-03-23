@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/component: console-plugin-proxy
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    component: console-plugin-proxy
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: console-plugin-proxy
+  namespace: kasten-io
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: k10
+      component: console-plugin-proxy
+      release: k10
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: gcr.io/kasten-images/ocpconsoleplugin:8.5.2
+        livenessProbe: null
+        name: nginx
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/nginx
+          name: console-plugin-proxy-config
+        - mountPath: /etc/nginx/ssl
+          name: console-plugin-proxy-tls-cert
+      initContainers: []
+      securityContext:
+        fsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: console-plugin-proxy
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: console-plugin-proxy-config
+        name: console-plugin-proxy-config
+      - name: console-plugin-proxy-tls-cert
+        secret:
+          defaultMode: 420
+          secretName: console-plugin-proxy-tls-cert

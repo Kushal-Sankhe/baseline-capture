@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  operator-config.yaml: "apiVersion: operator.openshift.io/v1alpha1\nkind: GenericOperatorConfig\n\
+    servingInfo:\n  bindNetwork: \"tcp\"\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: authentication-operator-config
+  namespace: openshift-authentication-operator

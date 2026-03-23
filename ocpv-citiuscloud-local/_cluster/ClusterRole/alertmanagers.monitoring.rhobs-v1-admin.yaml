@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-be8834f5a72548fb-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: alertmanagers.monitoring.rhobs-v1-admin
+rules:
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - alertmanagers
+  verbs:
+  - '*'

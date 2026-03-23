@@ -1,0 +1,199 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: forklift
+    control-plane: controller-manager
+    controller-tools.k8s.io: '1.0'
+  name: forklift-controller
+  namespace: openshift-mtv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: forklift
+      control-plane: controller-manager
+      controller-tools.k8s.io: '1.0'
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: ROLE
+          value: main
+        - name: API_HOST
+          value: forklift-inventory.openshift-mtv.svc.cluster.local
+        - name: KUBEVIRT_CLIENT_GO_SCHEME_REGISTRATION_VERSION
+          value: v1
+        - name: VIRT_V2V_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-virt-v2v-rhel10@sha256:712f92267606e66909a77ec84252ee1a2bb7367a82bc907af840796fbc9f3f41
+        - name: API_PORT
+          value: '8443'
+        - name: METRICS_PORT
+          value: '8081'
+        - name: OPENSHIFT
+          value: 'true'
+        - name: OPENSHIFT_VERSION
+          value: 4.19.10
+        - name: LOG_LEVEL
+          value: '3'
+        - name: PRECOPY_INTERVAL
+          value: '60'
+        - name: VDDK_JOB_ACTIVE_DEADLINE
+          value: '300'
+        - name: SNAPSHOT_REMOVAL_TIMEOUT_MINUTES
+          value: '120'
+        - name: SNAPSHOT_STATUS_CHECK_RATE_SECONDS
+          value: '10'
+        - name: CLEANUP_RETRIES
+          value: '10'
+        - name: DV_STATUS_CHECK_RETRIES
+          value: '10'
+        - name: SNAPSHOT_REMOVAL_CHECK_RETRIES
+          value: '20'
+        - name: MAX_VM_INFLIGHT
+          value: '20'
+        - name: TLS_CONNECTION_TIMEOUT
+          value: '5'
+        - name: MAX_CONCURRENT_RECONCILES
+          value: '10'
+        - name: MAX_PARENT_BACKING_RETRIES
+          value: '10'
+        - name: FILESYSTEM_OVERHEAD
+          value: '10'
+        - name: BLOCK_OVERHEAD
+          value: '0'
+        - name: FEATURE_VSPHERE_INCREMENTAL_BACKUP
+          value: 'true'
+        - name: FEATURE_OVIRT_WARM_MIGRATION
+          value: 'true'
+        - name: FEATURE_VMWARE_SYSTEM_SERIAL_NUMBER
+          value: 'true'
+        - name: OVIRT_OS_MAP
+          value: forklift-ovirt-osmap
+        - name: VSPHERE_OS_MAP
+          value: forklift-vsphere-osmap
+        - name: VIRT_CUSTOMIZE_MAP
+          value: forklift-virt-customize
+        - name: VIRT_V2V_EXTRA_ARGS
+        - name: VIRT_V2V_EXTRA_CONF_CONFIG_MAP
+        - name: VIRT_V2V_CONTAINER_LIMITS_CPU
+          value: 4000m
+        - name: VIRT_V2V_CONTAINER_LIMITS_MEMORY
+          value: 8Gi
+        - name: VIRT_V2V_CONTAINER_REQUESTS_CPU
+          value: 1000m
+        - name: VIRT_V2V_CONTAINER_REQUESTS_MEMORY
+          value: 1Gi
+        - name: HOOKS_CONTAINER_LIMITS_CPU
+          value: 1000m
+        - name: HOOKS_CONTAINER_LIMITS_MEMORY
+          value: 1Gi
+        - name: HOOKS_CONTAINER_REQUESTS_CPU
+          value: 100m
+        - name: HOOKS_CONTAINER_REQUESTS_MEMORY
+          value: 150Mi
+        - name: OVA_CONTAINER_LIMITS_CPU
+          value: 1000m
+        - name: OVA_CONTAINER_LIMITS_MEMORY
+          value: 1Gi
+        - name: OVA_CONTAINER_REQUESTS_CPU
+          value: 100m
+        - name: OVA_CONTAINER_REQUESTS_MEMORY
+          value: 512Mi
+        envFrom:
+        - configMapRef:
+            name: forklift-controller-config
+        image: registry.redhat.io/migration-toolkit-virtualization/mtv-controller-rhel9@sha256:ba34dbb7da0010d21f91aebf93a68a9641f11e3321208bd16fab61a5656afd81
+        livenessProbe: null
+        name: main
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 500m
+            memory: 800Mi
+          requests:
+            cpu: 100m
+            memory: 350Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/cache/profiler
+          name: profiler
+      - env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: ROLE
+          value: inventory
+        - name: KUBEVIRT_CLIENT_GO_SCHEME_REGISTRATION_VERSION
+          value: v1
+        - name: AUTH_REQUIRED
+          value: 'true'
+        - name: API_PORT
+          value: '8443'
+        - name: API_TLS_CERTIFICATE
+          value: /var/run/secrets/forklift-inventory-serving-cert/tls.crt
+        - name: API_TLS_KEY
+          value: /var/run/secrets/forklift-inventory-serving-cert/tls.key
+        - name: METRICS_PORT
+          value: '8082'
+        - name: OVA_PROVIDER_SERVER_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-ova-provider-server-rhel9@sha256:9e81e25ab6d1f2fcfaa0e5f41bb212681bd97dbbb63cb5dc63fe7bbd551b7a3e
+        - name: POLICY_AGENT_URL
+          value: https://forklift-validation.openshift-mtv.svc.cluster.local:8181
+        - name: POLICY_AGENT_CA
+          value: /var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt
+        - name: POLICY_AGENT_SEARCH_INTERVAL
+          value: '120'
+        - name: LOG_LEVEL
+          value: '3'
+        - name: OPENSHIFT
+          value: 'true'
+        envFrom:
+        - configMapRef:
+            name: forklift-controller-config
+        image: registry.redhat.io/migration-toolkit-virtualization/mtv-controller-rhel9@sha256:ba34dbb7da0010d21f91aebf93a68a9641f11e3321208bd16fab61a5656afd81
+        livenessProbe: null
+        name: inventory
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 500m
+            memory: 500Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/cache/inventory
+          name: inventory
+        - mountPath: /var/cache/profiler
+          name: profiler
+        - mountPath: /var/run/secrets/forklift-inventory-serving-cert
+          name: forklift-inventory-serving-cert
+        - mountPath: /var/run/secrets/forklift-validation-serving-cert
+          name: forklift-validation-serving-cert
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: forklift-controller
+      volumes:
+      - name: forklift-inventory-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: forklift-inventory-serving-cert
+      - name: forklift-validation-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: forklift-validation-serving-cert
+      - emptyDir: {}
+        name: inventory
+      - emptyDir: {}
+        name: profiler

@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-7965a5412d8e719a-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: servicebgpstatuses.metallb.io-v1beta1-admin
+rules:
+- apiGroups:
+  - metallb.io
+  resources:
+  - servicebgpstatuses
+  verbs:
+  - '*'

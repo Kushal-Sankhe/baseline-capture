@@ -1,0 +1,20 @@
+apiVersion: v1
+data:
+  images.json: "{\n  \"machineAPIOperator\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:80be032781ef90725a36825aa586386623b0f4d39a4ed3482c56e8aca937c44d\"\
+    ,\n  \"kubeRBACProxy\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860\"\
+    ,\n  \"clusterAPIControllerAWS\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d76cbfc5259ce67b5928f975904731de0113a1c038c0e89c04b5a669e1ec31e9\"\
+    ,\n  \"clusterAPIControllerOpenStack\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4c4923a885ff7b5ec67b96be8648856155be6fa1edf2cb22a1b114d2a10fb460\"\
+    ,\n  \"clusterAPIControllerLibvirt\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2dbdb5c8a9bf9e60a7895cfa422d459d1966a631411a0c00b2384372049a1e1c\"\
+    ,\n  \"clusterAPIControllerBareMetal\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4d28f38db825409b8d8ba6b41f68bb7ae336020ca71c4ee69db1414ca9e19b7f\"\
+    ,\n  \"clusterAPIControllerAzure\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:602ae4ef95c9082fb4470992ff8b93f820559124698a313f73d517b9d3eb73cf\"\
+    ,\n  \"clusterAPIControllerGCP\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d197dae6a98363de419c6e8820305aabaefbadb58763424abea8c0178b533984\"\
+    ,\n  \"clusterAPIControllerIBMCloud\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1eb10e132c548e668869133d8d571b6fd1e3980fc255b8b1076f969969bac42b\"\
+    ,\n  \"clusterAPIControllerNutanix\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4fa4371ba0506070c8dad04c4e6143d45df2c708f1fcc1d3e84ff1aea46e9473\"\
+    ,\n  \"clusterAPIControllerPowerVS\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d1df60291a477d7a208532511b0ecf875324da0edcc13abf9069d4d08d47f725\"\
+    ,\n  \"clusterAPIControllerVSphere\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:80be032781ef90725a36825aa586386623b0f4d39a4ed3482c56e8aca937c44d\"\
+    \n}\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: machine-api-operator-images
+  namespace: openshift-machine-api

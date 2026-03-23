@@ -1,0 +1,26 @@
+apiVersion: v1
+data:
+  frontend.conf: "server {\n    listen 8000 default_server;\n    server_name localhost;\n\
+    \n    gzip on;\n    # serves *.gz files (when present) instead of dynamic compression\n\
+    \    gzip_static on;\n\n    root /frontend;\n    index index.html;\n\n    location\
+    \ / {\n        try_files $uri $uri/ =404;\n    }\n}\n"
+  nginx.conf: "#user nginx; # this directive is ignored if we use a non-root user\
+    \ in Dockerfile\nworker_processes 4;\n\nerror_log stderr warn;\npid /var/run/nginx/nginx.pid;\n\
+    \nevents {\n    worker_connections 1024;\n}\n\nhttp {\n    include /etc/nginx/mime.types;\n\
+    \    default_type application/octet-stream;\n    access_log /dev/stdout;\n   \
+    \ sendfile on;\n    keepalive_timeout 650;\n\n    # turn off nginx version in\
+    \ responses\n    server_tokens off;\n\n    include /etc/nginx/conf.d/*.conf;\n\
+    }\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: frontend-config
+  namespace: kasten-io

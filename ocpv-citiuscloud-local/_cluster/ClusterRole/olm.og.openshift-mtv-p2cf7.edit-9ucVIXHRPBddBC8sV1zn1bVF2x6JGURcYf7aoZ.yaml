@@ -1,0 +1,118 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-mtv-p2cf7
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-mtv
+  name: olm.og.openshift-mtv-p2cf7.edit-9ucVIXHRPBddBC8sV1zn1bVF2x6JGURcYf7aoZ
+rules:
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - openstackvolumepopulators
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - migrations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - providers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - hosts
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - vspherexcopyvolumepopulators
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - storagemaps
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - ovirtvolumepopulators
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - networkmaps
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - plans
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - ovaproviderservers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - forkliftcontrollers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - hooks
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

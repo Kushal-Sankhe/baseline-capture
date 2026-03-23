@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: compliance-operator.v1.8.2
+  namespace: openshift-compliance
+rules:
+- apiGroups:
+  - operators.coreos.com
+  resourceNames:
+  - compliance-operator.v1.8.2
+  resources:
+  - operatorconditions
+  verbs:
+  - get
+  - update
+  - patch

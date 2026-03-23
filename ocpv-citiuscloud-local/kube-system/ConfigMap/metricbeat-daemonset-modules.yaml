@@ -1,0 +1,25 @@
+apiVersion: v1
+data:
+  kubernetes.yml: "- module: kubernetes\n  metricsets:\n    - node\n    - system\n\
+    \    - pod\n    - container\n    - volume\n  period: 10s\n  host: ${NODE_NAME}\n\
+    \  hosts: [\"https://${NODE_NAME}:10250\"]\n  bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token\n\
+    \  ssl.verification_mode: \"none\"\n  # If there is a CA bundle that contains\
+    \ the issuer of the certificate used in the Kubelet API,\n  # remove ssl.verification_mode\
+    \ entry and use the CA, for instance:\n  ssl.certificate_authorities:\n    - /var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt\n\
+    # - module: kubernetes\n#   metricsets:\n#     - proxy\n#   period: 10s\n#   host:\
+    \ ${NODE_NAME}\n#   # hosts: [\"localhost:10249\"]\n#   # If using Red Hat OpenShift\
+    \ should be used this `hosts` setting instead:\n#   hosts: [\"localhost:29101\"\
+    ]"
+  system.yml: "- module: system\n  period: 10s\n  metricsets:\n    - cpu\n    - load\n\
+    \    - memory\n    - network\n    - process\n    - process_summary\n    #- core\n\
+    \    #- diskio\n    #- socket\n  processes: ['.*']\n  process.include_top_n:\n\
+    \    by_cpu: 5      # include top 5 processes by CPU\n    by_memory: 5   # include\
+    \ top 5 processes by memory\n\n- module: system\n  period: 1m\n  metricsets:\n\
+    \    - filesystem\n    - fsstat\n  processors:\n  - drop_event.when.regexp:\n\
+    \      system.filesystem.mount_point: '^/(sys|cgroup|proc|dev|etc|host|lib|snap)($|/)'"
+kind: ConfigMap
+metadata:
+  labels:
+    k8s-app: metricbeat
+  name: metricbeat-daemonset-modules
+  namespace: kube-system

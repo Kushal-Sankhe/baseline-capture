@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: portworx-operator.v25.6.0
+  namespace: openshift-operators
+rules:
+- apiGroups:
+  - operators.coreos.com
+  resourceNames:
+  - portworx-operator.v25.6.0
+  resources:
+  - operatorconditions
+  verbs:
+  - get
+  - update
+  - patch

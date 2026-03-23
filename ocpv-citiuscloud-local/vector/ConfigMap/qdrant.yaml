@@ -1,0 +1,21 @@
+apiVersion: v1
+data:
+  initialize.sh: "#!/bin/sh\necho \"Soft limits\"\nulimit -a -S\necho \"Hard limits\"\
+    \nulimit -a -H\nulimit -n $(ulimit -Hn)\nSET_INDEX=${HOSTNAME##*-}\necho \"Starting\
+    \ initializing for pod $SET_INDEX\"\nif [ \"$SET_INDEX\" = \"0\" ]; then\n  exec\
+    \ ./entrypoint.sh --uri 'http://qdrant-0.qdrant-headless:6335'\nelse\n  exec ./entrypoint.sh\
+    \ --bootstrap 'http://qdrant-0.qdrant-headless:6335' --uri 'http://qdrant-'\"\
+    $SET_INDEX\"'.qdrant-headless:6335'\nfi\n"
+  production.yaml: "cluster:\n  consensus:\n    tick_period_ms: 100\n  enabled: true\n\
+    \  p2p:\n    enable_tls: false\n    port: 6335\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: qdrant
+    app.kubernetes.io/instance: qdrant
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: qdrant
+    app.kubernetes.io/version: v1.15.5
+    helm.sh/chart: qdrant-1.15.5
+  name: qdrant
+  namespace: vector

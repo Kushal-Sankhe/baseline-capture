@@ -1,0 +1,14 @@
+apiVersion: v1
+data:
+  controller_manager_config.yaml: "apiVersion: controller-runtime.sigs.k8s.io/v1alpha1\n\
+    kind: ControllerManagerConfig\nhealth:\n  healthProbeBindAddress: :8081\nmetrics:\n\
+    \  bindAddress: 127.0.0.1:8080\nwebhook:\n  port: 9443\nleaderElection:\n  leaderElect:\
+    \ true\n  resourceName: 547f6cb6.medik8s.io\n"
+kind: ConfigMap
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/self-node-remediation.openshift-workload-availability: ''
+    self-node-remediation-operator: ''
+  name: self-node-remediation-manager-config
+  namespace: openshift-workload-availability

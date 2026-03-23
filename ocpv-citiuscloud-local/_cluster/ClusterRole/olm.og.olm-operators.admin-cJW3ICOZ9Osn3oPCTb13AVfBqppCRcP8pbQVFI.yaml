@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: olm-operators
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-operator-lifecycle-manager
+  name: olm.og.olm-operators.admin-cJW3ICOZ9Osn3oPCTb13AVfBqppCRcP8pbQVFI
+rules:
+- apiGroups:
+  - packages.operators.coreos.com
+  resources:
+  - packagemanifests
+  verbs:
+  - '*'

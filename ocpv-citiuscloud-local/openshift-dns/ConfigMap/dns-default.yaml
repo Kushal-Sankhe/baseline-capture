@@ -1,0 +1,14 @@
+apiVersion: v1
+data:
+  Corefile: ".:5353 {\n    bufsize 1232\n    errors\n    log . {\n        class error\n\
+    \    }\n    health {\n        lameduck 20s\n    }\n    ready\n    kubernetes cluster.local\
+    \ in-addr.arpa ip6.arpa {\n        pods insecure\n        fallthrough in-addr.arpa\
+    \ ip6.arpa\n    }\n    prometheus 127.0.0.1:9153\n    forward . /etc/resolv.conf\
+    \ {\n        policy sequential\n    }\n    cache 900 {\n        denial 9984 30\n\
+    \    }\n    reload\n}\nhostname.bind:5353 {\n    chaos\n}\n"
+kind: ConfigMap
+metadata:
+  labels:
+    dns.operator.openshift.io/owning-dns: default
+  name: dns-default
+  namespace: openshift-dns

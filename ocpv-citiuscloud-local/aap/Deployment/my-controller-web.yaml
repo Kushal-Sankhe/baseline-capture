@@ -1,0 +1,224 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: automationcontroller
+    app.kubernetes.io/managed-by: automationcontroller-operator
+    app.kubernetes.io/name: my-controller-web
+    app.kubernetes.io/operator-version: ''
+    app.kubernetes.io/part-of: my-controller
+    app.kubernetes.io/version: b00da5fa874fec7e9e7e17136a829f5f993bac266626e8fbb009762ba76ba67
+  name: my-controller-web
+  namespace: aap
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: automationcontroller
+      app.kubernetes.io/managed-by: automationcontroller-operator
+      app.kubernetes.io/name: my-controller-web
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/rhel9/redis-6:1@sha256:0962d18bb5292c0e524354f319b63287c2298a4a2fd34556c68fa285df381427
+        livenessProbe: null
+        name: redis
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/redis.conf
+          name: my-controller-redis-config
+          readOnly: true
+          subPath: redis.conf
+        - mountPath: /var/run/redis
+          name: my-controller-redis-socket
+        - mountPath: /data
+          name: my-controller-redis-data
+      - env:
+        - name: AWX_COMPONENT
+          value: web
+        - name: SUPERVISOR_CONFIG_PATH
+          value: /etc/supervisord_web.conf
+        - name: MY_POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: MY_POD_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.podIP
+        - name: UWSGI_MOUNT_PATH
+          value: /
+        envFrom: []
+        image: registry.redhat.io/ansible-automation-platform-26/controller-rhel9@sha256:b00da5fa874fec7e9e7e17136a829f5f993bac266626e8fbb009762ba76ba672
+        livenessProbe: null
+        name: my-controller-web
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tower/uwsgi.ini
+          name: my-controller-uwsgi-config
+          readOnly: true
+          subPath: uwsgi.conf
+        - mountPath: /etc/tower/conf.d/execution_environments.py
+          name: my-controller-application-credentials
+          readOnly: true
+          subPath: execution_environments.py
+        - mountPath: /etc/tower/conf.d/credentials.py
+          name: my-controller-application-credentials
+          readOnly: true
+          subPath: credentials.py
+        - mountPath: /etc/tower/conf.d/ldap.py
+          name: my-controller-application-credentials
+          readOnly: true
+          subPath: ldap.py
+        - mountPath: /etc/tower/SECRET_KEY
+          name: my-controller-secret-key
+          readOnly: true
+          subPath: SECRET_KEY
+        - mountPath: /etc/tower/settings.py
+          name: my-controller-settings
+          readOnly: true
+          subPath: settings.py
+        - mountPath: /etc/nginx/nginx.conf
+          name: my-controller-nginx-conf
+          readOnly: true
+          subPath: nginx.conf
+        - mountPath: /var/run/redis
+          name: my-controller-redis-socket
+        - mountPath: /var/run/awx-rsyslog
+          name: rsyslog-socket
+        - mountPath: /etc/receptor/tls/ca/mesh-CA.crt
+          name: my-controller-receptor-ca
+          readOnly: true
+          subPath: tls.crt
+        - mountPath: /etc/receptor/tls/ca/mesh-CA.key
+          name: my-controller-receptor-ca
+          readOnly: true
+          subPath: tls.key
+        - mountPath: /etc/receptor/work_public_key.pem
+          name: my-controller-receptor-work-signing
+          readOnly: true
+          subPath: work-public-key.pem
+        - mountPath: /var/log/tower
+          name: my-controller-web-log
+      - env:
+        - name: SUPERVISOR_CONFIG_PATH
+          value: /etc/supervisord_rsyslog.conf
+        envFrom: []
+        image: registry.redhat.io/ansible-automation-platform-26/controller-rhel9@sha256:b00da5fa874fec7e9e7e17136a829f5f993bac266626e8fbb009762ba76ba672
+        livenessProbe: null
+        name: my-controller-rsyslog
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tower/conf.d/credentials.py
+          name: my-controller-application-credentials
+          readOnly: true
+          subPath: credentials.py
+        - mountPath: /etc/tower/SECRET_KEY
+          name: my-controller-secret-key
+          readOnly: true
+          subPath: SECRET_KEY
+        - mountPath: /etc/tower/settings.py
+          name: my-controller-settings
+          readOnly: true
+          subPath: settings.py
+        - mountPath: /var/run/redis
+          name: my-controller-redis-socket
+        - mountPath: /var/run/awx-rsyslog
+          name: rsyslog-socket
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: my-controller
+      volumes:
+      - name: my-controller-receptor-ca
+        secret:
+          defaultMode: 420
+          secretName: my-controller-receptor-ca
+      - name: my-controller-receptor-work-signing
+        secret:
+          defaultMode: 420
+          secretName: my-controller-receptor-work-signing
+      - name: my-controller-application-credentials
+        secret:
+          defaultMode: 420
+          items:
+          - key: credentials.py
+            path: credentials.py
+          - key: ldap.py
+            path: ldap.py
+          - key: execution_environments.py
+            path: execution_environments.py
+          secretName: my-controller-app-credentials
+      - name: my-controller-secret-key
+        secret:
+          defaultMode: 420
+          items:
+          - key: secret_key
+            path: SECRET_KEY
+          secretName: my-controller-secret-key
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: settings
+            path: settings.py
+          name: my-controller-automationcontroller-configmap
+        name: my-controller-settings
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: nginx_conf
+            path: nginx.conf
+          name: my-controller-automationcontroller-configmap
+        name: my-controller-nginx-conf
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: redis_conf
+            path: redis.conf
+          name: my-controller-automationcontroller-configmap
+        name: my-controller-redis-config
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: uwsgi_conf
+            path: uwsgi.conf
+          name: my-controller-automationcontroller-configmap
+        name: my-controller-uwsgi-config
+      - emptyDir: {}
+        name: my-controller-redis-socket
+      - emptyDir: {}
+        name: my-controller-redis-data
+      - emptyDir: {}
+        name: rsyslog-socket
+      - emptyDir: {}
+        name: receptor-socket
+      - emptyDir: {}
+        name: my-controller-web-log
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: receptor_conf
+            path: receptor.conf
+          name: my-controller-automationcontroller-configmap
+        name: my-controller-receptor-config

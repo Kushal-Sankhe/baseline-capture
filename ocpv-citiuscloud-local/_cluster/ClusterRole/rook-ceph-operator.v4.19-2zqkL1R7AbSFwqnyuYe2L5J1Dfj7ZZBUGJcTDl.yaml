@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: rook-ceph-operator.v4.19.5-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    olm.permissions.hash: cqYze7eExwUiQoQsqaYVUb3aGi28gWLwt9EO6D
+    operators.coreos.com/rook-ceph-operator.openshift-storage: ''
+  name: rook-ceph-operator.v4.19-2zqkL1R7AbSFwqnyuYe2L5J1Dfj7ZZBUGJcTDl
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  verbs:
+  - get

@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-16c9ab043310af9d-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: grafanas.grafana.integreatly.org-v1beta1-crdview
+rules:
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafanas.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get

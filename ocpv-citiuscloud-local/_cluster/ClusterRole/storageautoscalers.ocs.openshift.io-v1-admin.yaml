@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a0ee251dd45adbef-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: storageautoscalers.ocs.openshift.io-v1-admin
+rules:
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - storageautoscalers
+  verbs:
+  - '*'

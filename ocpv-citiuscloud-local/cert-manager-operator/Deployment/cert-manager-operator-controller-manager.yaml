@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: manager
+    app.kubernetes.io/created-by: cert-manager-operator
+    app.kubernetes.io/instance: controller-manager
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: deployment
+    app.kubernetes.io/part-of: cert-manager-operator
+    olm.deployment-spec-hash: aMXnNLCexl2MI77TjWH9cUQwlly1t46CYc39Oc
+    olm.managed: 'true'
+    olm.owner: cert-manager-operator.v1.18.1
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: cert-manager-operator
+    operators.coreos.com/openshift-cert-manager-operator.cert-manager-operator: ''
+  name: cert-manager-operator-controller-manager
+  namespace: cert-manager-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: cert-manager-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: OPERATOR_NAME
+          value: cert-manager-operator
+        - name: RELATED_IMAGE_CERT_MANAGER_WEBHOOK
+          value: registry.redhat.io/cert-manager/jetstack-cert-manager-rhel9@sha256:903ce74138b1ffc735846a7c5fcdf62bbe82ca29568a6b38caec2656f6637671
+        - name: RELATED_IMAGE_CERT_MANAGER_CA_INJECTOR
+          value: registry.redhat.io/cert-manager/jetstack-cert-manager-rhel9@sha256:903ce74138b1ffc735846a7c5fcdf62bbe82ca29568a6b38caec2656f6637671
+        - name: RELATED_IMAGE_CERT_MANAGER_CONTROLLER
+          value: registry.redhat.io/cert-manager/jetstack-cert-manager-rhel9@sha256:903ce74138b1ffc735846a7c5fcdf62bbe82ca29568a6b38caec2656f6637671
+        - name: RELATED_IMAGE_CERT_MANAGER_ACMESOLVER
+          value: registry.redhat.io/cert-manager/jetstack-cert-manager-acmesolver-rhel9@sha256:38899dcd99bcd1c8c8d2c67cd19d5b1756434028ed2f1b926a282723bd63183e
+        - name: RELATED_IMAGE_CERT_MANAGER_ISTIOCSR
+          value: registry.redhat.io/cert-manager/cert-manager-istio-csr-rhel9@sha256:fb89adfcc4bcdaf21bed27dbc90586fb2b32180259b9f9d6fcf84a38e401fe03
+        - name: OPERAND_IMAGE_VERSION
+          value: 1.18.4
+        - name: ISTIOCSR_OPERAND_IMAGE_VERSION
+          value: 0.14.2
+        - name: OPERATOR_IMAGE_VERSION
+          value: 1.18.1
+        - name: OPERATOR_LOG_LEVEL
+          value: '2'
+        - name: TRUSTED_CA_CONFIGMAP_NAME
+        - name: CLOUD_CREDENTIALS_SECRET_NAME
+        - name: UNSUPPORTED_ADDON_FEATURES
+        - name: OPERATOR_CONDITION_NAME
+          value: cert-manager-operator.v1.18.1
+        envFrom: []
+        image: registry.redhat.io/cert-manager/cert-manager-operator-rhel9@sha256:99526f5a179816df1f7f51df0517136b247d815b7bdce0a5d0eb7cdaf4b5ce7a
+        livenessProbe: null
+        name: cert-manager-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: cert-manager-operator-controller-manager
+      volumes:
+      - emptyDir: {}
+        name: tmp

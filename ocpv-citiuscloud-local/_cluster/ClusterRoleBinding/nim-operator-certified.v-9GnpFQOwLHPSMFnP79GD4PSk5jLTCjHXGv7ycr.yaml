@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: nim-operator-certified.v3.0.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-operators
+    olm.permissions.hash: 8jRfURWwWXlT1WmWUsebAQJ5NtL0AM4ybwuRck
+    operators.coreos.com/nim-operator-certified.openshift-operators: ''
+  name: nim-operator-certified.v-9GnpFQOwLHPSMFnP79GD4PSk5jLTCjHXGv7ycr
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: nim-operator-certified.v-9GnpFQOwLHPSMFnP79GD4PSk5jLTCjHXGv7ycr
+subjects:
+- kind: ServiceAccount
+  name: k8s-nim-operator
+  namespace: openshift-operators

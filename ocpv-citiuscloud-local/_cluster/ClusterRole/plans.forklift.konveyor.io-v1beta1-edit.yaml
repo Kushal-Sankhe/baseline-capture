@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-b68845b39c73cc2a-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: plans.forklift.konveyor.io-v1beta1-edit
+rules:
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - plans
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

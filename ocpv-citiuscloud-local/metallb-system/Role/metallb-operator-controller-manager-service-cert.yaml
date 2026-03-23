@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/metallb-operator.metallb-system: ''
+  name: metallb-operator-controller-manager-service-cert
+  namespace: metallb-system
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - metallb-operator-controller-manager-service-cert
+  resources:
+  - secrets
+  verbs:
+  - get

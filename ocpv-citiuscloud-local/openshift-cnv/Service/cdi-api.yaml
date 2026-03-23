@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: containerized-data-importer
+    app.kubernetes.io/component: storage
+    app.kubernetes.io/managed-by: cdi-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    cdi.kubevirt.io: cdi-apiserver
+    operator.cdi.kubevirt.io/createVersion: 4.19.6
+    operator.cdi.kubevirt.io/updateVersion: 4.19.18
+  name: cdi-api
+  namespace: openshift-cnv
+spec:
+  ports:
+  - port: 443
+    protocol: TCP
+    targetPort: 8443
+  selector:
+    cdi.kubevirt.io: cdi-apiserver
+  type: ClusterIP

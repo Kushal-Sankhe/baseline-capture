@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: csi-snapshot-controller-operator
+  name: csi-snapshot-controller-operator-metrics
+  namespace: openshift-cluster-storage-operator
+spec:
+  ports:
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: 8443
+  selector:
+    app: csi-snapshot-controller-operator
+  type: ClusterIP

@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: metallb-operator.v4.19.0-202602262001
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: metallb-system
+    olm.permissions.hash: 7SkHYGRCsMHz0EC1xMebFaqF355W4f216XMGCv
+    operators.coreos.com/metallb-operator.metallb-system: ''
+  name: metallb-operator.v4.19.0-bHQtC3NXGE1l4EjMxfYFCfrf0fnwVjPuIE7lgF
+  namespace: metallb-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: metallb-operator.v4.19.0-bHQtC3NXGE1l4EjMxfYFCfrf0fnwVjPuIE7lgF
+subjects:
+- kind: ServiceAccount
+  name: speaker
+  namespace: metallb-system

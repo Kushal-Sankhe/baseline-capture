@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  csi: "/csi-logs/*.log {\n\tmissingok\n\tcompress\n\tcopytruncate\n\tnotifempty\n\
+    \trotate 7\n\tdaily\n\tmaxsize 500M\n}\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: openshift-storage.rbd.csi.ceph.com-logrotate-config
+  namespace: openshift-storage

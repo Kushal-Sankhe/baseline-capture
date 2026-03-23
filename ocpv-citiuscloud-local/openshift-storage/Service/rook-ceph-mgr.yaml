@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: rook-ceph-mgr
+    rook_cluster: openshift-storage
+  name: rook-ceph-mgr
+  namespace: openshift-storage
+spec:
+  ports:
+  - name: http-metrics
+    port: 9283
+    protocol: TCP
+    targetPort: 9283
+  selector:
+    app: rook-ceph-mgr
+    mgr_role: active
+    rook_cluster: openshift-storage
+  type: ClusterIP

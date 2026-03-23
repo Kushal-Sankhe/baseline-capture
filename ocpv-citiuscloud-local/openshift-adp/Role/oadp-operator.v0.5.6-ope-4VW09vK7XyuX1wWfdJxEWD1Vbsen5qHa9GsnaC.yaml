@@ -1,0 +1,44 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: oadp-operator.v0.5.6
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-adp
+    olm.permissions.hash: jFynzryran0Td5CUgJ3rwrkK6ZdYd35f5iILp
+    operators.coreos.com/oadp-operator.openshift-adp: ''
+  name: oadp-operator.v0.5.6-ope-4VW09vK7XyuX1wWfdJxEWD1Vbsen5qHa9GsnaC
+  namespace: openshift-adp
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch

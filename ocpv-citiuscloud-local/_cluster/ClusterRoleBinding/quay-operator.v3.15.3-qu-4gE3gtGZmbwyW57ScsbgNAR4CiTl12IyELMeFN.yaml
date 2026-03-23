@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: quay-operator.v3.15.3
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-operators
+    olm.permissions.hash: 4037AbBkeJnP6QxW6HMuIPgxq0dxV7Lr45dMR2
+    operators.coreos.com/quay-operator.openshift-operators: ''
+  name: quay-operator.v3.15.3-qu-4gE3gtGZmbwyW57ScsbgNAR4CiTl12IyELMeFN
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: quay-operator.v3.15.3-qu-4gE3gtGZmbwyW57ScsbgNAR4CiTl12IyELMeFN
+subjects:
+- kind: ServiceAccount
+  name: quay-operator
+  namespace: openshift-operators

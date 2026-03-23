@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-cae8826e8ef698be-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: compliancecheckresults.compliance.openshift.io-v1alpha1-view
+rules:
+- apiGroups:
+  - compliance.openshift.io
+  resources:
+  - compliancecheckresults
+  verbs:
+  - get
+  - list
+  - watch

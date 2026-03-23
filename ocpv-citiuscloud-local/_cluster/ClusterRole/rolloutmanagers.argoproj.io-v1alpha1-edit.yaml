@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-ae2218c902c8c481-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: rolloutmanagers.argoproj.io-v1alpha1-edit
+rules:
+- apiGroups:
+  - argoproj.io
+  resources:
+  - rolloutmanagers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

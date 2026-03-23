@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: forklift
+    service: forklift-ova-proxy
+    subapp: ova-proxy
+  name: forklift-ova-proxy
+  namespace: openshift-mtv
+spec:
+  ports:
+  - name: api-https
+    port: 8443
+    protocol: TCP
+    targetPort: 8443
+  selector:
+    app: forklift
+    subapp: ova-proxy
+  type: ClusterIP

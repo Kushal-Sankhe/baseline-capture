@@ -1,0 +1,17 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels: {}
+  name: ollama-route
+  namespace: local-llm
+spec:
+  host: ollama-route-local-llm.apps.ocpv.citiuscloud.local
+  port:
+    targetPort: http
+  tls:
+    insecureEdgeTerminationPolicy: Allow
+    termination: edge
+  to:
+    kind: Service
+    name: ollama
+    weight: 100

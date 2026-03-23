@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: redis
+  name: redis
+  namespace: voting-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: redis:alpine
+        livenessProbe: null
+        name: redis
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /data
+          name: redis-data
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes:
+      - emptyDir: {}
+        name: redis-data

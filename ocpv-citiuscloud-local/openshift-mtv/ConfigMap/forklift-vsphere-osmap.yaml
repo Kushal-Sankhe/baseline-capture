@@ -1,0 +1,49 @@
+apiVersion: v1
+data:
+  centos7_64Guest: centos.7
+  centos8_64Guest: centos.stream8
+  centos9_64Guest: centos.stream9
+  debian10_64Guest: debian
+  debian11_64Guest: debian
+  debian12_64Guest: debian
+  debian13_64Guest: debian
+  debian4_64Guest: debian
+  debian5_64Guest: debian
+  debian6_64Guest: debian
+  debian7_64Guest: debian
+  debian8_64Guest: debian
+  debian9_64Guest: debian
+  fedora64Guest: fedora
+  fedoraGuest: fedora
+  genericLinuxGuest: linux
+  opensuse64Guest: opensuse.leap
+  rhel10_64Guest: rhel.10
+  rhel7Guest: rhel.7
+  rhel7_64Guest: rhel.7
+  rhel8_64Guest: rhel.8
+  rhel9_64Guest: rhel.9
+  sles10_64Guest: sles
+  sles11_64Guest: sles
+  sles12_64Guest: sles
+  sles15_64Guest: sles
+  sles16_64Guest: sles
+  ubuntu64Guest: ubuntu
+  ubuntuGuest: ubuntu
+  windows11_64Guest: windows.11
+  windows12_64Guest: windows.12
+  windows2019srvNext_64Guest: windows.2k22
+  windows2019srv_64Guest: windows.2k19
+  windows2022srvNext_64Guest: windows.2k25
+  windows7Server64Guest: windows.2k8
+  windows7_64Guest: windows.7
+  windows8Server64Guest: windows.2k12
+  windows8_64Guest: windows.8
+  windows9Server64Guest: windows.2k16
+  windows9_64Guest: windows.10
+kind: ConfigMap
+metadata:
+  labels:
+    app: forklift
+    service: forklift-controller
+  name: forklift-vsphere-osmap
+  namespace: openshift-mtv

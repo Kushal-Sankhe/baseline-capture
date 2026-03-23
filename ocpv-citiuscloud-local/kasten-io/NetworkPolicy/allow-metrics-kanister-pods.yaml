@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-metrics-kanister-pods
+  namespace: kasten-io
+spec:
+  egress: []
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          createdBy: kanister
+    - podSelector:
+        matchLabels:
+          createdBy: Kasten-K10
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      release: k10
+      run: metering-svc
+  policyTypes:
+  - Ingress

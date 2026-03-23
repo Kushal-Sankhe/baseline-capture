@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    networkoperator.openshift.io/generates-operator-status: stand-alone
+  name: multus-additional-cni-plugins
+  namespace: openshift-multus
+spec:
+  selector:
+    matchLabels:
+      app: multus-additional-cni-plugins
+  template:
+    spec:
+      containers:
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:375aa97235cf019eb07063c78392e6a695e9142fab36d12687f4963eba1b3a51
+        livenessProbe: null
+        name: kube-multus-additional-cni-plugins
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 10Mi
+        securityContext:
+          privileged: true
+        volumeMounts: []
+      securityContext: {}
+      serviceAccountName: multus-ancillary-tools
+      volumes:
+      - hostPath:
+          path: /etc/kubernetes/cni/net.d
+          type: ''
+        name: system-cni-dir
+      - hostPath:
+          path: /var/run/multus/cni/net.d
+          type: ''
+        name: multus-cni-dir
+      - hostPath:
+          path: /var/lib/cni/bin
+          type: ''
+        name: cnibin
+      - hostPath:
+          path: /etc/os-release
+          type: File
+        name: os-release
+      - configMap:
+          defaultMode: 484
+          name: cni-copy-resources
+        name: cni-binary-copy
+      - hostPath:
+          path: /etc/cni/tuning/
+          type: DirectoryOrCreate
+        name: tuning-conf-dir
+      - configMap:
+          defaultMode: 484
+          name: default-cni-sysctl-allowlist
+        name: cni-sysctl-allowlist
+      - configMap:
+          defaultMode: 420
+          name: whereabouts-config
+        name: whereabouts-configmap

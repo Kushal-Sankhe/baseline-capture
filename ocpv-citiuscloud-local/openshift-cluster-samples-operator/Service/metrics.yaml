@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    name: cluster-samples-operator
+  name: metrics
+  namespace: openshift-cluster-samples-operator
+spec:
+  ports:
+  - port: 60000
+    protocol: TCP
+    targetPort: 60000
+  selector:
+    name: cluster-samples-operator
+  type: ClusterIP

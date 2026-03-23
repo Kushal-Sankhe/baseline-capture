@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    app: noobaa
+    cnpg.io/cluster: noobaa-db-pg-cluster
+  name: noobaa-db-pg-cluster
+  namespace: openshift-storage
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: noobaa-db-pg-cluster
+subjects:
+- kind: ServiceAccount
+  name: noobaa-db-pg-cluster
+  namespace: openshift-storage

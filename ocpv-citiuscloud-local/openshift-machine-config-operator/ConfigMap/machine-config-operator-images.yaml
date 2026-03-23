@@ -1,0 +1,17 @@
+apiVersion: v1
+data:
+  images.json: "{\n  \"releaseVersion\": \"4.19.10\",\n  \"machineConfigOperator\"\
+    : \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c1aa7673e6ae9e3cf3f8a2b1e90a4f402cdeb4234deb266ea23f9ae9b6ee5db9\"\
+    ,\n  \"infraImage\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:696bcf0b046c5d2fa8e9a92055366f7fde226a9b782ceeb6bc8994d410cc534e\"\
+    ,\n  \"keepalivedImage\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:87dcb5a5da8dd8283d7643cda9a11eb61b88fd3bc06ffd513c3170b1f9cfcbde\"\
+    ,\n  \"corednsImage\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f9c07bac72b6146912af9eb6308ef09d0506f125114740144b18a533aa0ab8a1\"\
+    ,\n  \"haproxyImage\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a4e9a9878842ea97a73fe0754c2e87ac49ebbaae2bcb8f98453dfc6a2c54faa2\"\
+    ,\n  \"baremetalRuntimeCfgImage\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8747ba9038c21b7fab275299be31828fd0e86c835e00ed145cc3da327c030a7a\"\
+    ,\n  \"oauthProxy\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b9fe4fb202f270755cf0af50c78b5a17c54de3157b635e26c6cc0ae57f100c5e\"\
+    ,\n  \"kubeRbacProxy\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860\"\
+    \n}\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: machine-config-operator-images
+  namespace: openshift-machine-config-operator

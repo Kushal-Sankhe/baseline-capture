@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: ocs-operator.v4.19.6-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    olm.permissions.hash: 7VWROB4ndmsJSIqeui5YXVXYrFdqfs59ccY4q1
+    operators.coreos.com/ocs-operator.openshift-storage: ''
+  name: ocs-operator.v4.19.6-rho-2GYe0BklKJjbPXl3cFTogIpySc7JHrRExNggXk
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: ocs-operator.v4.19.6-rho-2GYe0BklKJjbPXl3cFTogIpySc7JHrRExNggXk
+subjects:
+- kind: ServiceAccount
+  name: ocs-provider-server
+  namespace: openshift-storage

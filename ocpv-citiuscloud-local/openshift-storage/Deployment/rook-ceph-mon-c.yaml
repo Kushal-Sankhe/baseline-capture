@@ -1,0 +1,216 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: rook-ceph-mon
+    app.kubernetes.io/component: cephclusters.ceph.rook.io
+    app.kubernetes.io/created-by: rook-ceph-operator
+    app.kubernetes.io/instance: c
+    app.kubernetes.io/managed-by: rook-ceph-operator
+    app.kubernetes.io/name: ceph-mon
+    app.kubernetes.io/part-of: ocs-storagecluster-cephcluster
+    ceph-version: 19.2.1-274
+    ceph_daemon_id: c
+    ceph_daemon_type: mon
+    mon: c
+    mon_cluster: openshift-storage
+    mon_daemon: 'true'
+    odf-resource-profile: ''
+    rook-version: v4.19.5-0.53ceac39a82a97eeb1427927a7e5957b1845bafa
+    rook.io/operator-namespace: openshift-storage
+    rook_cluster: openshift-storage
+  name: rook-ceph-mon-c
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rook-ceph-mon
+      ceph_daemon_id: c
+      mon: c
+      mon_cluster: openshift-storage
+      rook_cluster: openshift-storage
+  template:
+    spec:
+      containers:
+      - env:
+        - name: CONTAINER_IMAGE
+          value: registry.redhat.io/rhceph/rhceph-8-rhel9@sha256:24590b9ab8aebfeebfde344ec0c522164efd57c28f8f88692b91673c7f8f164a
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: POD_MEMORY_LIMIT
+          valueFrom:
+            resourceFieldRef:
+              divisor: '0'
+              resource: limits.memory
+        - name: POD_MEMORY_REQUEST
+          valueFrom:
+            resourceFieldRef:
+              divisor: '0'
+              resource: requests.memory
+        - name: POD_CPU_LIMIT
+          valueFrom:
+            resourceFieldRef:
+              divisor: '1'
+              resource: limits.cpu
+        - name: POD_CPU_REQUEST
+          valueFrom:
+            resourceFieldRef:
+              divisor: '0'
+              resource: requests.cpu
+        - name: CEPH_USE_RANDOM_NONCE
+          value: 'true'
+        - name: ROOK_MSGR2
+          value: msgr2_true_encryption_false_compression_false
+        - name: ROOK_CEPH_MON_HOST
+          valueFrom:
+            secretKeyRef:
+              key: mon_host
+              name: rook-ceph-config
+        - name: ROOK_CEPH_MON_INITIAL_MEMBERS
+          valueFrom:
+            secretKeyRef:
+              key: mon_initial_members
+              name: rook-ceph-config
+        - name: ROOK_POD_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.podIP
+        envFrom: []
+        image: registry.redhat.io/rhceph/rhceph-8-rhel9@sha256:24590b9ab8aebfeebfde344ec0c522164efd57c28f8f88692b91673c7f8f164a
+        livenessProbe:
+          exec:
+            command:
+            - env
+            - -i
+            - sh
+            - -c
+            - "\noutp=\"$(ceph --admin-daemon /run/ceph/ceph-mon.c.asok mon_status\
+              \ 2>&1)\"\nrc=$?\nif [ $rc -ne 0 ]; then\n\techo \"ceph daemon health\
+              \ check failed with the following output:\"\n\techo \"$outp\" | sed\
+              \ -e 's/^/> /g'\n\texit $rc\nfi\n"
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: mon
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '1'
+            memory: 2Gi
+          requests:
+            cpu: '1'
+            memory: 2Gi
+        securityContext:
+          capabilities:
+            drop:
+            - NET_RAW
+          privileged: true
+        startupProbe:
+          exec:
+            command:
+            - env
+            - -i
+            - sh
+            - -c
+            - "\noutp=\"$(ceph --admin-daemon /run/ceph/ceph-mon.c.asok mon_status\
+              \ 2>&1)\"\nrc=$?\nif [ $rc -ne 0 ]; then\n\techo \"ceph daemon health\
+              \ check failed with the following output:\"\n\techo \"$outp\" | sed\
+              \ -e 's/^/> /g'\n\texit $rc\nfi\n"
+          failureThreshold: 6
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        volumeMounts:
+        - mountPath: /etc/ceph
+          name: rook-config-override
+          readOnly: true
+        - mountPath: /run/ceph
+          name: ceph-daemons-sock-dir
+        - mountPath: /etc/ceph/keyring-store/
+          name: rook-ceph-mons-keyring
+          readOnly: true
+        - mountPath: /var/log/ceph
+          name: rook-ceph-log
+        - mountPath: /var/lib/ceph/crash
+          name: rook-ceph-crash
+        - mountPath: /var/lib/ceph/mon/ceph-c
+          name: ceph-daemon-data
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/rhceph/rhceph-8-rhel9@sha256:24590b9ab8aebfeebfde344ec0c522164efd57c28f8f88692b91673c7f8f164a
+        livenessProbe: null
+        name: log-collector
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          capabilities:
+            drop:
+            - NET_RAW
+          privileged: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/ceph
+          name: rook-config-override
+          readOnly: true
+        - mountPath: /run/ceph
+          name: ceph-daemons-sock-dir
+        - mountPath: /var/log/ceph
+          name: rook-ceph-log
+        - mountPath: /var/lib/ceph/crash
+          name: rook-ceph-crash
+      initContainers:
+      - image: registry.redhat.io/rhceph/rhceph-8-rhel9@sha256:24590b9ab8aebfeebfde344ec0c522164efd57c28f8f88692b91673c7f8f164a
+        name: chown-container-data-dir
+      - image: registry.redhat.io/rhceph/rhceph-8-rhel9@sha256:24590b9ab8aebfeebfde344ec0c522164efd57c28f8f88692b91673c7f8f164a
+        name: init-mon-fs
+      securityContext: {}
+      serviceAccountName: rook-ceph-default
+      volumes:
+      - name: rook-config-override
+        projected:
+          defaultMode: 420
+          sources:
+          - configMap:
+              items:
+              - key: config
+                mode: 292
+                path: ceph.conf
+              name: rook-config-override
+      - name: rook-ceph-mons-keyring
+        secret:
+          defaultMode: 420
+          secretName: rook-ceph-mons-keyring
+      - hostPath:
+          path: /var/lib/rook/exporter
+          type: DirectoryOrCreate
+        name: ceph-daemons-sock-dir
+      - hostPath:
+          path: /var/lib/rook/openshift-storage/log
+          type: ''
+        name: rook-ceph-log
+      - hostPath:
+          path: /var/lib/rook/openshift-storage/crash
+          type: ''
+        name: rook-ceph-crash
+      - hostPath:
+          path: /var/lib/rook/mon-c/data
+          type: ''
+        name: ceph-daemon-data

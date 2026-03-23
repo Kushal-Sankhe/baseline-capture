@@ -1,0 +1,8 @@
+apiVersion: v1
+data:
+  mtu: '1500'
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: mtu
+  namespace: openshift-network-operator

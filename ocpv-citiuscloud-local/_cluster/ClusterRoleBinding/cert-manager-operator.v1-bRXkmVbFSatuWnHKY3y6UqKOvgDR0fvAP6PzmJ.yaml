@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: cert-manager-operator.v1.18.1
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: cert-manager-operator
+    olm.permissions.hash: 4jYLDq1iyZV9YzfkRKnwl6m84wL1onr7Q78Kcm
+    operators.coreos.com/openshift-cert-manager-operator.cert-manager-operator: ''
+  name: cert-manager-operator.v1-bRXkmVbFSatuWnHKY3y6UqKOvgDR0fvAP6PzmJ
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cert-manager-operator.v1-bRXkmVbFSatuWnHKY3y6UqKOvgDR0fvAP6PzmJ
+subjects:
+- kind: ServiceAccount
+  name: cert-manager-operator-controller-manager
+  namespace: cert-manager-operator

@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    olm.deployment-spec-hash: aLw1FqxmnO0FkQpPPUE54GAHmT122I7FRC1y6K
+    olm.managed: 'true'
+    olm.owner: ocs-operator.v4.19.6-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    operators.coreos.com/ocs-operator.openshift-storage: ''
+  name: ux-backend-server
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ux-backend-server
+      app.kubernetes.io/component: ux-backend-server
+      app.kubernetes.io/name: ux-backend-server
+  template:
+    spec:
+      containers:
+      - env:
+        - name: ONBOARDING_TOKEN_LIFETIME
+        - name: UX_BACKEND_PORT
+        - name: TLS_ENABLED
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: OPERATOR_CONDITION_NAME
+          value: ocs-operator.v4.19.6-rhodf
+        envFrom: []
+        image: registry.redhat.io/odf4/ocs-rhel9-operator@sha256:7d63aa7308ccc1eb25f2d515297f4ff3ebaf4efb5e715a5b5e86b459e7b0abb8
+        livenessProbe: null
+        name: ux-backend-server
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/private-key
+          name: onboarding-private-key
+        - mountPath: /etc/tls/private
+          name: ux-cert-secret
+      - env:
+        - name: OPERATOR_CONDITION_NAME
+          value: ocs-operator.v4.19.6-rhodf
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-oauth-proxy-rhel9@sha256:424f37a39d3822861a7e5f6da12a758eee452cbdb059d86d8864e44eb0efe29e
+        livenessProbe: null
+        name: oauth-proxy
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/proxy/secrets
+          name: ux-proxy-secret
+        - mountPath: /etc/tls/private
+          name: ux-cert-secret
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: ux-backend-server
+      volumes:
+      - name: onboarding-private-key
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: onboarding-private-key
+      - name: ux-proxy-secret
+        secret:
+          defaultMode: 420
+          secretName: ux-backend-proxy
+      - name: ux-cert-secret
+        secret:
+          defaultMode: 420
+          secretName: ux-cert-secret

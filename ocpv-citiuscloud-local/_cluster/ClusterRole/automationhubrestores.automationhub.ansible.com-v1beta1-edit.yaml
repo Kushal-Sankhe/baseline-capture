@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a0ec824edf06a628-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: automationhubrestores.automationhub.ansible.com-v1beta1-edit
+rules:
+- apiGroups:
+  - automationhub.ansible.com
+  resources:
+  - automationhubrestores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

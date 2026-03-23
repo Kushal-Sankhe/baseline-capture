@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-96bba50a5e018831-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: ovirtvolumepopulators.forklift.konveyor.io-v1beta1-admin
+rules:
+- apiGroups:
+  - forklift.konveyor.io
+  resources:
+  - ovirtvolumepopulators
+  verbs:
+  - '*'

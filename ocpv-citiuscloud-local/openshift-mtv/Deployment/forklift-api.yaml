@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: forklift
+    service: forklift-api
+  name: forklift-api
+  namespace: openshift-mtv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: forklift
+      service: forklift-api
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: API_TLS_CERTIFICATE
+          value: /var/run/secrets/forklift-api-serving-cert/tls.crt
+        - name: API_TLS_KEY
+          value: /var/run/secrets/forklift-api-serving-cert/tls.key
+        - name: API_HOST
+          value: forklift-inventory.openshift-mtv.svc.cluster.local
+        - name: API_PORT
+          value: '8443'
+        - name: SERVICES_TLS_CERTIFICATE
+          value: /var/run/secrets/forklift-services-serving-cert/tls.crt
+        - name: SERVICES_TLS_KEY
+          value: /var/run/secrets/forklift-services-serving-cert/tls.key
+        envFrom: []
+        image: registry.redhat.io/migration-toolkit-virtualization/mtv-api-rhel9@sha256:d1a1713a6603b2d78938c831b79f335a052e815895c33daafb4cb5ed3ef5ad5e
+        livenessProbe: null
+        name: forklift-api
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 150Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/secrets/forklift-api-serving-cert
+          name: forklift-api-serving-cert
+        - mountPath: /var/run/secrets/forklift-services-serving-cert
+          name: forklift-services-serving-cert
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: forklift-api
+      volumes:
+      - name: forklift-api-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: forklift-api-serving-cert
+      - name: forklift-services-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: forklift-services-serving-cert

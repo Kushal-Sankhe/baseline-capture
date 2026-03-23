@@ -1,0 +1,16 @@
+apiVersion: v1
+data:
+  stunnel.conf: "\n pid =\n sslVersion = TLSv1.2\n client = yes\n syslog = no\n output\
+    \ = /dev/stdout\n [rsync]\n debug = 7\n accept = 6443\n cert = /etc/stunnel/certs/tls.crt\n\
+    \ key = /etc/stunnel/certs/tls.key\n connect = dvm-jiteesh.apps.ocpv.citiuscloud.local:443\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: directvolumemigration-rsync-transfer
+    app.kubernetes.io/part-of: openshift-migration
+    directvolumemigration: 3f78102f-691d-48ec-abc7-2552ebcc2065
+    migration.openshift.io/migrated-by-migplan: e5b40abb-a230-483a-bce5-a7e9ece63b32
+    owner: directvolumemigration
+    purpose: rsync
+  name: fs-crane2-stunnel-client-config
+  namespace: jiteesh

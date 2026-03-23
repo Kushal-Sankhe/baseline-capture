@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: node-healthcheck-operator
+    olm.managed: 'true'
+    olm.owner: node-healthcheck-operator.v0.10.0
+  name: node-healthcheck-metrics-reader
+rules:
+- nonResourceURLs:
+  - /metrics
+  verbs:
+  - get

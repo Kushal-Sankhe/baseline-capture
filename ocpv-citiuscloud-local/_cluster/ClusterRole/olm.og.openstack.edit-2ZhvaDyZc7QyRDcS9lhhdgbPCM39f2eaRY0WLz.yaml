@@ -1,0 +1,10 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openstack
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openstack-operators
+  name: olm.og.openstack.edit-2ZhvaDyZc7QyRDcS9lhhdgbPCM39f2eaRY0WLz
+rules: null

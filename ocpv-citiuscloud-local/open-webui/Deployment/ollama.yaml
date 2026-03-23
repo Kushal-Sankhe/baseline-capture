@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: ollama
+  namespace: open-webui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ollama
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: ollama/ollama:latest
+        livenessProbe: null
+        name: ollama
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /.ollama
+          name: ollama-data
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes:
+      - name: ollama-data
+        persistentVolumeClaim:
+          claimName: ollama-data

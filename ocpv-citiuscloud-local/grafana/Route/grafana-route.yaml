@@ -1,0 +1,19 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: grafana-operator
+    dashboards: grafana
+    folders: grafana
+  name: grafana-route
+  namespace: grafana
+spec:
+  host: grafana-route-grafana.apps.ocpv.citiuscloud.local
+  port:
+    targetPort: 3000
+  tls:
+    termination: edge
+  to:
+    kind: Service
+    name: grafana-service
+    weight: 100

@@ -1,0 +1,16 @@
+apiVersion: v1
+data:
+  cephfs-subvolumegroup: csi
+  cephfs-subvolumegroup-rados-ns: csi
+  csi-cephfs-node-ceph-user: rook-csi-cephfs-node
+  csi-cephfs-provisioner-ceph-user: rook-csi-cephfs-provisioner
+  csi-rbd-node-ceph-user: rook-csi-rbd-node
+  csi-rbd-provisioner-ceph-user: rook-csi-rbd-provisioner
+  csiop-cephfs-client-profile: openshift-storage
+  csiop-rbd-client-profile: openshift-storage
+  rbd-rados-ns: <implicit>
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: storageconsumer-internal
+  namespace: openshift-storage

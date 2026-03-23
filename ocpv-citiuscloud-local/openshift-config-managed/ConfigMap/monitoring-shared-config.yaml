@@ -1,0 +1,12 @@
+apiVersion: v1
+data:
+  alertmanagerPublicURL: https://alertmanager-main-openshift-monitoring.apps.ocpv.citiuscloud.local
+  alertmanagerTenancyHost: alertmanager-main.openshift-monitoring.svc:9092
+  alertmanagerUserWorkloadHost: alertmanager-main.openshift-monitoring.svc:9094
+  prometheusPublicURL: https://prometheus-k8s-openshift-monitoring.apps.ocpv.citiuscloud.local
+  thanosPublicURL: https://thanos-querier-openshift-monitoring.apps.ocpv.citiuscloud.local
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: monitoring-shared-config
+  namespace: openshift-config-managed

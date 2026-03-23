@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-operator.v4.19.18
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cnv
+    olm.permissions.hash: 1kBH3TGnp1oOijuHEM1NgtUv8LCI1pR0N3zygL
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: kubevirt-hyperconverged--52pYz8fjiFFbO1VmlB20S5j88H9pRSNSgOIWik
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kubevirt-hyperconverged--52pYz8fjiFFbO1VmlB20S5j88H9pRSNSgOIWik
+subjects:
+- kind: ServiceAccount
+  name: kubevirt-operator
+  namespace: openshift-cnv

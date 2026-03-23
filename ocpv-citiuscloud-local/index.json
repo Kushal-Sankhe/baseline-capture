@@ -1,0 +1,24 @@
+{
+  "cluster_name": "ocpv-citiuscloud-local",
+  "captured_at": "23 Mar 2026  15:33:37",
+  "baseline_root": "/var/tmp/ansible/baseline/ocpv-citiuscloud-local",
+  "summary": {
+    "ClusterRole": 1587,
+    "ClusterRoleBinding": 427,
+    "Node": 3,
+    "Deployment": 249,
+    "StatefulSet": 19,
+    "DaemonSet": 31,
+    "Service": 303,
+    "Route": 52,
+    "NetworkPolicy": 19,
+    "ConfigMap": 513,
+    "Secret": 437,
+    "Role": 485,
+    "RoleBinding": 1213,
+    "ServiceAccount": 962,
+    "ResourceQuota": 1,
+    "LimitRange": 0,
+    "total": 6301
+  }
+}

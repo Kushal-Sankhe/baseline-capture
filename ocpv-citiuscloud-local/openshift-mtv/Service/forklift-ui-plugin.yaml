@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: forklift
+    service: forklift-ui-plugin
+  name: forklift-ui-plugin
+  namespace: openshift-mtv
+spec:
+  ports:
+  - name: 9443-tcp
+    port: 9443
+    protocol: TCP
+    targetPort: 9443
+  selector:
+    app: forklift
+    service: forklift-ui-plugin
+  type: ClusterIP

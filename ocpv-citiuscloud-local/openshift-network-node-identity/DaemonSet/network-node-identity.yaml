@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    networkoperator.openshift.io/generates-operator-status: stand-alone
+  name: network-node-identity
+  namespace: openshift-network-node-identity
+spec:
+  selector:
+    matchLabels:
+      app: network-node-identity
+  template:
+    spec:
+      containers:
+      - env:
+        - name: LOGLEVEL
+          value: '2'
+        - name: KUBERNETES_NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8153a67f4f2a82ef6310f397940278ee2ba6cc27e1ed2415c14bd92897d34c18
+        livenessProbe: null
+        name: webhook
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /etc/webhook-cert/
+          name: webhook-cert
+        - mountPath: /env
+          name: env-overrides
+        - mountPath: /var/run/ovnkube-identity-config
+          name: ovnkube-identity-cm
+      - env:
+        - name: LOGLEVEL
+          value: '4'
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8153a67f4f2a82ef6310f397940278ee2ba6cc27e1ed2415c14bd92897d34c18
+        livenessProbe: null
+        name: approver
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /env
+          name: env-overrides
+        - mountPath: /var/run/ovnkube-identity-config
+          name: ovnkube-identity-cm
+      securityContext: {}
+      serviceAccountName: network-node-identity
+      volumes:
+      - name: webhook-cert
+        secret:
+          defaultMode: 420
+          secretName: network-node-identity-cert
+      - configMap:
+          defaultMode: 420
+          name: env-overrides
+          optional: true
+        name: env-overrides
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: additional-cert-acceptance-cond.json
+            path: additional-cert-acceptance-cond.json
+          - key: additional-pod-admission-cond.json
+            path: additional-pod-admission-cond.json
+          name: ovnkube-identity-cm
+        name: ovnkube-identity-cm

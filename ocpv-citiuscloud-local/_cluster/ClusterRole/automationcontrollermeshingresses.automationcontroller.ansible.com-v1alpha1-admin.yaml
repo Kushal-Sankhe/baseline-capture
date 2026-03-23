@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-165067f3e9f10116-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: automationcontrollermeshingresses.automationcontroller.ansible.com-v1alpha1-admin
+rules:
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollermeshingresses
+  verbs:
+  - '*'

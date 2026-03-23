@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-e7063354e0b536b0-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: volumesnapshotlocations.velero.io-v1-admin
+rules:
+- apiGroups:
+  - velero.io
+  resources:
+  - volumesnapshotlocations
+  verbs:
+  - '*'

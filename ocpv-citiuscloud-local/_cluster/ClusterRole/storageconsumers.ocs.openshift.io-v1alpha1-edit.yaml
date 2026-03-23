@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-44dd4fec5da1845-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: storageconsumers.ocs.openshift.io-v1alpha1-edit
+rules:
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - storageconsumers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

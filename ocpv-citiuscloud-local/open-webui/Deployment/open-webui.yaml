@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: open-webui
+  namespace: open-webui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: open-webui
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OLLAMA_BASE_URL
+          value: http://ollama:11434
+        - name: WEBUI_SECRET_KEY
+          value: your-secret-key
+        envFrom: []
+        image: ghcr.io/open-webui/open-webui:main
+        livenessProbe: null
+        name: open-webui
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /app/backend/data
+          name: webui-data
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes:
+      - name: webui-data
+        persistentVolumeClaim:
+          claimName: webui-data

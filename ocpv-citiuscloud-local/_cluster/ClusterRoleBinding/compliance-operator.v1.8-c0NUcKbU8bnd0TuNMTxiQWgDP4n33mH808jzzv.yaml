@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: compliance-operator.v1.8.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-complaince
+    olm.permissions.hash: KsjES4yAJt0akrIvIboQ8ZT05shM8TiAaGa5J
+  name: compliance-operator.v1.8-c0NUcKbU8bnd0TuNMTxiQWgDP4n33mH808jzzv
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: compliance-operator.v1.8-c0NUcKbU8bnd0TuNMTxiQWgDP4n33mH808jzzv
+subjects:
+- kind: ServiceAccount
+  name: remediation-aggregator
+  namespace: openshift-complaince

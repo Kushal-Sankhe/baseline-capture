@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels: {}
+  name: fluent-bit
+  namespace: logging
+spec:
+  selector:
+    matchLabels:
+      k8s-app: fluent-bit
+  template:
+    spec:
+      containers:
+      - env:
+        - name: ES_USER
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: elasticsearch-creds
+        - name: ES_PASS
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: elasticsearch-creds
+        image: fluent/fluent-bit:latest
+        livenessProbe: null
+        name: fluent-bit
+        readinessProbe: null
+        resources:
+          limits:
+            memory: 500Mi
+          requests:
+            cpu: 50m
+            memory: 100Mi
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - mountPath: /var/log
+          name: varlog
+        - mountPath: /var/lib/containers
+          name: varlibdockercontainers
+          readOnly: true
+        - mountPath: /fluent-bit/etc/
+          name: config-volume
+      securityContext: {}
+      serviceAccountName: fluent-bit
+      volumes:
+      - hostPath:
+          path: /var/log
+          type: ''
+        name: varlog
+      - hostPath:
+          path: /var/lib/containers
+          type: ''
+        name: varlibdockercontainers
+      - configMap:
+          defaultMode: 420
+          name: fluent-bit-config
+        name: config-volume

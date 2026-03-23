@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: flaskdemo
+  name: flaskdemo
+  namespace: argocd-test
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: flaskdemo
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: kushalsankhe/test:10
+        livenessProbe: null
+        name: flaskdemo
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

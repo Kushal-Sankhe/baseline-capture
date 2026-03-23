@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-4cbf1c7f807ee68b-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: nemoguardrails.apps.nvidia.com-v1alpha1-edit
+rules:
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoguardrails
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

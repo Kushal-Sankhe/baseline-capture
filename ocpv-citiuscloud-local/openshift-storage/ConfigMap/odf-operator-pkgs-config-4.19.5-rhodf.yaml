@@ -1,0 +1,42 @@
+apiVersion: v1
+data:
+  CEPHCSI: "channel: stable-4.19\ncsv: cephcsi-operator.v4.19.5-rhodf\npkg: cephcsi-operator\n\
+    scaleUpOnInstanceOf:\n  - cephclusters.ceph.rook.io\n"
+  CSIADDONS: "channel: stable-4.19\ncsv: odf-csi-addons-operator.v4.19.5-rhodf\npkg:\
+    \ odf-csi-addons-operator\nscaleUpOnInstanceOf:\n  - cephclusters.ceph.rook.io\n"
+  IBM_CSI: "channel: stable-v1.12.4\ncsv: ibm-block-csi-operator.v1.12.4\npkg: ibm-block-csi-operator\n\
+    scaleUpOnInstanceOf:\n  - flashsystemclusters.odf.ibm.com\n"
+  IBM_ODF: "channel: stable-v1.8\ncsv: ibm-storage-odf-operator.v1.8.0\npkg: ibm-storage-odf-operator\n\
+    scaleUpOnInstanceOf:\n  - flashsystemclusters.odf.ibm.com\n"
+  NOOBAA: "channel: stable-4.19\ncsv: mcg-operator.v4.19.5-rhodf\npkg: mcg-operator\n\
+    scaleUpOnInstanceOf:\n  - noobaas.noobaa.io\n"
+  OCS: "channel: stable-4.19\ncsv: ocs-operator.v4.19.5-rhodf\npkg: ocs-operator\n\
+    scaleUpOnInstanceOf:\n  - storageclusters.ocs.openshift.io\n"
+  OCS_CLIENT: "channel: stable-4.19\ncsv: ocs-client-operator.v4.19.5-rhodf\npkg:\
+    \ ocs-client-operator\nscaleUpOnInstanceOf:\n  - cephclusters.ceph.rook.io\n"
+  ODF_DEPS: 'channel: stable-4.19
+
+    csv: odf-dependencies.v4.19.5-rhodf
+
+    pkg: odf-dependencies
+
+    '
+  PROMETHEUS: "channel: stable-4.19\ncsv: odf-prometheus-operator.v4.19.5-rhodf\n\
+    pkg: odf-prometheus-operator\nscaleUpOnInstanceOf:\n  - alertmanagers.monitoring.coreos.com\n\
+    \  - prometheuses.monitoring.coreos.com\n"
+  RECIPE: 'channel: stable-4.19
+
+    csv: recipe.v4.19.5-rhodf
+
+    pkg: recipe
+
+    '
+  ROOK: "channel: stable-4.19\ncsv: rook-ceph-operator.v4.19.5-rhodf\npkg: rook-ceph-operator\n\
+    scaleUpOnInstanceOf:\n  - cephclusters.ceph.rook.io\n"
+kind: ConfigMap
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/odf-operator.openshift-storage: ''
+  name: odf-operator-pkgs-config-4.19.5-rhodf
+  namespace: openshift-storage

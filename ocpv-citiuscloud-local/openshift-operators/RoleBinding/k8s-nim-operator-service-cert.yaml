@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/nim-operator-certified.openshift-operators: ''
+  name: k8s-nim-operator-service-cert
+  namespace: openshift-operators
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: k8s-nim-operator-service-cert
+subjects:
+- kind: ServiceAccount
+  name: k8s-nim-operator
+  namespace: openshift-operators

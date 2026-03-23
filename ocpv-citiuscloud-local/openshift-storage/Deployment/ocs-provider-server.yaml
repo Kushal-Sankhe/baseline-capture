@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: ocs-provider-server
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ocsProviderApiServer
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        envFrom: []
+        image: registry.redhat.io/odf4/ocs-rhel9-operator@sha256:7d63aa7308ccc1eb25f2d515297f4ff3ebaf4efb5e715a5b5e86b459e7b0abb8
+        livenessProbe: null
+        name: ocs-provider-api-server
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /mnt/cert
+          name: cert-secret
+          readOnly: true
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: ocs-provider-server
+      volumes:
+      - name: cert-secret
+        secret:
+          defaultMode: 420
+          secretName: ocs-provider-server-cert

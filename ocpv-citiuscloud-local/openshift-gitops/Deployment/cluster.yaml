@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: cluster
+  namespace: openshift-gitops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cluster
+  template:
+    spec:
+      containers:
+      - env:
+        - name: INSECURE
+          value: 'true'
+        envFrom: []
+        image: registry.redhat.io/openshift-gitops-1/gitops-rhel8@sha256:da343cae23a55aa33a0303d8f596ccb7d99b62abf3e7b3c7682264468ece5585
+        livenessProbe: null
+        name: cluster
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 250m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/gitops/ssl
+          name: backend-ssl
+          readOnly: true
+      initContainers: []
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: gitops-service-cluster
+      volumes:
+      - name: backend-ssl
+        secret:
+          defaultMode: 420
+          secretName: cluster

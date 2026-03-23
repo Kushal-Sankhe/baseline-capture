@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-3bdfa9b5e7dd4f17-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: argocds.argoproj.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - argoproj.io
+  resources:
+  - argocds
+  verbs:
+  - '*'

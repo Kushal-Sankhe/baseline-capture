@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: dummy-apm-app
+  name: dummy-apm-app
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dummy-apm-app
+  template:
+    spec:
+      containers:
+      - env:
+        - name: ELASTIC_APM_SERVER_URLS
+          value: http://192.168.228.9:8200
+        - name: ELASTIC_APM_SERVICE_NAME
+          value: dummy-apm-java
+        - name: ELASTIC_APM_ENVIRONMENT
+          value: demo
+        - name: ELASTIC_APM_APPLICATION_PACKAGES
+          value: com.example.apm
+        envFrom: []
+        image: docker.io/citiusdockerpro/dummy-apm-app:latest
+        livenessProbe: null
+        name: dummy-apm-app
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

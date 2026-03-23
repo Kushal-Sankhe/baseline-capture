@@ -1,0 +1,97 @@
+apiVersion: v1
+data:
+  ca-bundle.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDWTCCAkGgAwIBAgIITthUAnJuflowDQYJKoZIhvcNAQELBQAwOjE4MDYGA1UE
+
+    Awwvb3BlbnNoaWZ0LWNudl9jZGktdXBsb2FkcHJveHktc2lnbmVyQDE3NzQxNTYy
+
+    MTAwHhcNMjYwMzIyMDUxMDA5WhcNMjYwMzI0MDUxMDEwWjA6MTgwNgYDVQQDDC9v
+
+    cGVuc2hpZnQtY252X2NkaS11cGxvYWRwcm94eS1zaWduZXJAMTc3NDE1NjIxMDCC
+
+    ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAM5gJ4P6gHXdKx+VUiEIq8U/
+
+    7FRaO8Usf0JaMAV1OXxLSToJZ6TNrOfScZ8UblkjLe2wZm8tWtXYm8ctawN8qXFs
+
+    e2Up0A9B+9v0Az9qvwyK9mVCcJlwV3n8OAstmwfMzGuuVH92tL4ek0FZzA2JE7Vz
+
+    3sTAgizOS4ZwyyBfvlhinU9PsRyykWGS/csNfsC7lMx5r9mBn/1Nxtl8deMgcXCY
+
+    6+Bc08lFm0yQmXHd+TFKQyBMTIfR+s04eB4VMPq10s3W+7CwZWli00qGMeRqcpfi
+
+    LDuR/Ir6eyb/6E1xIrrBZAUB12H7S2+j3G83FW4gXY5i674lQ+N+58yQ5LtniSsC
+
+    AwEAAaNjMGEwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0O
+
+    BBYEFOBLg1KsC1Q+m4mqbIco+tiY9uapMB8GA1UdIwQYMBaAFOBLg1KsC1Q+m4mq
+
+    bIco+tiY9uapMA0GCSqGSIb3DQEBCwUAA4IBAQCa9ehRk/poPa/bjY3kMjSKSHCP
+
+    ZHcdoGjsL2TOsf1ZwMo1pAZcuSnoPBYIa2De8OZTxUaSEf54sMqKCkvXBaAUkzlX
+
+    PFMw3JsBof32g6mT2MZHwyn06qSXSO7K9Y07RocvWaIUa7mRREUaBEofydavx2Ug
+
+    zMt1RFAa+kAw09g0CndnqhCIU85TaqoSKOdHBm4m728UMhzRLjDWdywbyMYjNyki
+
+    emCsbg6YUc4rt+yNzcyDeS4DyjUjEEgUItrwn9B2CRqD54TMTI3JAbNz8NOQrZ29
+
+    gt1wt3FRe2y6VUXJV68TIX63AekD3kioEONW90jdztoQ4hOf3CcTyQey2exg
+
+    -----END CERTIFICATE-----
+
+    -----BEGIN CERTIFICATE-----
+
+    MIIDWTCCAkGgAwIBAgIIYBhzU+2RFb0wDQYJKoZIhvcNAQELBQAwOjE4MDYGA1UE
+
+    Awwvb3BlbnNoaWZ0LWNudl9jZGktdXBsb2FkcHJveHktc2lnbmVyQDE3NzQyNDI2
+
+    MTgwHhcNMjYwMzIzMDUxMDE3WhcNMjYwMzI1MDUxMDE4WjA6MTgwNgYDVQQDDC9v
+
+    cGVuc2hpZnQtY252X2NkaS11cGxvYWRwcm94eS1zaWduZXJAMTc3NDI0MjYxODCC
+
+    ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANvt6izPfs9FYl9oNHkXPpq5
+
+    5W0mSJrY6yKDsIE8JWdENkxTBXpaAxCIpbRUd57mWwLCGQOM5k4lNl0S1pnLfzRz
+
+    tj1qh2kUEoDH8U24F32YkXy+/xh03IJeoA6weU+RILZo34Rf0qjvtXkRq28QLRQd
+
+    t/SHOOxaEgpFqgMZny5I1gXeBQkW654At1qlMnGvsft4GpYiMkAvG1ns5+sXuopA
+
+    iBeeELgQBb8oprjJkGTDlV6Z3H9f+afuMWFBrmyKF8ojT36xB+reCo1c1zC7yX85
+
+    Uy6ecBlOxOK45Lr/v8hMluVGH6tqBja7sc9QjSL6g5vqWRCmMXwvo3nGPhacQfkC
+
+    AwEAAaNjMGEwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0O
+
+    BBYEFNVEhVCb3QjTX7wr+SxqNrz7FyiIMB8GA1UdIwQYMBaAFNVEhVCb3QjTX7wr
+
+    +SxqNrz7FyiIMA0GCSqGSIb3DQEBCwUAA4IBAQBMlpqxoohtDMNFvhQVuyaDq3Pn
+
+    q/RFFtVN5hKfjsL989dk8oOoeekpiXtrasPTBstn4fSXt8EN/dCOW/VDzia6TsEQ
+
+    dWif7VDJE+AjY7DPGrDxNLtkDKl2+jXzDmUeae0rX6/XWExSNO0z9LkP8fndkbXZ
+
+    DCi44eMnDrQZcxgqEXeBPn171Ua4T4KGxhkLL0EsTGiy6LirAytKUhIaXiA0ibmh
+
+    vJz+K4EyXMpkGQX6hqc0ZB1/53+CvfH7flJwPXCKEpysxai5SiSq2V0MieDzhRT4
+
+    5HHgc1N71egGGTwE/HnUgmunJl1KMTrusrQ1v5Zq6B0DGyuRDtHzPksRx6af
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    app: containerized-data-importer
+    app.kubernetes.io/component: storage
+    app.kubernetes.io/managed-by: cdi-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    auth.openshift.io/managed-certificate-type: ca-bundle
+    cdi.kubevirt.io: ''
+    operator.cdi.kubevirt.io/createVersion: 4.19.6
+    operator.cdi.kubevirt.io/updateVersion: 4.19.18
+  name: cdi-uploadproxy-signer-bundle
+  namespace: openshift-cnv

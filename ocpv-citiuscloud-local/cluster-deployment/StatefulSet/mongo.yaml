@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels: {}
+  name: mongo
+  namespace: cluster-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo
+  serviceName: mongo
+  template:
+    spec:
+      containers:
+      - env: []
+        image: docker.io/mongo:6.0
+        livenessProbe: null
+        name: mongo
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /data/db
+          name: mongo-data
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      creationTimestamp: null
+      name: mongo-data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 2Gi
+      volumeMode: Filesystem
+    status:
+      phase: Pending

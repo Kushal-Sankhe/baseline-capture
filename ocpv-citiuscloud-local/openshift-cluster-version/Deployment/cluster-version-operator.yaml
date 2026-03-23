@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: cluster-version-operator
+  namespace: openshift-cluster-version
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      k8s-app: cluster-version-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_IMAGE_VERSION
+          value: 0.0.1-snapshot
+        - name: KUBERNETES_SERVICE_PORT
+          value: '6443'
+        - name: KUBERNETES_SERVICE_HOST
+          value: api-int.ocpv.citiuscloud.local
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: CLUSTER_PROFILE
+          value: self-managed-high-availability
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-release@sha256:2f9145136fb387d43c7fff55b30a036c14eb96b0992c292274b6f543c6c33857
+        livenessProbe: null
+        name: cluster-version-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 20m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/ssl/certs
+          name: etc-ssl-certs
+          readOnly: true
+        - mountPath: /etc/cvo/updatepayloads
+          name: etc-cvo-updatepayloads
+          readOnly: true
+        - mountPath: /etc/tls/serving-cert
+          name: serving-cert
+          readOnly: true
+        - mountPath: /etc/tls/service-ca
+          name: service-ca
+          readOnly: true
+        - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+          name: kube-api-access
+          readOnly: true
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes:
+      - hostPath:
+          path: /etc/ssl/certs
+          type: ''
+        name: etc-ssl-certs
+      - hostPath:
+          path: /etc/cvo/updatepayloads
+          type: ''
+        name: etc-cvo-updatepayloads
+      - name: serving-cert
+        secret:
+          defaultMode: 420
+          secretName: cluster-version-operator-serving-cert
+      - configMap:
+          defaultMode: 420
+          name: openshift-service-ca.crt
+        name: service-ca
+      - name: kube-api-access
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              expirationSeconds: 3600
+              path: token
+          - configMap:
+              items:
+              - key: ca.crt
+                path: ca.crt
+              name: kube-root-ca.crt
+          - downwardAPI:
+              items:
+              - fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.namespace
+                path: namespace

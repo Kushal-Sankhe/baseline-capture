@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: olm
+    app.kubernetes.io/name: grafana-operator
+    olm.deployment-spec-hash: 8KXeyQ7Ws7VqlyMck06yrtj6zpInpwbIfegqsX
+    olm.managed: 'true'
+    olm.owner: grafana-operator.v5.21.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-operators
+    operators.coreos.com/grafana-operator.openshift-operators: ''
+  name: grafana-operator-controller-manager-v5
+  namespace: openshift-operators
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/managed-by: olm
+      app.kubernetes.io/name: grafana-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: RELATED_IMAGE_GRAFANA
+          value: docker.io/grafana/grafana@sha256:70d9599b186ce287be0d2c5ba9a78acb2e86c1a68c9c41449454d0fc3eeb84e8
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: OPERATOR_CONDITION_NAME
+          value: grafana-operator.v5.21.2
+        envFrom: []
+        image: ghcr.io/grafana/grafana-operator@sha256:0c74f67a26af34701639b858a51306163efd8f292206124d754c9c5e4628aeef
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 200m
+            memory: 550Mi
+          requests:
+            cpu: 100m
+            memory: 20Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: grafana-operator-controller-manager
+      volumes: []

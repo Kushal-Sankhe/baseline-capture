@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: forklift
+    control-plane: controller-manager
+    controller-tools.k8s.io: '1.0'
+    service: forklift-inventory
+  name: forklift-inventory
+  namespace: openshift-mtv
+spec:
+  ports:
+  - name: api-https
+    port: 8443
+    protocol: TCP
+    targetPort: 8443
+  selector:
+    control-plane: controller-manager
+    controller-tools.k8s.io: '1.0'
+  type: ClusterIP

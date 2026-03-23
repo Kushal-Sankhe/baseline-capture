@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: lightspeed-operator.v1.0.10
+  namespace: openshift-lightspeed
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: lightspeed-operator.v1.0.10
+subjects:
+- kind: ServiceAccount
+  name: lightspeed-operator-controller-manager
+- kind: ServiceAccount
+  name: lightspeed-operator-controller-manager

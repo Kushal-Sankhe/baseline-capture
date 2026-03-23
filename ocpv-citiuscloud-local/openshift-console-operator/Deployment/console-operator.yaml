@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: console-operator
+  namespace: openshift-console-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: console-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: CONSOLE_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:5e37c267241d7473bd71e1735efec9cae97c0605b0f05c3febc033c9bc6e1c62
+        - name: DOWNLOADS_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c1f6591782b6c753390316c866e4869b2262d821ec3a4e354fbdb80281d557fa
+        - name: OPERATOR_IMAGE_VERSION
+          value: 4.19.10
+        - name: OPERATOR_NAME
+          value: console-operator
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d5b3abb186467f4605824f549d149be0590315198d7323b52f712ad28ffb0328
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: console-operator
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/configmaps/config
+          name: config
+        - mountPath: /var/run/secrets/serving-cert
+          name: serving-cert
+        - mountPath: /etc/pki/ca-trust/extracted/pem
+          name: trusted-ca
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: console-operator
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: console-operator-config
+        name: config
+      - name: serving-cert
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: serving-cert
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: trusted-ca
+        name: trusted-ca

@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-db370f93982b6371-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: nonadminbackups.oadp.openshift.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - nonadminbackups
+  verbs:
+  - '*'

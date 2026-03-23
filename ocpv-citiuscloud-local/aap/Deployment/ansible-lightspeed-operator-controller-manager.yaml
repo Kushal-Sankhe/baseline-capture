@@ -1,0 +1,121 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: ansiblelightspeed-manager
+    app.kubernetes.io/created-by: ansible-lightspeed-operator
+    app.kubernetes.io/instance: controller-manager
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: deployment
+    app.kubernetes.io/part-of: ansible-lightspeed-operator
+    control-plane: controller-manager
+    olm.deployment-spec-hash: cAJV9hQm4Sn9J6lC0WUFNipHwWTUMwxmQdItgF
+    olm.managed: 'true'
+    olm.owner: aap-operator.v2.6.0-0.1772556720
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: aap
+    operators.coreos.com/ansible-automation-platform-operator.aap: ''
+  name: ansible-lightspeed-operator-controller-manager
+  namespace: aap
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: ANSIBLE_GATHERING
+          value: explicit
+        - name: ANSIBLE_VERBOSITY
+          value: '0'
+        - name: ANSIBLE_DEBUG_LOGS
+          value: 'false'
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: RELATED_IMAGE_ANSIBLE_AI_CONNECT
+          value: registry.redhat.io/ansible-automation-platform-26/lightspeed-rhel9@sha256:7909925310d95ca75e6a9adfbf74f0e4dd6dfcce4f68e7acb500cf97721e6b97
+        - name: RELATED_IMAGE_ANSIBLE_AI_CONNECT_CHATBOT
+          value: registry.redhat.io/ansible-automation-platform-26/lightspeed-chatbot-rhel9@sha256:9ab9401b5f8bf57bc78426e6eb9b1160f196f22ae569d9fda32ab7175ab47371
+        - name: RELATED_IMAGE_ANSIBLE_AI_CONNECT_CHATBOT_MCP_GATEWAY
+          value: registry.redhat.io/ansible-automation-platform-26/mcp-tools-rhel9@sha256:de986dedfe563fe47f63bc811390e21462e271c52beb3d7e760acb50d4993b94
+        - name: RELATED_IMAGE_ANSIBLE_AI_CONNECT_CHATBOT_MCP_CONTROLLER
+          value: registry.redhat.io/ansible-automation-platform-26/mcp-tools-rhel9@sha256:de986dedfe563fe47f63bc811390e21462e271c52beb3d7e760acb50d4993b94
+        - name: RELATED_IMAGE_ANSIBLE_AI_CONNECT_CHATBOT_MCP_LIGHTSPEED
+          value: registry.redhat.io/ansible-automation-platform-26/mcp-tools-rhel9@sha256:de986dedfe563fe47f63bc811390e21462e271c52beb3d7e760acb50d4993b94
+        - name: RELATED_IMAGE_ANSIBLE_AI_CONNECT_CHATBOT_RAG_DB
+          value: registry.redhat.io/ansible-automation-platform-26/lightspeed-chatbot-rhel9@sha256:9ab9401b5f8bf57bc78426e6eb9b1160f196f22ae569d9fda32ab7175ab47371
+        - name: RELATED_IMAGE_ANSIBLE_MCP_SERVER
+          value: registry.redhat.io/ansible-automation-platform-tech-preview/mcp-server-rhel9@sha256:5c6feb174d17de42a0f429afdd31d9e28b54c681a7202fc5a18e37e72f243140
+        - name: RELATED_IMAGE_ANSIBLE_AI_CONNECT_POSTGRES
+          value: registry.redhat.io/rhel9/postgresql-15:1@sha256:5e225c1646251d2509b3a6e45fad23abfb11dd5c45d3224b59178f90deb38a70
+        - name: OPERATOR_CONDITION_NAME
+          value: aap-operator.v2.6.0-0.1772556720
+        envFrom: []
+        image: registry.redhat.io/ansible-automation-platform-26/lightspeed-rhel9-operator@sha256:1df1d71e0ebdfe74c3bf137952d1976abd4db3d0864f2ca5e32b752c43bf64aa
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 6789
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: ansible-lightspeed-manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 6789
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 768Mi
+          requests:
+            cpu: 10m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      - env:
+        - name: OPERATOR_CONDITION_NAME
+          value: aap-operator.v2.6.0-0.1772556720
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9:v4.18@sha256:784c4667a867abdbec6d31a4bbde52676a0f37f8e448eaae37568a46fcdeace7
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 5m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: ansible-lightspeed-operator-controller-manager
+      volumes: []

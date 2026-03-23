@@ -1,0 +1,23 @@
+apiVersion: v1
+data:
+  config.yaml: "issuer: https://k10-route-kasten-io.apps.ocpv.citiuscloud.local/k10/dex\n\
+    storage:\n  type: memory\nweb:\n  http: 0.0.0.0:8080\nlogger:\n  level: info\n\
+    \  format: text\nconnectors:\n- type: openshift\n  id: openshift\n  name: OpenShift\n\
+    \  config:\n    issuer: https://api.ocpv.citiuscloud.local:6443\n    clientID:\
+    \ system:serviceaccount:kasten-io:k10-dex-sa\n    clientSecret: {{ getenv \"K10_OPENSHIFT_CLIENT_SECRET\"\
+    \ }}\n    redirectURI: https://k10-route-kasten-io.apps.ocpv.citiuscloud.local/k10/dex/callback\n\
+    \    insecureCA: true\noauth2:\n  skipApprovalScreen: true\nstaticClients:\n-\
+    \ name: 'K10'\n  id: kasten\n  secret: kastensecret\n  redirectURIs:\n  - https://k10-route-kasten-io.apps.ocpv.citiuscloud.local/k10/auth-svc/v0/oidc/redirect\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: k10-dex
+  namespace: kasten-io

@@ -1,0 +1,94 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-gitops-operator-224dc
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-gitops-operator
+  name: olm.og.openshift-gitops-operator-224dc.admin-bZ2hMBTiKIj1CrPIfIzBZFZrvmKaQscWMkE1Ox
+rules:
+- apiGroups:
+  - argoproj.io
+  resources:
+  - analysisruns
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - namespacemanagements
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - argocds
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - appprojects
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - experiments
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - applicationsets
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - clusteranalysistemplates
+  verbs:
+  - '*'
+- apiGroups:
+  - argocd-image-updater.argoproj.io
+  resources:
+  - imageupdaters
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - analysistemplates
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - notificationsconfigurations
+  verbs:
+  - '*'
+- apiGroups:
+  - pipelines.openshift.io
+  resources:
+  - gitopsservices
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - rolloutmanagers
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - applications
+  verbs:
+  - '*'
+- apiGroups:
+  - argoproj.io
+  resources:
+  - rollouts
+  verbs:
+  - '*'

@@ -1,0 +1,145 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: rook-ceph-crashcollector
+    ceph-version: 19.2.1-274
+    ceph_daemon_id: crash
+    crashcollector: crash
+    kubernetes.io/hostname: masterworker1.ocpv.citiuscloud.local
+    node_name: masterworker1.ocpv.citiuscloud.local
+    rook-version: v4.19.5-0.53ceac39a82a97eeb1427927a7e5957b1845bafa
+    rook_cluster: openshift-storage
+  name: rook-ceph-crashcollector-masterworker1.ocpv.citiuscloud.local
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rook-ceph-crashcollector
+      kubernetes.io/hostname: masterworker1.ocpv.citiuscloud.local
+      node_name: masterworker1.ocpv.citiuscloud.local
+  template:
+    spec:
+      containers:
+      - env:
+        - name: CONTAINER_IMAGE
+          value: registry.redhat.io/rhceph/rhceph-8-rhel9@sha256:24590b9ab8aebfeebfde344ec0c522164efd57c28f8f88692b91673c7f8f164a
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: POD_MEMORY_LIMIT
+          valueFrom:
+            resourceFieldRef:
+              divisor: '0'
+              resource: limits.memory
+        - name: POD_MEMORY_REQUEST
+          valueFrom:
+            resourceFieldRef:
+              divisor: '0'
+              resource: requests.memory
+        - name: POD_CPU_LIMIT
+          valueFrom:
+            resourceFieldRef:
+              divisor: '1'
+              resource: limits.cpu
+        - name: POD_CPU_REQUEST
+          valueFrom:
+            resourceFieldRef:
+              divisor: '0'
+              resource: requests.cpu
+        - name: CEPH_USE_RANDOM_NONCE
+          value: 'true'
+        - name: ROOK_MSGR2
+          value: msgr2_true_encryption_false_compression_false
+        - name: ROOK_CEPH_MON_HOST
+          valueFrom:
+            secretKeyRef:
+              key: mon_host
+              name: rook-ceph-config
+        - name: ROOK_CEPH_MON_INITIAL_MEMBERS
+          valueFrom:
+            secretKeyRef:
+              key: mon_initial_members
+              name: rook-ceph-config
+        - name: CEPH_ARGS
+          value: -m $(ROOK_CEPH_MON_HOST) -k /etc/ceph/crash-collector-keyring-store/keyring
+        envFrom: []
+        image: registry.redhat.io/rhceph/rhceph-8-rhel9@sha256:24590b9ab8aebfeebfde344ec0c522164efd57c28f8f88692b91673c7f8f164a
+        livenessProbe: null
+        name: ceph-crash
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 100m
+            memory: 60Mi
+          requests:
+            cpu: 100m
+            memory: 60Mi
+        securityContext:
+          capabilities:
+            drop:
+            - NET_RAW
+          privileged: true
+          runAsGroup: 167
+          runAsUser: 167
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/ceph
+          name: rook-config-override
+          readOnly: true
+        - mountPath: /run/ceph
+          name: ceph-daemons-sock-dir
+        - mountPath: /var/log/ceph
+          name: rook-ceph-log
+        - mountPath: /var/lib/ceph/crash
+          name: rook-ceph-crash
+        - mountPath: /etc/ceph/crash-collector-keyring-store/
+          name: rook-ceph-crash-collector-keyring
+          readOnly: true
+      initContainers:
+      - image: registry.redhat.io/rhceph/rhceph-8-rhel9@sha256:24590b9ab8aebfeebfde344ec0c522164efd57c28f8f88692b91673c7f8f164a
+        name: make-container-crash-dir
+      - image: registry.redhat.io/rhceph/rhceph-8-rhel9@sha256:24590b9ab8aebfeebfde344ec0c522164efd57c28f8f88692b91673c7f8f164a
+        name: chown-container-data-dir
+      securityContext: {}
+      serviceAccountName: rook-ceph-default
+      volumes:
+      - name: rook-config-override
+        projected:
+          defaultMode: 420
+          sources:
+          - configMap:
+              items:
+              - key: config
+                mode: 292
+                path: ceph.conf
+              name: rook-config-override
+      - hostPath:
+          path: /var/lib/rook/exporter
+          type: DirectoryOrCreate
+        name: ceph-daemons-sock-dir
+      - hostPath:
+          path: /var/lib/rook/openshift-storage/log
+          type: ''
+        name: rook-ceph-log
+      - hostPath:
+          path: /var/lib/rook/openshift-storage/crash
+          type: ''
+        name: rook-ceph-crash
+      - name: rook-ceph-crash-collector-keyring
+        secret:
+          defaultMode: 420
+          secretName: rook-ceph-crash-collector-keyring

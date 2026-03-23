@@ -1,0 +1,131 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app.kubernetes.io/component: compute
+    app.kubernetes.io/managed-by: virt-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    kubevirt.io: virt-handler
+  name: virt-handler
+  namespace: openshift-cnv
+spec:
+  selector:
+    matchLabels:
+      kubevirt.io: virt-handler
+  template:
+    spec:
+      containers:
+      - env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: MY_POD_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.podIP
+        image: registry.redhat.io/container-native-virtualization/virt-handler-rhel9@sha256:3d98c6a5536c0858bc1926d58a8618257fab8ee29173d4b2a59bbd2ca82374c6
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 15
+          periodSeconds: 45
+          successThreshold: 1
+          timeoutSeconds: 10
+        name: virt-handler
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 10
+        resources:
+          requests:
+            cpu: 10m
+            memory: 357Mi
+        securityContext:
+          privileged: true
+          seLinuxOptions:
+            level: s0
+        volumeMounts:
+        - mountPath: /etc/virt-handler/clientcertificates
+          name: kubevirt-virt-handler-certs
+          readOnly: true
+        - mountPath: /etc/virt-handler/servercertificates
+          name: kubevirt-virt-handler-server-certs
+          readOnly: true
+        - mountPath: /profile-data
+          name: profile-data
+        - mountPath: /var/run/kubevirt-libvirt-runtimes
+          name: libvirt-runtimes
+        - mountPath: /var/run/kubevirt
+          mountPropagation: Bidirectional
+          name: virt-share-dir
+        - mountPath: /var/run/kubevirt-private
+          name: virt-private-dir
+        - mountPath: /pods
+          name: kubelet-pods
+        - mountPath: /var/lib/kubelet
+          mountPropagation: Bidirectional
+          name: kubelet
+        - mountPath: /var/lib/kubevirt-node-labeller
+          name: node-labeller
+        - mountPath: /etc/podinfo
+          name: podinfo
+      securityContext: {}
+      serviceAccountName: kubevirt-handler
+      volumes:
+      - name: kubevirt-virt-handler-certs
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: kubevirt-virt-handler-certs
+      - name: kubevirt-virt-handler-server-certs
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: kubevirt-virt-handler-server-certs
+      - emptyDir: {}
+        name: profile-data
+      - hostPath:
+          path: /var/run/kubevirt-libvirt-runtimes
+          type: ''
+        name: libvirt-runtimes
+      - hostPath:
+          path: /var/run/kubevirt
+          type: ''
+        name: virt-share-dir
+      - hostPath:
+          path: /var/run/kubevirt-private
+          type: ''
+        name: virt-private-dir
+      - hostPath:
+          path: /var/lib/kubelet/pods
+          type: ''
+        name: kubelet-pods
+      - hostPath:
+          path: /var/lib/kubelet
+          type: ''
+        name: kubelet
+      - hostPath:
+          path: /var/lib/kubevirt-node-labeller
+          type: ''
+        name: node-labeller
+      - downwardAPI:
+          defaultMode: 420
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['k8s.v1.cni.cncf.io/network-status']
+            path: network-status
+        name: podinfo

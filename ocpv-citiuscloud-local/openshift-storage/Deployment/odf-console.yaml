@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: odf-console
+    olm.deployment-spec-hash: cIdHBN3GSUui1N4nVHvm4NAIECI13mM3zKTEmg
+    olm.managed: 'true'
+    olm.owner: odf-operator.v4.19.5-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    operators.coreos.com/odf-operator.openshift-storage: ''
+  name: odf-console
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: odf-console
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_CONDITION_NAME
+          value: odf-operator.v4.19.5-rhodf
+        envFrom: []
+        image: registry.redhat.io/odf4/odf-console-rhel9@sha256:eb5bfe45d9b21df95bae030657bf5595e22ee0658cc532ba49c6076d85c1be0d
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /plugin-manifest.json
+            port: 9001
+            scheme: HTTPS
+          initialDelaySeconds: 1000
+          periodSeconds: 60
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: odf-console
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 100m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/serving-cert
+          name: odf-console-serving-cert
+          readOnly: true
+        - mountPath: /etc/nginx/nginx.conf
+          name: odf-console-nginx-conf
+          subPath: nginx.conf
+        - mountPath: /var/log/nginx
+          name: odf-console-nginx-log
+        - mountPath: /var/lib/nginx/tmp
+          name: odf-console-nginx-tmp
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: default
+      volumes:
+      - name: odf-console-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: odf-console-serving-cert
+      - configMap:
+          defaultMode: 420
+          name: odf-console-nginx-conf
+        name: odf-console-nginx-conf
+      - emptyDir: {}
+        name: odf-console-nginx-log
+      - emptyDir: {}
+        name: odf-console-nginx-tmp

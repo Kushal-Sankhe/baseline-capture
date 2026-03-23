@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: kubernetes-nmstate
+  name: nmstate-webhook
+  namespace: openshift-nmstate
+spec:
+  ports:
+  - port: 443
+    protocol: TCP
+    targetPort: 9443
+  selector:
+    name: nmstate-webhook
+  type: ClusterIP

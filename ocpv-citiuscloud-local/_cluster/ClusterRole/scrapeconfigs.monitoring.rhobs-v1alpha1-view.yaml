@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-822b9a76c805b891-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: scrapeconfigs.monitoring.rhobs-v1alpha1-view
+rules:
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - scrapeconfigs
+  verbs:
+  - get
+  - list
+  - watch

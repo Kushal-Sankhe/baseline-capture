@@ -1,0 +1,34 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels: {}
+  name: system:controller:operator-lifecycle-manager
+rules:
+- apiGroups:
+  - '*'
+  resources:
+  - '*'
+  verbs:
+  - watch
+  - list
+  - get
+  - create
+  - update
+  - patch
+  - delete
+  - deletecollection
+  - escalate
+  - bind
+- nonResourceURLs:
+  - '*'
+  verbs:
+  - '*'
+- apiGroups:
+  - security.openshift.io
+  resourceNames:
+  - restricted-v2
+  - anyuid
+  resources:
+  - securitycontextconstraints
+  verbs:
+  - use

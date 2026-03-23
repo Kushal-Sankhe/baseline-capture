@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-5ad4d6081489e3a3-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: directvolumemigrationprogresses.migration.openshift.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - directvolumemigrationprogresses
+  verbs:
+  - '*'

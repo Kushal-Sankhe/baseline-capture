@@ -1,0 +1,235 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: global-operators
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-operators
+  name: olm.og.global-operators.edit-aFTmGKi9ZRUPJ2Dsphpd4NvovRSYjV3grbNdzM
+rules:
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanalibrarypanels
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafananotificationpolicyroutes
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanas
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - core.libopenstorage.org
+  resources:
+  - componentk8sconfigs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimservices
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoevaluators
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoguardrails
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - core.libopenstorage.org
+  resources:
+  - storagenodes
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanadashboards
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemocustomizers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimpipelines
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoentitystores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanamutetimings
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemodatastores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafananotificationtemplates
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanaserviceaccounts
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimcaches
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimbuilds
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanaalertrulegroups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanadatasources
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanafolders
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafananotificationpolicies
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - core.libopenstorage.org
+  resources:
+  - storageclusters
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanacontactpoints
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - quay.redhat.com
+  resources:
+  - quayregistries
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-b42f784207a5acc6-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: selfnoderemediationconfigs.self-node-remediation.medik8s.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - self-node-remediation.medik8s.io
+  resources:
+  - selfnoderemediationconfigs
+  verbs:
+  - '*'

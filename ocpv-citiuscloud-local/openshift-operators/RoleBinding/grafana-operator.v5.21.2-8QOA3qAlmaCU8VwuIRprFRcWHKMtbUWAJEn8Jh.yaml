@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: grafana-operator.v5.21.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-operators
+    olm.permissions.hash: 7I0VaxarAgFq1YaXSSFMFrSUjFCEL6lAdQ4eux
+    operators.coreos.com/grafana-operator.openshift-operators: ''
+  name: grafana-operator.v5.21.2-8QOA3qAlmaCU8VwuIRprFRcWHKMtbUWAJEn8Jh
+  namespace: openshift-operators
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: grafana-operator.v5.21.2-8QOA3qAlmaCU8VwuIRprFRcWHKMtbUWAJEn8Jh
+subjects:
+- kind: ServiceAccount
+  name: grafana-operator-controller-manager
+  namespace: openshift-operators

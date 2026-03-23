@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  policy_egress: 'true'
+  policy_peer_ipblock_exceptions: 'true'
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: openshift-network-features
+  namespace: openshift-config-managed

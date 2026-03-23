@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    quay-component: clair-app
+    quay-operator/quayregistry: my-registry
+  name: my-registry-clair-app
+  namespace: openshift-operators
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      quay-component: clair-app
+      quay-operator/quayregistry: my-registry
+  template:
+    spec:
+      containers:
+      - env:
+        - name: CLAIR_CONF
+          value: /clair/config.yaml
+        - name: CLAIR_MODE
+          value: combo
+        - name: HTTP_PROXY
+          valueFrom:
+            secretKeyRef:
+              key: HTTP_PROXY
+              name: my-registry-quay-proxy-config-g45kfkk2hc
+        - name: HTTPS_PROXY
+          valueFrom:
+            secretKeyRef:
+              key: HTTPS_PROXY
+              name: my-registry-quay-proxy-config-g45kfkk2hc
+        - name: NO_PROXY
+          valueFrom:
+            secretKeyRef:
+              key: NO_PROXY
+              name: my-registry-quay-proxy-config-g45kfkk2hc
+        envFrom: []
+        image: registry.redhat.io/quay/clair-rhel8@sha256:c3be67cffa7ad4aaacff6f1d5198ea46f966867d3ac0de15e53d3faba5c929a3
+        livenessProbe: null
+        name: clair-app
+        readinessProbe:
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          tcpSocket:
+            port: 8080
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: '4'
+            memory: 16Gi
+          requests:
+            cpu: '2'
+            memory: 2Gi
+        securityContext: {}
+        startupProbe:
+          failureThreshold: 300
+          periodSeconds: 10
+          successThreshold: 1
+          tcpSocket:
+            port: clair-intro
+          timeoutSeconds: 1
+        volumeMounts:
+        - mountPath: /etc/pki/ca-trust/extracted/pem
+          name: cluster-trusted-ca
+          readOnly: true
+        - mountPath: /clair/config.yaml
+          name: config
+          subPath: config.yaml
+        - mountPath: /clair/config.yaml.d/01_user_config.yaml
+          name: config
+          subPath: 01_user_config.yaml
+        - mountPath: /var/run/certs
+          name: certificates
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: my-registry-clair-app
+      volumes:
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: my-registry-cluster-trusted-ca
+        name: cluster-trusted-ca
+      - name: config
+        secret:
+          defaultMode: 420
+          secretName: my-registry-clair-config-secret-k5dh855m7d
+      - name: certificates
+        projected:
+          defaultMode: 420
+          sources:
+          - secret:
+              name: my-registry-extra-ca-certs-46f8b28mk5
+          - secret:
+              name: my-registry-quay-config-tls-fbch2m9bhm
+          - configMap:
+              name: my-registry-cluster-service-ca
+          - configMap:
+              name: my-registry-cluster-trusted-ca

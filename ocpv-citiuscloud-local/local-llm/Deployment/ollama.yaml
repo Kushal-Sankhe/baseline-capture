@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: ollama
+  namespace: local-llm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ollama
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OLLAMA_ALLOW_INSECURE
+          value: 'true'
+        envFrom: []
+        image: ollama/ollama:latest
+        livenessProbe: null
+        name: ollama
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '2'
+            memory: 8Gi
+          requests:
+            cpu: '1'
+            memory: 4Gi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /root/.ollama
+          name: ollama-models
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: ollama-sa
+      volumes:
+      - name: ollama-models
+        persistentVolumeClaim:
+          claimName: ollama-models-pvc

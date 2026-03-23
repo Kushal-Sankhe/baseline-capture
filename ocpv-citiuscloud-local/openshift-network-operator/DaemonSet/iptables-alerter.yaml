@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    networkoperator.openshift.io/generates-operator-status: stand-alone
+  name: iptables-alerter
+  namespace: openshift-network-operator
+spec:
+  selector:
+    matchLabels:
+      app: iptables-alerter
+  template:
+    spec:
+      containers:
+      - env:
+        - name: CONTAINER_RUNTIME_ENDPOINT
+          value: unix:///run/crio/crio.sock
+        - name: ALERTER_POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d64c69218f60db8c4131996130e7f2af21e508dcffe26c61b468af045be51058
+        livenessProbe: null
+        name: iptables-alerter
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 10m
+          requests:
+            cpu: 10m
+            memory: 65Mi
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - mountPath: /iptables-alerter
+          name: iptables-alerter-script
+        - mountPath: /host
+          mountPropagation: HostToContainer
+          name: host-slash
+          readOnly: true
+      securityContext: {}
+      serviceAccountName: iptables-alerter
+      volumes:
+      - configMap:
+          defaultMode: 484
+          name: iptables-alerter-script
+        name: iptables-alerter-script
+      - hostPath:
+          path: /
+          type: ''
+        name: host-slash

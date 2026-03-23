@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: etcd-operator
+  name: etcd-operator
+  namespace: openshift-etcd-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: etcd-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca32da53d055a8800be69c8dae87c62335fa16c077a92588d6858b25929de1d6
+        - name: OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e0705eaa19aee07916791a61f7e1a5e38da2e3a28a64cd6aa8e2e9dcd06333a9
+        - name: OPERATOR_IMAGE_VERSION
+          value: 4.19.10
+        - name: OPERAND_IMAGE_VERSION
+          value: 4.19.10
+        - name: OPENSHIFT_PROFILE
+          value: web
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e0705eaa19aee07916791a61f7e1a5e38da2e3a28a64cd6aa8e2e9dcd06333a9
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: healthz
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 60
+          successThreshold: 1
+          timeoutSeconds: 30
+        name: etcd-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/configmaps/config
+          name: config
+        - mountPath: /var/run/secrets/serving-cert
+          name: serving-cert
+        - mountPath: /var/run/configmaps/etcd-ca
+          name: etcd-ca
+        - mountPath: /var/run/configmaps/etcd-service-ca
+          name: etcd-service-ca
+        - mountPath: /var/run/secrets/etcd-client
+          name: etcd-client
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: etcd-operator
+      volumes:
+      - name: serving-cert
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: etcd-operator-serving-cert
+      - configMap:
+          defaultMode: 420
+          name: etcd-operator-config
+        name: config
+      - configMap:
+          defaultMode: 420
+          name: etcd-ca-bundle
+        name: etcd-ca
+      - configMap:
+          defaultMode: 420
+          name: etcd-service-ca-bundle
+        name: etcd-service-ca
+      - name: etcd-client
+        secret:
+          defaultMode: 420
+          secretName: etcd-client

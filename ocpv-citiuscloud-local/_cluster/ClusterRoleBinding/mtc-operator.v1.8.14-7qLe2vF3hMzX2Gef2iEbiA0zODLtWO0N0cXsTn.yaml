@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: mtc-operator.v1.8.14
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-migration
+    olm.permissions.hash: 9wYp5ClU2pdcbIL7Wo1pqxRQPvPbhU3uOcT39M
+    operators.coreos.com/mtc-operator.openshift-migration: ''
+  name: mtc-operator.v1.8.14-7qLe2vF3hMzX2Gef2iEbiA0zODLtWO0N0cXsTn
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: mtc-operator.v1.8.14-7qLe2vF3hMzX2Gef2iEbiA0zODLtWO0N0cXsTn
+subjects:
+- kind: ServiceAccount
+  name: migration-operator
+  namespace: openshift-migration

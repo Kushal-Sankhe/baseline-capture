@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  builderImage: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:77152cd8a5bc7a9a54abed56f92c362fa79d4bf472fcb3bad87d1311c19277d9
+  deployerImage: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f19687a86b477fec0ed56f6d73026c47711a200340b86ef28af66fc5ccb428e6
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: openshift-controller-manager-images
+  namespace: openshift-controller-manager-operator

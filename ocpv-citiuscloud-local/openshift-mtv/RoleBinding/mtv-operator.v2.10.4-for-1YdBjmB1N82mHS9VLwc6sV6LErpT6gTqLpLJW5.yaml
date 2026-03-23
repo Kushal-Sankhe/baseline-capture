@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: mtv-operator.v2.10.4
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-mtv
+    olm.permissions.hash: 4cDgsfaUSLOpGDuZtFeAmsDFSNeRLrqt8Q0lZy
+    operators.coreos.com/mtv-operator.openshift-mtv: ''
+  name: mtv-operator.v2.10.4-for-1YdBjmB1N82mHS9VLwc6sV6LErpT6gTqLpLJW5
+  namespace: openshift-mtv
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: mtv-operator.v2.10.4-for-1YdBjmB1N82mHS9VLwc6sV6LErpT6gTqLpLJW5
+subjects:
+- kind: ServiceAccount
+  name: forklift-operator
+  namespace: openshift-mtv

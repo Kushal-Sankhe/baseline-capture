@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: kubernetes-nmstate-operator
+    olm.deployment-spec-hash: 6rYiAv7GVlLsOIMBVcYEaJfnHyGbhtyMMfcfFf
+    olm.managed: 'true'
+    olm.owner: kubernetes-nmstate-operator.4.19.0-202602262001
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-nmstate
+    operators.coreos.com/kubernetes-nmstate-operator.openshift-nmstate: ''
+  name: nmstate-operator
+  namespace: openshift-nmstate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: kubernetes-nmstate-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: OPERATOR_NAME
+          value: kubernetes-nmstate-operator
+        - name: ENABLE_PROFILER
+          value: 'False'
+        - name: PROFILER_PORT
+          value: '6060'
+        - name: RUN_OPERATOR
+        - name: HANDLER_IMAGE
+          value: registry.redhat.io/openshift4/ose-kubernetes-nmstate-handler-rhel9@sha256:d82459678bcf35620afa1e40ae133584d430af00cd0e6e685200e75337593cb8
+        - name: PLUGIN_IMAGE
+          value: registry.redhat.io/openshift4/nmstate-console-plugin-rhel9@sha256:4447e1be17386596f31109ace102526df31acf24cd89d018f757986c3850908b
+        - name: HANDLER_IMAGE_PULL_POLICY
+          value: IfNotPresent
+        - name: HANDLER_NAMESPACE
+          value: openshift-nmstate
+        - name: MONITORING_NAMESPACE
+          value: openshift-monitoring
+        - name: KUBE_RBAC_PROXY_IMAGE
+          value: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:713984db2494024559a3aaa97c250fee019c715b7496cc6ce40391e455977098
+        - name: OPERATOR_CONDITION_NAME
+          value: kubernetes-nmstate-operator.4.19.0-202602262001
+        envFrom: []
+        image: registry.redhat.io/openshift4/kubernetes-nmstate-rhel9-operator@sha256:87675f1da90b79696eca070a1b74d88c22efeb0f9a94532f95b0e5ce9fec1b4d
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: healthprobe
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: nmstate-operator
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: healthprobe
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 60m
+            memory: 30Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: nmstate-operator
+      volumes: []

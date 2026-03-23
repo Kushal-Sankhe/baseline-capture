@@ -1,0 +1,38 @@
+apiVersion: v1
+data:
+  metricbeat.yml: "metricbeat.config.modules:\n  # Mounted `metricbeat-daemonset-modules`\
+    \ configmap:\n  path: ${path.config}/modules.d/*.yml\n  # Reload module configs\
+    \ as they change:\n  reload.enabled: false\nsetup.dashboards.enabled: false\n\
+    metricbeat.autodiscover:\n  providers:\n    - type: kubernetes\n      scope: cluster\n\
+    \      node: ${NODE_NAME}\n      # In large Kubernetes clusters consider setting\
+    \ unique to false\n      # to avoid using the leader election strategy and\n \
+    \     # instead run a dedicated Metricbeat instance using a Deployment in addition\
+    \ to the DaemonSet\n      unique: true\n      templates:\n        - config:\n\
+    \            - module: kubernetes\n              hosts: [\"kube-state-metrics:8080\"\
+    ]\n              period: 10s\n              add_metadata: true\n             \
+    \ metricsets:\n                - state_node\n                - state_deployment\n\
+    \                - state_daemonset\n                - state_replicaset\n     \
+    \           - state_pod\n                - state_container\n                -\
+    \ state_job\n                - state_cronjob\n                - state_resourcequota\n\
+    \                - state_statefulset\n                - state_service\n      \
+    \        # If `https` is used to access `kube-state-metrics`, uncomment following\
+    \ settings:\n              # bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token\n\
+    \              # ssl.certificate_authorities:\n              #   - /var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt\n\
+    \            - module: kubernetes\n              metricsets:\n               \
+    \ - apiserver\n              hosts: [\"https://${KUBERNETES_SERVICE_HOST}:${KUBERNETES_SERVICE_PORT}\"\
+    ]\n              bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token\n\
+    \              ssl.certificate_authorities:\n                - /var/run/secrets/kubernetes.io/serviceaccount/ca.crt\n\
+    \              period: 30s\n            # Uncomment this to get k8s events:\n\
+    \            #- module: kubernetes\n            #  metricsets:\n            #\
+    \    - event\n    # To enable hints based autodiscover uncomment this:\n    #-\
+    \ type: kubernetes\n    #  node: ${NODE_NAME}\n    #  hints.enabled: true\n\n\
+    processors:\n  - add_cloud_metadata:\n\ncloud.id: ${ELASTIC_CLOUD_ID}\ncloud.auth:\
+    \ ${ELASTIC_CLOUD_AUTH}\n\noutput.elasticsearch:\n  hosts: ['${ELASTICSEARCH_HOST:elasticsearch}:${ELASTICSEARCH_PORT:9200}']\n\
+    \  username: ${ELASTICSEARCH_USERNAME}\n  password: ${ELASTICSEARCH_PASSWORD}\n\
+    \  ssl.verification_mode: \"none\""
+kind: ConfigMap
+metadata:
+  labels:
+    k8s-app: metricbeat
+  name: metricbeat-daemonset-config
+  namespace: kube-system

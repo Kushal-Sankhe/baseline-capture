@@ -1,0 +1,34 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: ocs-client-operator.v4.19.5-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    olm.permissions.hash: 3f4mnPphERUwBUoK5jrO0BwDUyuqMZ5IetxRIP
+    operators.coreos.com/ocs-client-operator.openshift-storage: ''
+  name: ocs-client-operator.v4.1-8B5hzfdCG4fch7AfsnGrzYuHZIEKvUhHxqHU48
+rules:
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - storageclients
+  verbs:
+  - get
+  - list
+  - update
+- apiGroups:
+  - config.openshift.io
+  resources:
+  - clusterversions
+  - dnses
+  verbs:
+  - get
+  - list
+- apiGroups:
+  - quota.openshift.io
+  resources:
+  - clusterresourcequotas
+  verbs:
+  - get

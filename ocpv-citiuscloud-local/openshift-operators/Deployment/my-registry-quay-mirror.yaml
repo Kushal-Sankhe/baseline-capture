@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    quay-component: quay-mirror
+    quay-operator/quayregistry: my-registry
+  name: my-registry-quay-mirror
+  namespace: openshift-operators
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      quay-component: quay-mirror
+      quay-operator/quayregistry: my-registry
+  template:
+    spec:
+      containers:
+      - env:
+        - name: QE_K8S_CONFIG_SECRET
+          value: my-registry-quay-config-secret-gb776kf7d4
+        - name: QE_K8S_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: DEBUGLOG
+          value: 'false'
+        - name: ENSURE_NO_MIGRATION
+          value: 'true'
+        - name: HTTP_PROXY
+          valueFrom:
+            secretKeyRef:
+              key: HTTP_PROXY
+              name: my-registry-quay-proxy-config-g45kfkk2hc
+        - name: HTTPS_PROXY
+          valueFrom:
+            secretKeyRef:
+              key: HTTPS_PROXY
+              name: my-registry-quay-proxy-config-g45kfkk2hc
+        - name: NO_PROXY
+          valueFrom:
+            secretKeyRef:
+              key: NO_PROXY
+              name: my-registry-quay-proxy-config-g45kfkk2hc
+        envFrom: []
+        image: registry.redhat.io/quay/quay-rhel8@sha256:231b47cf9ce09735aab94e9aeed3531be9f3e88f2573cf4769fd7064e00e01a5
+        livenessProbe: null
+        name: quay-mirror
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '1'
+            memory: 2Gi
+          requests:
+            cpu: 500m
+            memory: 512Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /conf/stack
+          name: config
+        - mountPath: /conf/stack/extra_ca_certs
+          name: extra-ca-certs
+          readOnly: true
+        - mountPath: /run/secrets/postgresql
+          name: postgres-certs
+        - mountPath: /.postgresql
+          name: postgres-certs-store
+      initContainers:
+      - image: registry.redhat.io/quay/quay-rhel8@sha256:231b47cf9ce09735aab94e9aeed3531be9f3e88f2573cf4769fd7064e00e01a5
+        name: quay-mirror-init
+      securityContext: {}
+      serviceAccountName: my-registry-quay-app
+      volumes:
+      - name: config
+        projected:
+          defaultMode: 420
+          sources:
+          - secret:
+              name: my-registry-quay-config-secret-gb776kf7d4
+          - secret:
+              name: my-registry-quay-config-tls-fbch2m9bhm
+      - name: extra-ca-certs
+        projected:
+          defaultMode: 420
+          sources:
+          - configMap:
+              name: my-registry-cluster-service-ca
+          - configMap:
+              name: my-registry-cluster-trusted-ca
+          - secret:
+              name: my-registry-extra-ca-certs-46f8b28mk5
+          - secret:
+              name: my-registry-quay-config-tls-fbch2m9bhm
+      - name: postgres-certs
+        projected:
+          defaultMode: 420
+          sources:
+          - secret:
+              name: postgresql-ca
+              optional: true
+          - secret:
+              name: postgresql-client-certs
+              optional: true
+      - emptyDir:
+          sizeLimit: 5Mi
+        name: postgres-certs-store

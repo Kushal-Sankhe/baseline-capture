@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-6107cd69fd52ce0f-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: challenges.acme.cert-manager.io-v1-admin
+rules:
+- apiGroups:
+  - acme.cert-manager.io
+  resources:
+  - challenges
+  verbs:
+  - '*'

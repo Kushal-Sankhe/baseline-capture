@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    k8s-app: metal3
+  name: ironic-proxy
+  namespace: openshift-machine-api
+spec:
+  selector:
+    matchLabels:
+      baremetal.openshift.io/cluster-baremetal-operator: ironic-proxy
+      k8s-app: metal3
+  template:
+    spec:
+      containers:
+      - env:
+        - name: IRONIC_PROXY_PORT
+          value: '6385'
+        - name: IRONIC_UPSTREAM_IP
+          value: 192.168.228.16
+        - name: IRONIC_UPSTREAM_PORT
+          value: '6388'
+        - name: PROVISIONING_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.hostIP
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0ae23d6b957bf47c3f286e520fdec578eb1930290210ac622cf31227d455d48f
+        livenessProbe: null
+        name: ironic-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 5m
+            memory: 50Mi
+        securityContext:
+          capabilities:
+            add:
+            - FOWNER
+            drop:
+            - ALL
+        volumeMounts:
+        - mountPath: /certs/ironic
+          name: metal3-ironic-tls
+          readOnly: true
+        - mountPath: /etc/pki/ca-trust/extracted/pem
+          name: trusted-ca
+          readOnly: true
+      securityContext:
+        runAsNonRoot: false
+      serviceAccountName: cluster-baremetal-operator
+      volumes:
+      - name: metal3-ironic-tls
+        secret:
+          defaultMode: 420
+          secretName: metal3-ironic-tls
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: cbo-trusted-ca
+          optional: true
+        name: trusted-ca

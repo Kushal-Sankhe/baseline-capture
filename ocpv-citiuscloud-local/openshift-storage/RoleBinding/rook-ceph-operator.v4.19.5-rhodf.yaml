@@ -1,0 +1,52 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: rook-ceph-operator.v4.19.5-rhodf
+  namespace: openshift-storage
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: rook-ceph-operator.v4.19.5-rhodf
+subjects:
+- kind: ServiceAccount
+  name: rook-ceph-mgr
+- kind: ServiceAccount
+  name: rook-ceph-osd
+- kind: ServiceAccount
+  name: rook-ceph-system
+- kind: ServiceAccount
+  name: rook-csi-cephfs-plugin-sa
+- kind: ServiceAccount
+  name: rook-csi-cephfs-provisioner-sa
+- kind: ServiceAccount
+  name: rook-csi-nfs-plugin-sa
+- kind: ServiceAccount
+  name: rook-csi-nfs-provisioner-sa
+- kind: ServiceAccount
+  name: rook-csi-rbd-plugin-sa
+- kind: ServiceAccount
+  name: rook-csi-rbd-provisioner-sa
+- kind: ServiceAccount
+  name: rook-ceph-system
+- kind: ServiceAccount
+  name: rook-ceph-cmd-reporter
+- kind: ServiceAccount
+  name: rook-ceph-default
+- kind: ServiceAccount
+  name: rook-ceph-mgr
+- kind: ServiceAccount
+  name: rook-ceph-osd
+- kind: ServiceAccount
+  name: rook-ceph-purge-osd
+- kind: ServiceAccount
+  name: rook-ceph-rgw
+- kind: ServiceAccount
+  name: rook-ceph-system
+- kind: ServiceAccount
+  name: rook-csi-cephfs-provisioner-sa
+- kind: ServiceAccount
+  name: rook-csi-rbd-plugin-sa
+- kind: ServiceAccount
+  name: rook-csi-rbd-provisioner-sa

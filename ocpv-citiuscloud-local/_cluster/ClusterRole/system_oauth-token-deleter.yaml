@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels: {}
+  name: system:oauth-token-deleter
+rules:
+- apiGroups:
+  - ''
+  - oauth.openshift.io
+  resources:
+  - oauthaccesstokens
+  - oauthauthorizetokens
+  verbs:
+  - delete

@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  audit.yaml: "apiVersion: audit.k8s.io/v1\nkind: Policy\nrules:\n- level: None\n\
+    \  nonResourceURLs:\n  - \"/healthz*\"\n  - \"/logs\"\n  - \"/metrics\"\n  - \"\
+    /version\"\n- level: Metadata\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: audit
+  namespace: openshift-authentication

@@ -1,0 +1,50 @@
+apiVersion: v1
+data:
+  tls.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDGjCCAgKgAwIBAgIIHXc0A3OG/i4wDQYJKoZIhvcNAQELBQAwKzEpMCcGA1UE
+
+    AwwgYXJnb2NkLW9wZXJhdG9yQG9wZW5zaGlmdC1naXRvcHMwHhcNMjYwMzIwMDU0
+
+    NDEwWhcNMjcwMzIwMDU0NDEwWjArMSkwJwYDVQQDDCBhcmdvY2Qtb3BlcmF0b3JA
+
+    b3BlbnNoaWZ0LWdpdG9wczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB
+
+    AK8/CyOIPHuMxyvdGwAJDPco3nkfTu0Ws/qWXtiMOgLqbTtHCSd0O3t6liqGm8ek
+
+    H6A7eL5VetSYV+OGnqgMA4L0EZ89TYcaJdP0qX5APwbTTrfxoNGBNbN/O9z1MrZ2
+
+    CPUsNYhvWCq88/+z43QSVQNWIXP1vZwlUBFdKKspv7vZEIa+YLOtlTVtfU9/jdl6
+
+    YVo29uax4UhsZ+BbITUSqwfE8iaOewiQ6mttdlkWwOb724GxLftRNBM5MmlMBLD6
+
+    7sRBxNJrySZqMH//DYh2Ofv3mBvDbeafViiQCP3m4LWRCWwX3zXDnY+tbYSIJwHR
+
+    M6U8XEf9LuFPH18uVckw+2cCAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1Ud
+
+    EwEB/wQFMAMBAf8wHQYDVR0OBBYEFOkMu0FxFpiFS3PxOKw4qaBEmbYvMA0GCSqG
+
+    SIb3DQEBCwUAA4IBAQB3VypX28pRROsmknnMqUvzJ3qlMk76nAN3w9FlrPvhbH57
+
+    NvhIFTnlrEcKz/u7a5vRzmc/Ooadm6JEF9aQeECT4TahgSWkDEJHzfW0ZLCjFOjA
+
+    amlRVF10IesluNTjdvRuhOii+Vl4hrTcnovh3LfloXjx+te205kgb/RlGIX4gjd/
+
+    ec7JljO49PpZg/6HIIjk2mCjPXGkRC0TA/fPAF4xbzADWarnZ6glULXIY9IE9UQb
+
+    8vOa5qz9gMFDhms8yBePUGDJqUBYgWopFdez37BAY3ZL1lOGUxDGo3h9zS6MlIbc
+
+    fH32OF9RtDgd6DI16DIFHmYgnmCieDPbnt4inVXm
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: openshift-gitops
+    app.kubernetes.io/name: openshift-gitops-ca
+    app.kubernetes.io/part-of: argocd
+    operator.argoproj.io/tracked-by: argocd
+  name: openshift-gitops-ca
+  namespace: openshift-gitops

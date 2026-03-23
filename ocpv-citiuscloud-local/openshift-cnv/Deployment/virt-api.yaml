@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: compute
+    app.kubernetes.io/managed-by: virt-operator
+    app.kubernetes.io/name: virt-api
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    kubevirt.io: virt-api
+  name: virt-api
+  namespace: openshift-cnv
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      kubevirt.io: virt-api
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/virt-api-rhel9@sha256:b808df07dfe0a0d752124211d0cad49163c9081e1430b09c18988b19e6119afd
+        livenessProbe: null
+        name: virt-api
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /apis/subresources.kubevirt.io/v1/healthz
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 5m
+            memory: 500Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/virt-api/certificates
+          name: kubevirt-virt-api-certs
+          readOnly: true
+        - mountPath: /etc/virt-handler/clientcertificates
+          name: kubevirt-virt-handler-certs
+          readOnly: true
+        - mountPath: /profile-data
+          name: profile-data
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: kubevirt-apiserver
+      volumes:
+      - name: kubevirt-virt-api-certs
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: kubevirt-virt-api-certs
+      - name: kubevirt-virt-handler-certs
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: kubevirt-virt-handler-certs
+      - emptyDir: {}
+        name: profile-data

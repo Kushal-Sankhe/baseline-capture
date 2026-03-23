@@ -1,0 +1,263 @@
+apiVersion: v1
+data:
+  forceRedeploymentReason: ''
+  pod.yaml: "apiVersion: v1\nkind: Pod\nmetadata:\n  name: etcd\n  namespace: openshift-etcd\n\
+    \  labels:\n    app: etcd\n    k8s-app: etcd\n    etcd: \"true\"\n    revision:\
+    \ \"REVISION\"\nspec:\n  containers:\n  - name: etcd\n    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca32da53d055a8800be69c8dae87c62335fa16c077a92588d6858b25929de1d6\n\
+    \    imagePullPolicy: IfNotPresent\n    terminationMessagePolicy: FallbackToLogsOnError\n\
+    \    command:\n      - /bin/sh\n      - -c\n      - |\n        #!/bin/sh\n   \
+    \     set -euo pipefail\n               \n        export ETCD_NAME=${NODE_NODE_ENVVAR_NAME_ETCD_NAME}\n\
+    \        export ETCD_INITIAL_CLUSTER=\"${ETCD_NAME}=https://${NODE_NODE_ENVVAR_NAME_ETCD_URL_HOST}:2380\"\
+    \n        env | grep ETCD | grep -v NODE\n        export ETCD_NODE_PEER_URL=https://${NODE_NODE_ENVVAR_NAME_ETCD_URL_HOST}:2380\n\
+    \        export REV_JSON=\"/var/lib/etcd-backup/revision.json\"\n        export\
+    \ SNAPSHOT_FILE=\"/var/lib/etcd-backup/snapshot.db\"\n\n        # checking if\
+    \ data directory is empty, if not etcdctl restore will fail         \n       \
+    \ if [ -n \"$(ls -A \"/var/lib/etcd\")\" ]; then\n          echo \"please delete\
+    \ the contents of the /var/lib/etcd directory before restoring, running the restore\
+    \ script will do this for you\"\n          exit 1\n        fi\n        \n    \
+    \    ETCD_ETCDCTL_BIN=\"etcdctl\"\n        if [ -x \"$(command -v etcdutl)\" ];\
+    \ then\n          echo \"found etcdutl, using that instead of etcdctl for local\
+    \ operations\"\n          ETCD_ETCDCTL_BIN=\"etcdutl\"\n        fi      \n\n \
+    \       # check if we have backup file to be restored\n        # if the file exist,\
+    \ check if it has not changed size in last 5 seconds\n        if [ ! -f \"${SNAPSHOT_FILE}\"\
+    \ ]; then\n          echo \"please make a copy of the snapshot db file, then move\
+    \ that copy to ${SNAPSHOT_FILE}\"\n          exit 1\n        else\n          filesize=$(stat\
+    \ --format=%s \"${SNAPSHOT_FILE}\")\n          sleep 5\n          newfilesize=$(stat\
+    \ --format=%s \"${SNAPSHOT_FILE}\")\n          if [ \"$filesize\" != \"$newfilesize\"\
+    \ ]; then\n            echo \"file size has changed since last 5 seconds, retry\
+    \ sometime after copying is complete\"\n            exit 1\n          fi\n   \
+    \     fi\n        \n        SNAPSHOT_REV=$(etcdutl snapshot status -wjson \"$SNAPSHOT_FILE\"\
+    \ | jq -r \".revision\")\n        echo \"snapshot is at revision ${SNAPSHOT_REV}\"\
+    \n        \n        if [ -n \"$(ls -A \"${REV_JSON}\")\" ]; then\n           #\
+    \ this will bump by the amount of the last known live revision + 20% slack.\n\
+    \           # Note: the bump amount is an addition to the current revision stored\
+    \ in the snapshot.\n           # We're avoiding to do any math with SNAPSHOT_REV,\
+    \ uint64 has plenty of space to double revisions\n           # and we're assuming\
+    \ that full disaster restores are a very rare occurrence anyway.\n           BUMP_REV=$(jq\
+    \ -r \"(.maxRaftIndex*1.2|floor)\" \"${REV_JSON}\")\n           echo \"bumping\
+    \ revisions by ${BUMP_REV}\"\n        else\n           # we can't take SNAPSHOT_REV\
+    \ as an indicator here, because the snapshot might be much older\n           #\
+    \ than any currently live served revision. \n           # 1bn would be an etcd\
+    \ running at 1000 writes/s for about eleven days.\n           echo \"no revision.json\
+    \ found, assuming a 1bn revision bump\"\n           BUMP_REV=1000000000\n    \
+    \    fi\n        \n        UUID=$(uuidgen)\n        echo \"restoring to a single\
+    \ node cluster\"\n        ${ETCD_ETCDCTL_BIN} snapshot restore \"${SNAPSHOT_FILE}\"\
+    \ \\\n         --name $ETCD_NAME \\\n         --initial-cluster=$ETCD_INITIAL_CLUSTER\
+    \ \\\n         --initial-cluster-token \"openshift-etcd-${UUID}\" \\\n       \
+    \  --initial-advertise-peer-urls $ETCD_NODE_PEER_URL \\\n         --data-dir=\"\
+    /var/lib/etcd/restore-${UUID}\" \\\n         --mark-compacted \\\n         --bump-revision\
+    \ \"${BUMP_REV}\"\n\n        mv /var/lib/etcd/restore-${UUID}/* /var/lib/etcd/\n\
+    \        # copy the revision.json back in case a second restore needs to be run\
+    \ afterwards\n        if [ -n \"$(ls -A \"${REV_JSON}\")\" ]; then\n         \
+    \  cp ${REV_JSON} /var/lib/etcd/\n        fi\n\n        rmdir /var/lib/etcd/restore-${UUID}\n\
+    \        rm /var/lib/etcd-backup/snapshot.db\n\n        set -x\n        exec etcd\
+    \ \\\n          --logger=zap \\\n          --log-level=info \\\n          --initial-advertise-peer-urls=https://${NODE_NODE_ENVVAR_NAME_IP}:2380\
+    \ \\\n          --cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-NODE_NAME.crt\
+    \ \\\n          --key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-NODE_NAME.key\
+    \ \\\n          --trusted-ca-file=/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt\
+    \ \\\n          --client-cert-auth=true \\\n          --peer-cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.crt\
+    \ \\\n          --peer-key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.key\
+    \ \\\n          --peer-trusted-ca-file=/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt\
+    \ \\\n          --peer-client-cert-auth=true \\\n          --advertise-client-urls=https://${NODE_NODE_ENVVAR_NAME_IP}:2379\
+    \ \\\n          --listen-client-urls=https://0.0.0.0:2379 \\\n          --listen-peer-urls=https://0.0.0.0:2380\
+    \ \\\n          --metrics=extensive \\\n          --listen-metrics-urls=https://0.0.0.0:9978\n\
+    \    env:\n      - name: \"ALL_ETCD_ENDPOINTS\"\n        value: \"https://192.168.228.14:2379,https://192.168.228.15:2379,https://192.168.228.16:2379\"\
+    \n      - name: \"ETCDCTL_API\"\n        value: \"3\"\n      - name: \"ETCDCTL_CACERT\"\
+    \n        value: \"/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt\"\
+    \n      - name: \"ETCDCTL_CERT\"\n        value: \"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.crt\"\
+    \n      - name: \"ETCDCTL_ENDPOINTS\"\n        value: \"https://192.168.228.14:2379,https://192.168.228.15:2379,https://192.168.228.16:2379\"\
+    \n      - name: \"ETCDCTL_KEY\"\n        value: \"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.key\"\
+    \n      - name: \"ETCD_CIPHER_SUITES\"\n        value: \"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256\"\
+    \n      - name: \"ETCD_DATA_DIR\"\n        value: \"/var/lib/etcd\"\n      - name:\
+    \ \"ETCD_ELECTION_TIMEOUT\"\n        value: \"1000\"\n      - name: \"ETCD_ENABLE_PPROF\"\
+    \n        value: \"true\"\n      - name: \"ETCD_EXPERIMENTAL_MAX_LEARNERS\"\n\
+    \        value: \"3\"\n      - name: \"ETCD_EXPERIMENTAL_WARNING_APPLY_DURATION\"\
+    \n        value: \"200ms\"\n      - name: \"ETCD_EXPERIMENTAL_WATCH_PROGRESS_NOTIFY_INTERVAL\"\
+    \n        value: \"5s\"\n      - name: \"ETCD_HEARTBEAT_INTERVAL\"\n        value:\
+    \ \"100\"\n      - name: \"ETCD_IMAGE\"\n        value: \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca32da53d055a8800be69c8dae87c62335fa16c077a92588d6858b25929de1d6\"\
+    \n      - name: \"ETCD_INITIAL_CLUSTER_STATE\"\n        value: \"existing\"\n\
+    \      - name: \"ETCD_QUOTA_BACKEND_BYTES\"\n        value: \"8589934592\"\n \
+    \     - name: \"ETCD_SOCKET_REUSE_ADDRESS\"\n        value: \"true\"\n      -\
+    \ name: \"ETCD_TLS_MIN_VERSION\"\n        value: \"TLS1.2\"\n      - name: \"\
+    NODE_masterworker1_ocpv_citiuscloud_local_ETCD_NAME\"\n        value: \"masterworker1.ocpv.citiuscloud.local\"\
+    \n      - name: \"NODE_masterworker1_ocpv_citiuscloud_local_ETCD_URL_HOST\"\n\
+    \        value: \"192.168.228.14\"\n      - name: \"NODE_masterworker1_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.14\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_ETCD_NAME\"\
+    \n        value: \"masterworker2.ocpv.citiuscloud.local\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_ETCD_URL_HOST\"\
+    \n        value: \"192.168.228.15\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.15\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_ETCD_NAME\"\
+    \n        value: \"masterworker3.ocpv.citiuscloud.local\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_ETCD_URL_HOST\"\
+    \n        value: \"192.168.228.16\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.16\"\n      - name: \"ETCD_STATIC_POD_REV\"\n \
+    \       value: \"REVISION\"\n    resources:\n      requests:\n        memory:\
+    \ 600Mi\n        cpu: 300m\n    readinessProbe:\n      tcpSocket:\n        port:\
+    \ 2380\n      failureThreshold: 3\n      initialDelaySeconds: 3\n      periodSeconds:\
+    \ 5\n      successThreshold: 1\n      timeoutSeconds: 5\n    securityContext:\n\
+    \      privileged: true\n    volumeMounts:\n      - mountPath: /etc/kubernetes/manifests\n\
+    \        name: static-pod-dir\n      - mountPath: /etc/kubernetes/static-pod-certs\n\
+    \        name: cert-dir\n      - mountPath: /var/lib/etcd/\n        name: data-dir\n\
+    \      - mountPath: /var/lib/etcd-backup/\n        name: backup-dir\n  - name:\
+    \ etcd-readyz\n    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e0705eaa19aee07916791a61f7e1a5e38da2e3a28a64cd6aa8e2e9dcd06333a9\n\
+    \    imagePullPolicy: IfNotPresent\n    terminationMessagePolicy: FallbackToLogsOnError\n\
+    \    command:\n      - /bin/sh\n      - -c\n      - |\n        #!/bin/sh\n   \
+    \     set -euo pipefail\n        \n        exec nice -n -18 cluster-etcd-operator\
+    \ readyz \\\n          --target=https://localhost:2379 \\\n          --listen-port=9980\
+    \ \\\n          --serving-cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-NODE_NAME.crt\
+    \ \\\n          --serving-key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-NODE_NAME.key\
+    \ \\\n          --client-cert-file=$(ETCDCTL_CERT) \\\n          --client-key-file=$(ETCDCTL_KEY)\
+    \ \\\n          --client-cacert-file=$(ETCDCTL_CACERT) \\\n          --listen-cipher-suites=$(ETCD_CIPHER_SUITES)\n\
+    \    securityContext:\n      privileged: true\n    ports:\n      - containerPort:\
+    \ 9980\n        name: readyz\n        protocol: TCP\n    resources:\n      requests:\n\
+    \        memory: 50Mi\n        cpu: 10m\n    env:\n      - name: \"ALL_ETCD_ENDPOINTS\"\
+    \n        value: \"https://192.168.228.14:2379,https://192.168.228.15:2379,https://192.168.228.16:2379\"\
+    \n      - name: \"ETCDCTL_API\"\n        value: \"3\"\n      - name: \"ETCDCTL_CACERT\"\
+    \n        value: \"/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt\"\
+    \n      - name: \"ETCDCTL_CERT\"\n        value: \"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.crt\"\
+    \n      - name: \"ETCDCTL_ENDPOINTS\"\n        value: \"https://192.168.228.14:2379,https://192.168.228.15:2379,https://192.168.228.16:2379\"\
+    \n      - name: \"ETCDCTL_KEY\"\n        value: \"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.key\"\
+    \n      - name: \"ETCD_CIPHER_SUITES\"\n        value: \"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256\"\
+    \n      - name: \"ETCD_DATA_DIR\"\n        value: \"/var/lib/etcd\"\n      - name:\
+    \ \"ETCD_ELECTION_TIMEOUT\"\n        value: \"1000\"\n      - name: \"ETCD_ENABLE_PPROF\"\
+    \n        value: \"true\"\n      - name: \"ETCD_EXPERIMENTAL_MAX_LEARNERS\"\n\
+    \        value: \"3\"\n      - name: \"ETCD_EXPERIMENTAL_WARNING_APPLY_DURATION\"\
+    \n        value: \"200ms\"\n      - name: \"ETCD_EXPERIMENTAL_WATCH_PROGRESS_NOTIFY_INTERVAL\"\
+    \n        value: \"5s\"\n      - name: \"ETCD_HEARTBEAT_INTERVAL\"\n        value:\
+    \ \"100\"\n      - name: \"ETCD_IMAGE\"\n        value: \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca32da53d055a8800be69c8dae87c62335fa16c077a92588d6858b25929de1d6\"\
+    \n      - name: \"ETCD_INITIAL_CLUSTER_STATE\"\n        value: \"existing\"\n\
+    \      - name: \"ETCD_QUOTA_BACKEND_BYTES\"\n        value: \"8589934592\"\n \
+    \     - name: \"ETCD_SOCKET_REUSE_ADDRESS\"\n        value: \"true\"\n      -\
+    \ name: \"ETCD_TLS_MIN_VERSION\"\n        value: \"TLS1.2\"\n      - name: \"\
+    NODE_masterworker1_ocpv_citiuscloud_local_ETCD_NAME\"\n        value: \"masterworker1.ocpv.citiuscloud.local\"\
+    \n      - name: \"NODE_masterworker1_ocpv_citiuscloud_local_ETCD_URL_HOST\"\n\
+    \        value: \"192.168.228.14\"\n      - name: \"NODE_masterworker1_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.14\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_ETCD_NAME\"\
+    \n        value: \"masterworker2.ocpv.citiuscloud.local\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_ETCD_URL_HOST\"\
+    \n        value: \"192.168.228.15\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.15\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_ETCD_NAME\"\
+    \n        value: \"masterworker3.ocpv.citiuscloud.local\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_ETCD_URL_HOST\"\
+    \n        value: \"192.168.228.16\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.16\"\n    volumeMounts:\n    - mountPath: /etc/kubernetes/static-pod-certs\n\
+    \      name: cert-dir\n  hostNetwork: true\n  priorityClassName: system-node-critical\n\
+    \  tolerations:\n  - operator: \"Exists\"\n  volumes:\n    - hostPath:\n     \
+    \   path: /etc/kubernetes/manifests\n      name: static-pod-dir\n    - hostPath:\n\
+    \        path: /etc/kubernetes/static-pod-resources/etcd-certs\n      name: cert-dir\n\
+    \    - hostPath:\n        path: /var/lib/etcd\n        type: \"\"\n      name:\
+    \ data-dir\n    - hostPath:\n        path: /var/lib/etcd-backup\n        type:\
+    \ \"\"\n      name: backup-dir\n"
+  quorum-restore-pod.yaml: "apiVersion: v1\nkind: Pod\nmetadata:\n  name: etcd\n \
+    \ namespace: openshift-etcd\n  labels:\n    app: etcd\n    k8s-app: etcd\n   \
+    \ etcd: \"true\"\n    revision: \"REVISION\"\nspec:\n  containers:\n  - name:\
+    \ etcd\n    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca32da53d055a8800be69c8dae87c62335fa16c077a92588d6858b25929de1d6\n\
+    \    imagePullPolicy: IfNotPresent\n    terminationMessagePolicy: FallbackToLogsOnError\n\
+    \    command:\n      - /bin/sh\n      - -c\n      - |\n        #!/bin/sh\n   \
+    \     set -euo pipefail\n        \n        export REV_JSON=\"/var/lib/etcd/revision.json\"\
+    \n        \n        if [ -n \"$(ls -A \"${REV_JSON}\")\" ]; then\n           #\
+    \ this will bump by the amount of 20% of the last known live revision.       \
+    \    \n           BUMP_REV=$(jq -r \"(.maxRaftIndex*0.2|floor)\" \"${REV_JSON}\"\
+    )\n           echo \"bumping revisions by ${BUMP_REV}\"\n        else\n      \
+    \     # 1bn would be an etcd running at 1000 writes/s for about eleven days.\n\
+    \           echo \"no revision.json found, assuming a 1bn revision bump\"\n  \
+    \         BUMP_REV=1000000000\n        fi\n        \n        set -x\n        exec\
+    \ etcd \\\n          --logger=zap \\\n          --log-level=info \\\n        \
+    \  --force-new-cluster \\\n          --force-new-cluster-bump-amount=\"${BUMP_REV}\"\
+    \ \\\n          --name=\"${NODE_NODE_ENVVAR_NAME_ETCD_NAME}\" \\\n          --initial-cluster=\"\
+    ${NODE_NODE_ENVVAR_NAME_ETCD_NAME}=https://${NODE_NODE_ENVVAR_NAME_ETCD_URL_HOST}:2380\"\
+    \ \\\n          --initial-advertise-peer-urls=https://${NODE_NODE_ENVVAR_NAME_IP}:2380\
+    \ \\\n          --cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-NODE_NAME.crt\
+    \ \\\n          --key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-NODE_NAME.key\
+    \ \\\n          --trusted-ca-file=/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt\
+    \ \\\n          --client-cert-auth=true \\\n          --peer-cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.crt\
+    \ \\\n          --peer-key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.key\
+    \ \\\n          --peer-trusted-ca-file=/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt\
+    \ \\\n          --peer-client-cert-auth=true \\\n          --advertise-client-urls=https://${NODE_NODE_ENVVAR_NAME_IP}:2379\
+    \ \\\n          --listen-client-urls=https://0.0.0.0:2379 \\\n          --listen-peer-urls=https://0.0.0.0:2380\
+    \ \\\n          --metrics=extensive \\\n          --listen-metrics-urls=https://0.0.0.0:9978\n\
+    \    env:\n      - name: \"ALL_ETCD_ENDPOINTS\"\n        value: \"https://192.168.228.14:2379,https://192.168.228.15:2379,https://192.168.228.16:2379\"\
+    \n      - name: \"ETCDCTL_API\"\n        value: \"3\"\n      - name: \"ETCDCTL_CACERT\"\
+    \n        value: \"/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt\"\
+    \n      - name: \"ETCDCTL_CERT\"\n        value: \"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.crt\"\
+    \n      - name: \"ETCDCTL_ENDPOINTS\"\n        value: \"https://192.168.228.14:2379,https://192.168.228.15:2379,https://192.168.228.16:2379\"\
+    \n      - name: \"ETCDCTL_KEY\"\n        value: \"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.key\"\
+    \n      - name: \"ETCD_CIPHER_SUITES\"\n        value: \"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256\"\
+    \n      - name: \"ETCD_DATA_DIR\"\n        value: \"/var/lib/etcd\"\n      - name:\
+    \ \"ETCD_ELECTION_TIMEOUT\"\n        value: \"1000\"\n      - name: \"ETCD_ENABLE_PPROF\"\
+    \n        value: \"true\"\n      - name: \"ETCD_EXPERIMENTAL_MAX_LEARNERS\"\n\
+    \        value: \"3\"\n      - name: \"ETCD_EXPERIMENTAL_WARNING_APPLY_DURATION\"\
+    \n        value: \"200ms\"\n      - name: \"ETCD_EXPERIMENTAL_WATCH_PROGRESS_NOTIFY_INTERVAL\"\
+    \n        value: \"5s\"\n      - name: \"ETCD_HEARTBEAT_INTERVAL\"\n        value:\
+    \ \"100\"\n      - name: \"ETCD_IMAGE\"\n        value: \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca32da53d055a8800be69c8dae87c62335fa16c077a92588d6858b25929de1d6\"\
+    \n      - name: \"ETCD_INITIAL_CLUSTER_STATE\"\n        value: \"existing\"\n\
+    \      - name: \"ETCD_QUOTA_BACKEND_BYTES\"\n        value: \"8589934592\"\n \
+    \     - name: \"ETCD_SOCKET_REUSE_ADDRESS\"\n        value: \"true\"\n      -\
+    \ name: \"ETCD_TLS_MIN_VERSION\"\n        value: \"TLS1.2\"\n      - name: \"\
+    NODE_masterworker1_ocpv_citiuscloud_local_ETCD_NAME\"\n        value: \"masterworker1.ocpv.citiuscloud.local\"\
+    \n      - name: \"NODE_masterworker1_ocpv_citiuscloud_local_ETCD_URL_HOST\"\n\
+    \        value: \"192.168.228.14\"\n      - name: \"NODE_masterworker1_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.14\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_ETCD_NAME\"\
+    \n        value: \"masterworker2.ocpv.citiuscloud.local\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_ETCD_URL_HOST\"\
+    \n        value: \"192.168.228.15\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.15\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_ETCD_NAME\"\
+    \n        value: \"masterworker3.ocpv.citiuscloud.local\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_ETCD_URL_HOST\"\
+    \n        value: \"192.168.228.16\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.16\"\n      - name: \"ETCD_STATIC_POD_REV\"\n \
+    \       value: \"REVISION\"\n    resources:\n      requests:\n        memory:\
+    \ 600Mi\n        cpu: 300m\n    readinessProbe:\n      tcpSocket:\n        port:\
+    \ 2380\n      failureThreshold: 3\n      initialDelaySeconds: 3\n      periodSeconds:\
+    \ 5\n      successThreshold: 1\n      timeoutSeconds: 5\n    securityContext:\n\
+    \      privileged: true\n    volumeMounts:\n      - mountPath: /etc/kubernetes/manifests\n\
+    \        name: static-pod-dir\n      - mountPath: /etc/kubernetes/static-pod-certs\n\
+    \        name: cert-dir\n      - mountPath: /var/lib/etcd/\n        name: data-dir\n\
+    \      - mountPath: /var/lib/etcd-backup/\n        name: backup-dir\n  - name:\
+    \ etcd-readyz\n    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e0705eaa19aee07916791a61f7e1a5e38da2e3a28a64cd6aa8e2e9dcd06333a9\n\
+    \    imagePullPolicy: IfNotPresent\n    terminationMessagePolicy: FallbackToLogsOnError\n\
+    \    command:\n      - /bin/sh\n      - -c\n      - |\n        #!/bin/sh\n   \
+    \     set -euo pipefail\n        \n        exec nice -n -18 cluster-etcd-operator\
+    \ readyz \\\n          --target=https://localhost:2379 \\\n          --listen-port=9980\
+    \ \\\n          --serving-cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-NODE_NAME.crt\
+    \ \\\n          --serving-key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-NODE_NAME.key\
+    \ \\\n          --client-cert-file=$(ETCDCTL_CERT) \\\n          --client-key-file=$(ETCDCTL_KEY)\
+    \ \\\n          --client-cacert-file=$(ETCDCTL_CACERT) \\\n          --listen-cipher-suites=$(ETCD_CIPHER_SUITES)\n\
+    \    securityContext:\n      privileged: true\n    ports:\n      - containerPort:\
+    \ 9980\n        name: readyz\n        protocol: TCP\n    resources:\n      requests:\n\
+    \        memory: 50Mi\n        cpu: 10m\n    env:\n      - name: \"ALL_ETCD_ENDPOINTS\"\
+    \n        value: \"https://192.168.228.14:2379,https://192.168.228.15:2379,https://192.168.228.16:2379\"\
+    \n      - name: \"ETCDCTL_API\"\n        value: \"3\"\n      - name: \"ETCDCTL_CACERT\"\
+    \n        value: \"/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt\"\
+    \n      - name: \"ETCDCTL_CERT\"\n        value: \"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.crt\"\
+    \n      - name: \"ETCDCTL_ENDPOINTS\"\n        value: \"https://192.168.228.14:2379,https://192.168.228.15:2379,https://192.168.228.16:2379\"\
+    \n      - name: \"ETCDCTL_KEY\"\n        value: \"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-NODE_NAME.key\"\
+    \n      - name: \"ETCD_CIPHER_SUITES\"\n        value: \"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256\"\
+    \n      - name: \"ETCD_DATA_DIR\"\n        value: \"/var/lib/etcd\"\n      - name:\
+    \ \"ETCD_ELECTION_TIMEOUT\"\n        value: \"1000\"\n      - name: \"ETCD_ENABLE_PPROF\"\
+    \n        value: \"true\"\n      - name: \"ETCD_EXPERIMENTAL_MAX_LEARNERS\"\n\
+    \        value: \"3\"\n      - name: \"ETCD_EXPERIMENTAL_WARNING_APPLY_DURATION\"\
+    \n        value: \"200ms\"\n      - name: \"ETCD_EXPERIMENTAL_WATCH_PROGRESS_NOTIFY_INTERVAL\"\
+    \n        value: \"5s\"\n      - name: \"ETCD_HEARTBEAT_INTERVAL\"\n        value:\
+    \ \"100\"\n      - name: \"ETCD_IMAGE\"\n        value: \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca32da53d055a8800be69c8dae87c62335fa16c077a92588d6858b25929de1d6\"\
+    \n      - name: \"ETCD_INITIAL_CLUSTER_STATE\"\n        value: \"existing\"\n\
+    \      - name: \"ETCD_QUOTA_BACKEND_BYTES\"\n        value: \"8589934592\"\n \
+    \     - name: \"ETCD_SOCKET_REUSE_ADDRESS\"\n        value: \"true\"\n      -\
+    \ name: \"ETCD_TLS_MIN_VERSION\"\n        value: \"TLS1.2\"\n      - name: \"\
+    NODE_masterworker1_ocpv_citiuscloud_local_ETCD_NAME\"\n        value: \"masterworker1.ocpv.citiuscloud.local\"\
+    \n      - name: \"NODE_masterworker1_ocpv_citiuscloud_local_ETCD_URL_HOST\"\n\
+    \        value: \"192.168.228.14\"\n      - name: \"NODE_masterworker1_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.14\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_ETCD_NAME\"\
+    \n        value: \"masterworker2.ocpv.citiuscloud.local\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_ETCD_URL_HOST\"\
+    \n        value: \"192.168.228.15\"\n      - name: \"NODE_masterworker2_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.15\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_ETCD_NAME\"\
+    \n        value: \"masterworker3.ocpv.citiuscloud.local\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_ETCD_URL_HOST\"\
+    \n        value: \"192.168.228.16\"\n      - name: \"NODE_masterworker3_ocpv_citiuscloud_local_IP\"\
+    \n        value: \"192.168.228.16\"\n    volumeMounts:\n    - mountPath: /etc/kubernetes/static-pod-certs\n\
+    \      name: cert-dir\n  hostNetwork: true\n  priorityClassName: system-node-critical\n\
+    \  tolerations:\n  - operator: \"Exists\"\n  volumes:\n    - hostPath:\n     \
+    \   path: /etc/kubernetes/manifests\n      name: static-pod-dir\n    - hostPath:\n\
+    \        path: /etc/kubernetes/static-pod-resources/etcd-certs\n      name: cert-dir\n\
+    \    - hostPath:\n        path: /var/lib/etcd\n        type: \"\"\n      name:\
+    \ data-dir\n    - hostPath:\n        path: /var/lib/etcd-backup\n        type:\
+    \ \"\"\n      name: backup-dir\n"
+  version: 4.19.0-202508260738.p2.g1d890f9.assembly.stream.el9-1d890f9
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: restore-etcd-pod
+  namespace: openshift-etcd

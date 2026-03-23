@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: db
+  name: db
+  namespace: voting-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: postgres
+        envFrom: []
+        image: postgres:15-alpine
+        livenessProbe: null
+        name: postgres
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsUser: 1001240000
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: db-data
+      initContainers: []
+      securityContext:
+        fsGroup: 1001240000
+      serviceAccountName: default
+      volumes:
+      - emptyDir: {}
+        name: db-data

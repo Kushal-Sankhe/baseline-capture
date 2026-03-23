@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-345775c37f11b6ca-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: cephnfses.ceph.rook.io-v1-edit
+rules:
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephnfses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

@@ -1,0 +1,14 @@
+apiVersion: v1
+data:
+  SONAR_JDBC_URL: jdbc:postgresql://sonarqube-postgresql:5432/sonarDB
+  SONAR_JDBC_USERNAME: sonarUser
+kind: ConfigMap
+metadata:
+  labels:
+    app: sonarqube
+    app.kubernetes.io/managed-by: Helm
+    chart: sonarqube-2025.6.0
+    heritage: Helm
+    release: sonarqube
+  name: sonarqube-sonarqube-jdbc-config
+  namespace: sonarqube

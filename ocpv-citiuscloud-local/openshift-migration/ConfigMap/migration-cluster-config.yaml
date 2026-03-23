@@ -1,0 +1,16 @@
+apiVersion: v1
+data:
+  CLUSTER_SUBDOMAIN: ''
+  OPERATOR_VERSION: 1.8.14
+  REGISTRY_IMAGE: registry.redhat.io/rhmtc/openshift-migration-registry-rhel8@sha256:e2366f65b5630089146bdeff0c6cf19a8772be25caa38db17f60d8d66cb312da
+  RSYNC_PRIVILEGED: 'False'
+  RSYNC_SUPER_PRIVILEGED: 'False'
+  RSYNC_TRANSFER_IMAGE: registry.redhat.io/rhmtc/openshift-migration-rsync-transfer-rhel8@sha256:0da1b65ec7a7b90a7bed2755a4fb2be25224e13dc8d396c88558ef810b186c9f
+  STAGE_IMAGE: registry.redhat.io/rhmtc/openshift-migration-rsync-transfer-rhel8@sha256:0da1b65ec7a7b90a7bed2755a4fb2be25224e13dc8d396c88558ef810b186c9f
+kind: ConfigMap
+metadata:
+  labels:
+    control-plane: controller-manager
+    controller-tools.k8s.io: '1.0'
+  name: migration-cluster-config
+  namespace: openshift-migration

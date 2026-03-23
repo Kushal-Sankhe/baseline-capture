@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: phpmyadmin
+  namespace: osticket-uat
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: phpmyadmin
+  template:
+    spec:
+      containers:
+      - env:
+        - name: PMA_HOST
+          value: mysql-stateful
+        - name: PMA_PORT
+          value: '3306'
+        envFrom: []
+        image: docker.io/phpmyadmin/phpmyadmin:latest
+        livenessProbe: null
+        name: phpmyadmin
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

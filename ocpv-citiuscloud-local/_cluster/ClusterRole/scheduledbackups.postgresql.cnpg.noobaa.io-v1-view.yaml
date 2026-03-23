@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-749c8195a27aeb23-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: scheduledbackups.postgresql.cnpg.noobaa.io-v1-view
+rules:
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - scheduledbackups
+  verbs:
+  - get
+  - list
+  - watch

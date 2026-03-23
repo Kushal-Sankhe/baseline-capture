@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: kubevirt-hyperconverged
+    app.kubernetes.io/component: compute
+    app.kubernetes.io/managed-by: hco-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+  name: hyperconverged-cluster-cli-download
+  namespace: openshift-cnv
+spec:
+  ports:
+  - name: '8080'
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    name: hyperconverged-cluster-cli-download
+  type: ClusterIP

@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-c37811b91c80633c-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: encryptionkeyrotationcronjobs.csiaddons.openshift.io-v1alpha1-edit
+rules:
+- apiGroups:
+  - csiaddons.openshift.io
+  resources:
+  - encryptionkeyrotationcronjobs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

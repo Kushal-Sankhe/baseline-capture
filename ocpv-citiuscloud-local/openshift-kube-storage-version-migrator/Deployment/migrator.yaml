@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: migrator
+  name: migrator
+  namespace: openshift-kube-storage-version-migrator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: migrator
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:667057be246277879dd19c6cbebc51eb7c9e2107753078d0f1f96b5e54a80285
+        livenessProbe: null
+        name: migrator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 200Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 1001
+        startupProbe: null
+        volumeMounts: []
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:667057be246277879dd19c6cbebc51eb7c9e2107753078d0f1f96b5e54a80285
+        livenessProbe: null
+        name: graceful-termination
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 1Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 1001
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: kube-storage-version-migrator-sa
+      volumes: []

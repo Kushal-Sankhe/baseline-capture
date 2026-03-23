@@ -1,0 +1,18 @@
+apiVersion: v1
+data:
+  policy.yaml: "apiVersion: audit.k8s.io/v1\nkind: Policy\nmetadata:\n  creationTimestamp:\
+    \ null\n  name: policy\nomitManagedFields: true\nomitStages:\n- RequestReceived\n\
+    rules:\n- level: None\n  nonResourceURLs:\n  - /api*\n  - /version\n  - /healthz\n\
+    \  - /readyz\n  - /livez\n  userGroups:\n  - system:authenticated\n  - system:unauthenticated\n\
+    - level: None\n  namespaces:\n  - \"\"\n  resources:\n  - group: apiserver.openshift.io\n\
+    \    resources:\n    - apirequestcounts\n    - apirequestcounts/*\n  users:\n\
+    \  - system:apiserver\n- level: RequestResponse\n  resources:\n  - group: user.openshift.io\n\
+    \    resources:\n    - identities\n  - group: oauth.openshift.io\n    resources:\n\
+    \    - oauthaccesstokens\n    - oauthauthorizetokens\n  verbs:\n  - create\n \
+    \ - update\n  - patch\n  - delete\n- level: Metadata\n  omitStages:\n  - RequestReceived\n"
+kind: ConfigMap
+metadata:
+  labels:
+    operator.openshift.io/controller-instance-name: kube-apiserver-RevisionController
+  name: kube-apiserver-audit-policies-39
+  namespace: openshift-kube-apiserver

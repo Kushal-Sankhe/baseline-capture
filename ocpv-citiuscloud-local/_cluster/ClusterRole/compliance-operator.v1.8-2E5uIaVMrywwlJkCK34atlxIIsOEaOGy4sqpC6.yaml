@@ -1,0 +1,32 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: compliance-operator.v1.8.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-compliance
+    olm.permissions.hash: 1R8851kxwJwd4tNCAERCLfAAdC2ChDraM53Pg4
+    operators.coreos.com/compliance-operator.openshift-compliance: ''
+  name: compliance-operator.v1.8-2E5uIaVMrywwlJkCK34atlxIIsOEaOGy4sqpC6
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - create
+- apiGroups:
+  - compliance.openshift.io
+  resources:
+  - compliancescans
+  verbs:
+  - get
+- apiGroups:
+  - ''
+  resources:
+  - namespaces
+  verbs:
+  - get
+  - list
+  - watch

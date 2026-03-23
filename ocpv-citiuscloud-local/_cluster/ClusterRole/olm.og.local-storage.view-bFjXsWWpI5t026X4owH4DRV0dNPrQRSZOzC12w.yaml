@@ -1,0 +1,74 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: local-storage
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-local-storage
+  name: olm.og.local-storage.view-bFjXsWWpI5t026X4owH4DRV0dNPrQRSZOzC12w
+rules:
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - localvolumes.local.storage.openshift.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumes
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - localvolumediscoveryresults.local.storage.openshift.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumediscoveryresults
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - localvolumediscoveries.local.storage.openshift.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumediscoveries
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - localvolumesets.local.storage.openshift.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - local.storage.openshift.io
+  resources:
+  - localvolumesets
+  verbs:
+  - get
+  - list
+  - watch

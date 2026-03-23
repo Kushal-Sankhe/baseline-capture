@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-6681b1573d95d25-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: ssps.ssp.kubevirt.io-v1beta3-admin
+rules:
+- apiGroups:
+  - ssp.kubevirt.io
+  resources:
+  - ssps
+  verbs:
+  - '*'

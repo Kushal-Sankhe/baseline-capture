@@ -1,0 +1,49 @@
+apiVersion: v1
+data:
+  ca-bundle.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDTzCCAjegAwIBAgIIN1skwgoo22owDQYJKoZIhvcNAQELBQAwNTEzMDEGA1UE
+
+    Awwqb3BlbnNoaWZ0LW92bi1rdWJlcm5ldGVzX292bi1jYUAxNzU3NTcwNDQ4MB4X
+
+    DTI1MDkxMTA2MDA0N1oXDTM1MDkwOTA2MDA0OFowNTEzMDEGA1UEAwwqb3BlbnNo
+
+    aWZ0LW92bi1rdWJlcm5ldGVzX292bi1jYUAxNzU3NTcwNDQ4MIIBIjANBgkqhkiG
+
+    9w0BAQEFAAOCAQ8AMIIBCgKCAQEArCBnFwv1mrlZQnXgJF8dD4SSlPTgZr5ALsgW
+
+    vS/Nw7zr60xcN14Ec8the4jJEuxOKGWqCJDzqWr4smpqp4p6D/MR2TStlnEpL/zs
+
+    9kix0BVZ4f2Ecql3RL8+bGc0hn5yyh/G+UUFGoqWYWIOeNtw9zOlcacV9rjxuwIQ
+
+    Is8Qs43WkJCCFTeLdoZ1CXk81SBeaGLG5poMn0VuzHKsXXj2ka4/I7xXYtHESn+s
+
+    Kwr4eGveuCRsUts8O33IHTGe4UKNPxV7s6CRHPYLu8CKMKSJ9WySQymN5CIokjDT
+
+    CBTarDWs/A4NMhWRn9gr7pybdmktzGvBeiEDF5MRnLtG0EP8eQIDAQABo2MwYTAO
+
+    BgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQU3V+FH+Ar
+
+    jQAiCbv3QT39fVNYxGswHwYDVR0jBBgwFoAU3V+FH+ArjQAiCbv3QT39fVNYxGsw
+
+    DQYJKoZIhvcNAQELBQADggEBAHmcIV3JfNhMExx1yApM9m8dl773l1ZO3Ld2AER7
+
+    xp6rhlaCE7GMvVjymmG6O3YyWTyy89rs6uLuuoYxnGu2ry6o/cQrFr86+Rczu2bb
+
+    HFh0w7XxXUF5JHbHkzkwr0tQWSQF9YORJYvRVSbzzq8dK1wODR4SzDmQvynRGHXR
+
+    n3M7FlJXHmK9aysDg12f6G1qWicFimTkb0J92WnarMAn2fFJHGHDafhaV5wa2833
+
+    WAvdCYjBcYWrbuvtLP4vMIrZWadGoH8Bl7A6bQvP2VyavyVXAohPMUv/6hLAYS8P
+
+    SK2PnDA1TbVaevj+/7gQtNg2j8Igk651fH1r8hJeSQuL98Q=
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    auth.openshift.io/managed-certificate-type: ca-bundle
+  name: ovn-ca
+  namespace: openshift-ovn-kubernetes

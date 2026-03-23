@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-7965a5412d8e719a-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: servicebgpstatuses.metallb.io-v1beta1-edit
+rules:
+- apiGroups:
+  - metallb.io
+  resources:
+  - servicebgpstatuses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/name: prometheus-operator
+    app.kubernetes.io/part-of: observability-operator
+    app.kubernetes.io/version: 0.89.0-rhobs1
+    olm.deployment-spec-hash: cdmbzrYARUcFWYSaoWjda7mwIBLXxYSIMyLFL4
+    olm.managed: 'true'
+    olm.owner: cluster-observability-operator.v1.4.0
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cluster-observability-operator
+    operators.coreos.com/cluster-observability-operator.openshift-cluster-observability: ''
+  name: obo-prometheus-operator
+  namespace: openshift-cluster-observability-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/name: prometheus-operator
+      app.kubernetes.io/part-of: observability-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: GOGC
+          value: '30'
+        - name: RELATED_IMAGE_PROMETHEUS_CONFIG_RELOADER
+          value: registry.redhat.io/cluster-observability-operator/obo-prometheus-operator-prometheus-config-reloader-rhel9@sha256:e4412f5688c9725f36d2f566f624d82a1a2a5b957686245fd2defcc39604bdc2
+        - name: OPERATOR_CONDITION_NAME
+          value: cluster-observability-operator.v1.4.0
+        envFrom: []
+        image: registry.redhat.io/cluster-observability-operator/obo-prometheus-rhel9-operator@sha256:161082f81c8c77471a421b3b4bcb8a47ca64aa08a5dd1abf27e7f2f964b35a2a
+        livenessProbe: null
+        name: prometheus-operator
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 100m
+            memory: 500Mi
+          requests:
+            cpu: 5m
+            memory: 150Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+      serviceAccountName: obo-prometheus-operator
+      volumes: []

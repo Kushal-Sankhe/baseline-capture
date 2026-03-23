@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    k8s-app: controller
+  name: machine-api-controllers
+  namespace: openshift-machine-api
+spec:
+  ports:
+  - name: machine-mtrc
+    port: 8441
+    protocol: TCP
+    targetPort: machine-mtrc
+  - name: machineset-mtrc
+    port: 8442
+    protocol: TCP
+    targetPort: machineset-mtrc
+  - name: mhc-mtrc
+    port: 8444
+    protocol: TCP
+    targetPort: mhc-mtrc
+  selector:
+    k8s-app: controller
+  type: ClusterIP

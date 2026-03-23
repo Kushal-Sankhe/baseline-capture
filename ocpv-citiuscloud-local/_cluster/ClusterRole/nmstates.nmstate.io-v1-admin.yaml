@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-f2f47dbbaa527c86-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: nmstates.nmstate.io-v1-admin
+rules:
+- apiGroups:
+  - nmstate.io
+  resources:
+  - nmstates
+  verbs:
+  - '*'

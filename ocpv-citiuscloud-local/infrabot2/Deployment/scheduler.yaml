@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: scheduler
+  name: scheduler
+  namespace: infrabot2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scheduler
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: citiusdockerpro/scheduler:2.1.12
+        livenessProbe: null
+        name: scheduler
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: vm-reader
+      volumes: []

@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    control-plane: catalogd-controller-manager
+  name: catalogd-controller-manager
+  namespace: openshift-catalogd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: catalogd-controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: SSL_CERT_DIR
+          value: /var/ca-certs
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a2faa145e9f12848e017cefc7fc348d7b24b0b316e6df0b1f124d4dea5941c50
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 100m
+            memory: 200Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/cache/
+          name: cache
+        - mountPath: /var/certs
+          name: catalogserver-certs
+        - mountPath: /var/ca-certs
+          name: ca-certs
+          readOnly: true
+        - mountPath: /etc/containers
+          name: etc-containers
+          readOnly: true
+        - mountPath: /etc/docker
+          name: etc-docker
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seLinuxOptions:
+          type: spc_t
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: catalogd-controller-manager
+      volumes:
+      - emptyDir: {}
+        name: cache
+      - name: catalogserver-certs
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          optional: false
+          secretName: catalogserver-cert
+      - name: ca-certs
+        projected:
+          defaultMode: 420
+          sources:
+          - configMap:
+              items:
+              - key: ca-bundle.crt
+                path: ca-bundle.crt
+              name: catalogd-trusted-ca-bundle
+              optional: false
+          - configMap:
+              items:
+              - key: service-ca.crt
+                path: service-ca.crt
+              name: openshift-service-ca.crt
+              optional: false
+      - hostPath:
+          path: /etc/containers
+          type: Directory
+        name: etc-containers
+      - hostPath:
+          path: /etc/docker
+          type: Directory
+        name: etc-docker

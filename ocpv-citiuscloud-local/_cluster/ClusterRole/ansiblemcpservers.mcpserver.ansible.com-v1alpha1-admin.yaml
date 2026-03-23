@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-5f3511d0df21f70a-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: ansiblemcpservers.mcpserver.ansible.com-v1alpha1-admin
+rules:
+- apiGroups:
+  - mcpserver.ansible.com
+  resources:
+  - ansiblemcpservers
+  verbs:
+  - '*'

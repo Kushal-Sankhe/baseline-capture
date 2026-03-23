@@ -1,0 +1,17 @@
+apiVersion: v1
+data:
+  nodeLabelsForPV: '- kubernetes.io/hostname
+
+    '
+  storageClassMap: "localblock-sc:\n  accessMode: \"\"\n  blockCleanerCommand: null\n\
+    \  fsType: \"\"\n  hostDir: /mnt/local-storage/localblock-sc\n  mountDir: /mnt/local-storage/localblock-sc\n\
+    \  namePattern: \"\"\n  selector: null\n  volumeMode: Block\n"
+  useAlphaAPI: 'false
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    app: local-provisioner
+  name: local-provisioner
+  namespace: openshift-local-storage

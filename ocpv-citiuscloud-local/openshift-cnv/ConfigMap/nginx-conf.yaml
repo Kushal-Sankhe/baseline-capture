@@ -1,0 +1,26 @@
+apiVersion: v1
+data:
+  nginx.conf: "error_log /dev/stdout info;\nevents {}\nhttp {\n\taccess_log      \
+    \   /dev/stdout;\n\tinclude            /etc/nginx/mime.types;\n\tdefault_type\
+    \       application/octet-stream;\n\tkeepalive_timeout  65;\n\tadd_header X-Content-Type-Options\
+    \ nosniff;\n\t\tserver {\n\t\t\tlisten              9443 ssl;\n\t\t\tlisten  \
+    \            [::]:9443 ssl;\n\t\t\tssl_certificate     /var/serving-cert/tls.crt;\n\
+    \t\t\tssl_certificate_key /var/serving-cert/tls.key;\n\t\t\troot             \
+    \   /usr/share/nginx/html;\n\n\t\t\t# Prevent caching for plugin-manifest.json\
+    \ and plugin-entry.js\n\t\t\t# to avoid \"Unexpected end of JSON input\" error\n\
+    \t\t\tlocation = /plugin-manifest.json {\n\t\t\t  add_header Cache-Control 'no-cache,\
+    \ no-store, must-revalidate, proxy-revalidate, max-age=0';\n\t\t\t  add_header\
+    \ Pragma 'no-cache';\n\t\t\t  add_header Expires '0';\n\t\t\t}\n\t\t\tlocation\
+    \ = /plugin-entry.js {\n\t\t\t  add_header Cache-Control 'no-cache, no-store,\
+    \ must-revalidate, proxy-revalidate, max-age=0';\n\t\t\t  add_header Pragma 'no-cache';\n\
+    \t\t\t  add_header Expires '0';\n\t\t\t}\n        }\n\t}\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: kubevirt-hyperconverged
+    app.kubernetes.io/component: kubevirt-console-plugin
+    app.kubernetes.io/managed-by: hco-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+  name: nginx-conf
+  namespace: openshift-cnv

@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels: {}
+  name: cluster-cloud-controller-manager
+  namespace: openshift-config-managed
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cluster-cloud-controller-manager
+subjects:
+- kind: ServiceAccount
+  name: cluster-cloud-controller-manager
+  namespace: openshift-cloud-controller-manager-operator

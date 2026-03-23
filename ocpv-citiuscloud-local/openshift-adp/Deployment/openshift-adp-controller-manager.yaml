@@ -1,0 +1,122 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    olm.deployment-spec-hash: 39MtYprLzg2UIXJX6hyPiHv1UL3DUIOcNfw2Vn
+    olm.managed: 'true'
+    olm.owner: oadp-operator.v0.5.6
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-adp
+    operators.coreos.com/oadp-operator.openshift-adp: ''
+  name: openshift-adp-controller-manager
+  namespace: openshift-adp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: REGISTRY
+          value: quay.io
+        - name: PROJECT
+          value: konveyor
+        - name: VELERO_REGISTRY_REPO
+          value: registry@sha256
+        - name: VELERO_REGISTRY_TAG
+          value: 1be970879206258335357e3cf630138c24b8a5ccab35aae05eccb260e5e8ffb4
+        - name: VELERO_REPO
+          value: velero@sha256
+        - name: VELERO_OPENSHIFT_PLUGIN_REPO
+          value: openshift-velero-plugin@sha256
+        - name: VELERO_OPENSHIFT_PLUGIN_TAG
+          value: 221ab0bcd1d95fc166ef7319d187e196b59d2fbf9eefd29d91bd6435d45b5c3c
+        - name: VELERO_RESTIC_RESTORE_HELPER_REPO
+          value: velero-restic-restore-helper@sha256
+        - name: VELERO_AWS_PLUGIN_REPO
+          value: velero-plugin-for-aws@sha256
+        - name: VELERO_GCP_PLUGIN_REPO
+          value: velero-plugin-for-gcp@sha256
+        - name: VELERO_AZURE_PLUGIN_REPO
+          value: velero-plugin-for-microsoft-azure@sha256
+        - name: VELERO_CSI_PLUGIN_REPO
+          value: velero-plugin-for-csi@sha256
+        - name: VELERO_TAG
+          value: 0ea5336dcbf0a1fab561697b24da01a0e5b533ee23553fbfd5f8e002f5a31c3e
+        - name: VELERO_RESTIC_RESTORE_HELPER_TAG
+          value: c16248d027c09cd5b7360ae38484df88ca1cc01f9e470e3eade95076ee1a6b84
+        - name: VELERO_AWS_PLUGIN_TAG
+          value: 1e8bc27d6b60000e1406085d582910cb530af3fb901ef9bc780628df6c766288
+        - name: VELERO_GCP_PLUGIN_TAG
+          value: ee463ed2a8019c560961b118f8a87b587ed302f24fd25480c5d4ddad2557e92f
+        - name: VELERO_AZURE_PLUGIN_TAG
+          value: 2d0089cbe715b482fb42e1acd9add70b975a8575636d8b143e6f90cef317ea13
+        - name: VELERO_CSI_PLUGIN_TAG
+          value: 8c36ccfd294dafc415a7f113770cbbd66dbf6ecf8fef3bc4e73adc9878c606b0
+        - name: OPERATOR_CONDITION_NAME
+          value: oadp-operator.v0.5.6
+        envFrom: []
+        image: quay.io/konveyor/oadp-operator@sha256:90609044d52173619ea1e63ddef0ef3e7c1c939ac737b64bd427cbed5374dd27
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: '1'
+            memory: 512Mi
+          requests:
+            cpu: 500m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+        startupProbe:
+          failureThreshold: 12
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        volumeMounts:
+        - mountPath: /var/run/secrets/openshift/serviceaccount
+          name: bound-sa-token
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: openshift-adp-controller-manager
+      volumes:
+      - name: bound-sa-token
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              audience: openshift
+              expirationSeconds: 3600
+              path: token

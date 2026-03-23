@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: metallb-operator.v4.19.0-202602262001
+  namespace: metallb-system
+rules:
+- apiGroups:
+  - operators.coreos.com
+  resourceNames:
+  - metallb-operator.v4.19.0-202602262001
+  resources:
+  - operatorconditions
+  verbs:
+  - get
+  - update
+  - patch

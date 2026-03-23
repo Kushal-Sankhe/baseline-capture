@@ -1,0 +1,169 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: rook-ceph-operator
+    app.kubernetes.io/instance: rook-ceph
+    app.kubernetes.io/name: rook-ceph
+    app.kubernetes.io/part-of: rook-ceph-operator
+    olm.deployment-spec-hash: 4Vyyad1RR433E3k2e0rqMIIuUsfySLWICXe5P0
+    olm.managed: 'true'
+    olm.owner: rook-ceph-operator.v4.19.5-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    operator: rook
+    operators.coreos.com/rook-ceph-operator.openshift-storage: ''
+    storage-backend: ceph
+  name: rook-ceph-operator
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rook-ceph-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: ROOK_CURRENT_NAMESPACE_ONLY
+          valueFrom:
+            configMapKeyRef:
+              key: ROOK_CURRENT_NAMESPACE_ONLY
+              name: ocs-operator-config
+        - name: ROOK_CSI_ENABLE_CEPHFS
+          valueFrom:
+            configMapKeyRef:
+              key: ROOK_CSI_ENABLE_CEPHFS
+              name: ocs-operator-config
+        - name: ROOK_ALLOW_MULTIPLE_FILESYSTEMS
+          value: 'false'
+        - name: ROOK_LOG_LEVEL
+          value: INFO
+        - name: ROOK_CEPH_STATUS_CHECK_INTERVAL
+          value: 60s
+        - name: ROOK_MON_HEALTHCHECK_INTERVAL
+          value: 45s
+        - name: ROOK_MON_OUT_TIMEOUT
+          value: 600s
+        - name: ROOK_DISCOVER_DEVICES_INTERVAL
+          value: 60m
+        - name: ROOK_HOSTPATH_REQUIRES_PRIVILEGED
+          value: 'true'
+        - name: ROOK_ENABLE_SELINUX_RELABELING
+          value: 'true'
+        - name: ROOK_ENABLE_FSGROUP
+          value: 'true'
+        - name: ROOK_ENABLE_FLEX_DRIVER
+          value: 'false'
+        - name: ROOK_ENABLE_DISCOVERY_DAEMON
+          value: 'false'
+        - name: ROOK_ENABLE_MACHINE_DISRUPTION_BUDGET
+          value: 'false'
+        - name: ROOK_DISABLE_DEVICE_HOTPLUG
+          value: 'true'
+        - name: ROOK_CSI_ALLOW_UNSUPPORTED_VERSION
+          value: 'true'
+        - name: ROOK_DISABLE_ADMISSION_CONTROLLER
+          value: 'true'
+        - name: ROOK_CSIADDONS_IMAGE
+          value: registry.redhat.io/odf4/odf-csi-addons-sidecar-rhel9@sha256:7144bc3bc872f7459f8416b4784e0d980a710451f29a674a1b3d5ff1ddfd4a6a
+        - name: ROOK_CSI_CEPH_IMAGE
+          value: registry.redhat.io/odf4/cephcsi-rhel9@sha256:7fd1a528cd268be7ffc7d5b000d309526533f8036201e21c1684f3dc34dab75b
+        - name: ROOK_CSI_REGISTRAR_IMAGE
+          value: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:0e26d59e58c16e076d8e8e5dc81b5a77165461291866cfb9588f8381a602239a
+        - name: ROOK_CSI_RESIZER_IMAGE
+          value: registry.redhat.io/openshift4/ose-csi-external-resizer-rhel9@sha256:193a216cd1c4c48f544b6c204cb57e28eb2c8d162942742b3d585bf24ca0b4fb
+        - name: ROOK_CSI_PROVISIONER_IMAGE
+          value: registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:c69ce4abba781f2c1cdb2ddfb5ddd3650e6a2f2aca62eb9864a64115ff3ed8b8
+        - name: ROOK_CSI_SNAPSHOTTER_IMAGE
+          value: registry.redhat.io/openshift4/ose-csi-external-snapshotter-rhel9@sha256:c4367e141c1e9030d71d014616d4d6670e1394811d5e3790b8c19b6c493379e7
+        - name: ROOK_CSI_ATTACHER_IMAGE
+          value: registry.redhat.io/openshift4/ose-csi-external-attacher-rhel9@sha256:42cdce7884931c2e19018e581abf0bcde4710a05ea897668ca9d2b690faec936
+        - name: ROOK_OBC_PROVISIONER_NAME_PREFIX
+          value: openshift-storage
+        - name: CSI_ENABLE_METADATA
+          value: 'false'
+        - name: CSI_PLUGIN_PRIORITY_CLASSNAME
+          value: system-node-critical
+        - name: CSI_PROVISIONER_PRIORITY_CLASSNAME
+          value: system-cluster-critical
+        - name: CSI_CLUSTER_NAME
+          valueFrom:
+            configMapKeyRef:
+              key: CSI_CLUSTER_NAME
+              name: ocs-operator-config
+        - name: CSI_DRIVER_NAME_PREFIX
+          value: openshift-storage
+        - name: CSI_ENABLE_TOPOLOGY
+          valueFrom:
+            configMapKeyRef:
+              key: CSI_ENABLE_TOPOLOGY
+              name: ocs-operator-config
+        - name: CSI_TOPOLOGY_DOMAIN_LABELS
+          valueFrom:
+            configMapKeyRef:
+              key: CSI_TOPOLOGY_DOMAIN_LABELS
+              name: ocs-operator-config
+        - name: ROOK_CSI_ENABLE_NFS
+          valueFrom:
+            configMapKeyRef:
+              key: ROOK_CSI_ENABLE_NFS
+              name: ocs-operator-config
+        - name: ROOK_CSI_DISABLE_DRIVER
+          valueFrom:
+            configMapKeyRef:
+              key: ROOK_CSI_DISABLE_DRIVER
+              name: ocs-operator-config
+        - name: CSI_PROVISIONER_TOLERATIONS
+          value: "\n- key: node.ocs.openshift.io/storage\n  operator: Equal\n  value:\
+            \ \"true\"\n  effect: NoSchedule"
+        - name: CSI_PLUGIN_TOLERATIONS
+          value: "\n- key: node.ocs.openshift.io/storage\n  operator: Equal\n  value:\
+            \ \"true\"\n  effect: NoSchedule"
+        - name: CSI_LOG_LEVEL
+          value: '5'
+        - name: CSI_SIDECAR_LOG_LEVEL
+          value: '1'
+        - name: CSI_ENABLE_CSIADDONS
+          value: 'true'
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: OPERATOR_CONDITION_NAME
+          value: rook-ceph-operator.v4.19.5-rhodf
+        envFrom: []
+        image: registry.redhat.io/odf4/rook-ceph-rhel9-operator@sha256:60623084100a785f7eaf4bd3a4f87de4982daa37e30849bdb0b8304d3d1b7cd5
+        livenessProbe: null
+        name: rook-ceph-operator
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          runAsGroup: 2016
+          runAsNonRoot: true
+          runAsUser: 2016
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/lib/rook
+          name: rook-config
+        - mountPath: /etc/ceph
+          name: default-config-dir
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: rook-ceph-system
+      volumes:
+      - emptyDir: {}
+        name: rook-config
+      - emptyDir: {}
+        name: default-config-dir

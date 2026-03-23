@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: kubevirt-hyperconverged
+    app.kubernetes.io/component: kubevirt-console-plugin
+    app.kubernetes.io/managed-by: hco-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+  name: kubevirt-console-plugin
+  namespace: openshift-cnv
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kubevirt-hyperconverged
+      app.kubernetes.io/component: kubevirt-console-plugin
+      app.kubernetes.io/managed-by: hco-operator
+      app.kubernetes.io/part-of: hyperconverged-cluster
+      app.kubernetes.io/version: 4.19.18
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/kubevirt-console-plugin-rhel9@sha256:5e1deb2a764dd8c49e9a8b9428745ea262a0dd3b2bd3006cba846b63fef93429
+        livenessProbe: null
+        name: kubevirt-console-plugin
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/serving-cert
+          name: plugin-serving-cert
+          readOnly: true
+        - mountPath: /etc/nginx/nginx.conf
+          name: nginx-conf
+          readOnly: true
+          subPath: nginx.conf
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: default
+      volumes:
+      - name: plugin-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: plugin-serving-cert
+      - configMap:
+          defaultMode: 420
+          name: nginx-conf
+        name: nginx-conf

@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-d954f1473639740f-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: tailoredprofiles.compliance.openshift.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - compliance.openshift.io
+  resources:
+  - tailoredprofiles
+  verbs:
+  - '*'

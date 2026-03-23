@@ -1,0 +1,51 @@
+apiVersion: v1
+data:
+  ca-bundle.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDhTCCAm2gAwIBAgIIKjUCMDxFJqgwDQYJKoZIhvcNAQELBQAwUDFOMEwGA1UE
+
+    AwxFb3BlbnNoaWZ0LWt1YmUtYXBpc2VydmVyLW9wZXJhdG9yX25vZGUtc3lzdGVt
+
+    LWFkbWluLXNpZ25lckAxNzU3NTcwOTU2MB4XDTI1MDkxMTA2MDkxNVoXDTI4MDkx
+
+    MDA2MDkxNlowUDFOMEwGA1UEAwxFb3BlbnNoaWZ0LWt1YmUtYXBpc2VydmVyLW9w
+
+    ZXJhdG9yX25vZGUtc3lzdGVtLWFkbWluLXNpZ25lckAxNzU3NTcwOTU2MIIBIjAN
+
+    BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwXW9jBTK6/2bhmmBlmOeBgkF3+C/
+
+    hTqSicpS1VWRwaQFwbsNzShIrGNla8PCko3dIdNV5r7//BNC9QVK/y50vOCvVoEy
+
+    DTRdARkDk7+Y3uBMebqykhK6jHc1Mc4/uEOE57kOfm3kx4+ml7en8dov90Hf/fkx
+
+    1+4IFhK8DylQFazoD+kqrCHrfzUkU4K7RALBuVcjW6QN94TXccswqwf29mhtNiw7
+
+    S9moh3KhL0h4WslnNWZ4sQjljdYaivU0RbStShc2TYpQZ4DO8AzAo7c9m69/AsZS
+
+    4VggfaGpxKPRdO3VcVPxUFeBerSRJPCPtTjVA1lkl+GUds6PsfJH17tgZwIDAQAB
+
+    o2MwYTAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQU
+
+    RN+I7/sHLErdu0SFzTOM66sma7AwHwYDVR0jBBgwFoAURN+I7/sHLErdu0SFzTOM
+
+    66sma7AwDQYJKoZIhvcNAQELBQADggEBAEu2Qyz9hzbHqAZp4mUelv8X0pgDFTub
+
+    utHZWBLnym2oDJXobpZsxOpRIUX0G/uyCp5WleNeJ4zvSdaOpJh8NMz7ideMhLy3
+
+    VzXwBhZh4SvqbryCiRVlr1DZa2uN5cmKWLVuVyaIVknOi3UPhXv7x93lrbi2gD1Q
+
+    3mTXvlIPfrTb6SdNf26utrrO/U62qPbdG/7G0TWcRNW2oTaYkcDFL2a4H46rClLc
+
+    13/dGipfbof9I67owCWTxFpC5UYQRpVs3+KrCTzSoE5a97VVAU55vI3MmD+A3y2y
+
+    KrW/smKvLPgfWdXb2WodcuPt14wKegwkYIachRgb+/dU8YVTTuw4BPQ=
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    auth.openshift.io/managed-certificate-type: ca-bundle
+  name: node-system-admin-ca
+  namespace: openshift-kube-apiserver-operator

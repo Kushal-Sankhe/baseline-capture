@@ -1,0 +1,56 @@
+apiVersion: v1
+data:
+  service-account-001.pub: '-----BEGIN RSA PUBLIC KEY-----
+
+    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtNMFiIfw1PodpZStzFqF
+
+    m5MZ9ZQcLRgCsT4+81QXpuZhAJVbdn+bQ1LSdxIbNEHcW54ic0jYOU6PhT0n2WBq
+
+    4LT1vb7HiL1CESGn1N2OLdw3deWj6ikYda9HJfKgve33dDlTfNvip79x3v08oMyN
+
+    1xWbQtNC1RxOD1PRTsO/r7eyJp92tmV5enC+io1Dt4Lu6Dxn4UjRQX0PQ1oUhsk2
+
+    yMa1izDPbU+NIKt5VaeRU5YdmHksZBpt0oNVMjwlaj3SHcqR51heHTVT02cFo5Bp
+
+    T7Bel+mPBee1qVjWV+cYYA99RPYC0P/6awVXgXQpFgund1zi+DenFOog3DTgltcq
+
+    FwIDAQAB
+
+    -----END RSA PUBLIC KEY-----
+
+    '
+  service-account-002.pub: '-----BEGIN RSA PUBLIC KEY-----
+
+    MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA1uMnHVeUozfctCOf7AD/
+
+    /3e9a8aVGE2Dx4BA4U3hSk6clz6FmEEI0ms6DdCSqCnTscxAQkuTVfB8Xh4Zwq/S
+
+    /RX1qDvEdFgUwkM3WrdsWC4Rehho5pMOJKjwdTbsfi2IZBWhSCFqxDsF8zhE+vmF
+
+    ZC9qxARpeaU3FzGtVLxcn2+BWXdfcTHrLFfqiAp6NqxDHNiWZIVyhCxAWdV5ogAY
+
+    1Cj2cT0sSGWjsjEzFmJPV9bWD2QrBnbCUWhanbH/ikRkPg9Q9KfAuN9thQS4gRTA
+
+    NBDkVpcOvbRZwVaw6WMEFT8BKhTvcJxm+GpBbFUhVcc2Dn1pkCQrYVajm4nHVmln
+
+    1FD5GjBYDBKfoIs1RerIe2tF4ydCYchgbrI5+ZzwF/ZWVXPPMpIye/HSZBaRHbuN
+
+    SjsKKpbuPyA7PqwKdWG5k+6VmZMmaYQpiAr7z+DJE0vFnuc1ZZBz6H2tznpeNWC4
+
+    cRcNijXnn+VmunU5LCLCFVLLHfwL4XLL1ggKO/SYYyXu2kFHr1GawC28Awm+PWay
+
+    im0PMip2YPYGkxck2wi8AWJANgHFkJC8wTPNdYzUWlK2zNR5B9c4t1JBhj586zOU
+
+    KcHa1cx0M4LVcvpqruPQiOFfjmt2zcu5Fo5WmbFhqBB/Js/rCAOjdUV/LhMSInTX
+
+    TsUk7TvLEHCXVGjNlURZN1cCAwEAAQ==
+
+    -----END RSA PUBLIC KEY-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    operator.openshift.io/controller-instance-name: kube-apiserver-RevisionController
+  name: sa-token-signing-certs-43
+  namespace: openshift-kube-apiserver

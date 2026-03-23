@@ -1,0 +1,7 @@
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  labels: {}
+  name: kube-storage-version-migrator-sa
+  namespace: openshift-kube-storage-version-migrator

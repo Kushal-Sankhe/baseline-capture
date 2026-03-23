@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels: {}
+  name: system:build-strategy-docker
+rules:
+- apiGroups:
+  - ''
+  - build.openshift.io
+  resources:
+  - builds/docker
+  - builds/optimizeddocker
+  verbs:
+  - create

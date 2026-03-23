@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: ssp-operator-service-cert
+  namespace: openshift-cnv
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - ssp-operator-service-cert
+  resources:
+  - secrets
+  verbs:
+  - get

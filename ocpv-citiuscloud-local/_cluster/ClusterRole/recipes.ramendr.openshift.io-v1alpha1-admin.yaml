@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-2991a4c0a6c5f1de-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: recipes.ramendr.openshift.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - ramendr.openshift.io
+  resources:
+  - recipes
+  verbs:
+  - '*'

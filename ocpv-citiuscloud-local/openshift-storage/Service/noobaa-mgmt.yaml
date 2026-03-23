@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: noobaa
+    noobaa-mgmt-svc: 'true'
+  name: noobaa-mgmt
+  namespace: openshift-storage
+spec:
+  ports:
+  - name: mgmt
+    port: 80
+    protocol: TCP
+    targetPort: 8080
+  - name: mgmt-https
+    port: 443
+    protocol: TCP
+    targetPort: 8443
+  - name: bg-https
+    port: 8445
+    protocol: TCP
+    targetPort: 8445
+  - name: hosted-agents-https
+    port: 8446
+    protocol: TCP
+    targetPort: 8446
+  selector:
+    noobaa-mgmt: noobaa
+  type: ClusterIP

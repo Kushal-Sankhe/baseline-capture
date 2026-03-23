@@ -1,0 +1,34 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: self-node-remediation.v0.10.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-workload-availability
+    olm.permissions.hash: 2ukwI4VifEOzIL0e7EbGFeVOUar4o1opgZMT0r
+    operators.coreos.com/self-node-remediation.openshift-workload-availability: ''
+  name: self-node-remediation.v0-3kBm3nbKy1359gzfHYdW0fNbygAfN3TCm2Jhq2
+  namespace: openshift-workload-availability
+rules:
+- apiGroups:
+  - ''
+  - coordination.k8s.io
+  resources:
+  - configmaps
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch

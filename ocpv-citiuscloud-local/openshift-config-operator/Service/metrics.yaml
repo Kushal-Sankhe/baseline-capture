@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: openshift-config-operator
+  name: metrics
+  namespace: openshift-config-operator
+spec:
+  ports:
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: 8443
+  selector:
+    app: openshift-config-operator
+  type: ClusterIP

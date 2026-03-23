@@ -1,0 +1,11 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: assisted-installer-network-policy
+  namespace: assisted-installer
+spec:
+  egress: []
+  ingress: []
+  podSelector: {}
+  policyTypes:
+  - Ingress

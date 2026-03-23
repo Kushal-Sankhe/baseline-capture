@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  GRAFANA_SVC_NAME: k10-grafana
+  PREFIX_PATH: /k10
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+  name: k10-gateway
+  namespace: kasten-io

@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: marketplace-operator
+  namespace: openshift-marketplace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: marketplace-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: OPERATOR_NAME
+          value: marketplace-operator
+        - name: RELEASE_VERSION
+          value: 4.19.10
+        - name: GOMEMLIMIT
+          value: 5MiB
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d21760891f22d54378ac8de5dfe27b68f09c508640834195041e48c4fdacbdd5
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8080
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: marketplace-operator
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8080
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 1m
+            memory: 5Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/pki/ca-trust/extracted/pem/
+          name: marketplace-trusted-ca
+        - mountPath: /var/run/secrets/serving-cert
+          name: marketplace-operator-metrics
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: marketplace-operator
+      volumes:
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: marketplace-trusted-ca
+          optional: true
+        name: marketplace-trusted-ca
+      - name: marketplace-operator-metrics
+        secret:
+          defaultMode: 420
+          secretName: marketplace-operator-metrics

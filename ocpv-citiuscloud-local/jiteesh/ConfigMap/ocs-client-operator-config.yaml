@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  generateRbdOMapInfo: 'true'
+kind: ConfigMap
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/ocs-client-operator.jiteesh: ''
+  name: ocs-client-operator-config
+  namespace: jiteesh

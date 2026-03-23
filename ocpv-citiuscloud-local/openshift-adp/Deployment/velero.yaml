@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: server
+    app.kubernetes.io/instance: infrabot-dpa
+    app.kubernetes.io/managed-by: oadp-operator
+    app.kubernetes.io/name: velero
+    openshift.io/oadp: 'True'
+  name: velero
+  namespace: openshift-adp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: server
+      app.kubernetes.io/instance: infrabot-dpa
+      app.kubernetes.io/managed-by: oadp-operator
+      app.kubernetes.io/name: velero
+      openshift.io/oadp: 'True'
+  template:
+    spec:
+      containers:
+      - env:
+        - name: VELERO_SCRATCH_DIR
+          value: /scratch
+        - name: VELERO_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: LD_LIBRARY_PATH
+          value: /plugins
+        envFrom: []
+        image: quay.io/konveyor/velero@sha256:0ea5336dcbf0a1fab561697b24da01a0e5b533ee23553fbfd5f8e002f5a31c3e
+        livenessProbe: null
+        name: velero
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '1'
+            memory: 512Mi
+          requests:
+            cpu: 500m
+            memory: 128Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /plugins
+          name: plugins
+        - mountPath: /scratch
+          name: scratch
+        - mountPath: /etc/ssl/certs
+          name: certs
+      initContainers:
+      - image: quay.io/konveyor/velero-plugin-for-aws@sha256:1e8bc27d6b60000e1406085d582910cb530af3fb901ef9bc780628df6c766288
+        name: velero-plugin-for-aws
+      - image: quay.io/konveyor/openshift-velero-plugin@sha256:221ab0bcd1d95fc166ef7319d187e196b59d2fbf9eefd29d91bd6435d45b5c3c
+        name: openshift-velero-plugin
+      securityContext: {}
+      serviceAccountName: velero
+      volumes:
+      - emptyDir: {}
+        name: plugins
+      - emptyDir: {}
+        name: scratch
+      - emptyDir: {}
+        name: certs

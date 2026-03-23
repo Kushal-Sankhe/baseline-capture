@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: mysql-persistent
+    app.kubernetes.io/component: mysql-persistent
+    app.kubernetes.io/instance: mysql-persistent
+    app.openshift.io/runtime: mysql-database
+    template: mysql-persistent-template
+  name: mysql
+  namespace: package-templates
+spec:
+  ports:
+  - name: mysql
+    port: 3306
+    protocol: TCP
+    targetPort: 3306
+  selector:
+    name: mysql
+  type: ClusterIP

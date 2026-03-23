@@ -1,0 +1,93 @@
+apiVersion: v1
+data:
+  ca-bundle.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDiTCCAnGgAwIBAgIIIzAmhZozJ04wDQYJKoZIhvcNAQELBQAwUjFQME4GA1UE
+
+    AwxHb3BlbnNoaWZ0LWt1YmUtY29udHJvbGxlci1tYW5hZ2VyLW9wZXJhdG9yX2Nz
+
+    ci1zaWduZXItc2lnbmVyQDE3NzA2MDkyNDMwHhcNMjYwMjA5MDM1NDAyWhcNMjYw
+
+    NDEwMDM1NDAzWjBSMVAwTgYDVQQDDEdvcGVuc2hpZnQta3ViZS1jb250cm9sbGVy
+
+    LW1hbmFnZXItb3BlcmF0b3JfY3NyLXNpZ25lci1zaWduZXJAMTc3MDYwOTI0MzCC
+
+    ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALmcec/03XWdkOhduQVnpZUK
+
+    RH6nGWsrsgiJnZNMntrIbX5hTIsWjHwu12DWLcppJLZRji4/LQqcKzQKN0I/y/yt
+
+    t81GjJ3Fi6trgWq+8/NP/twOd7sPdLKCCf8ooaVkGbckF97I70ErngyE7XeWVrnN
+
+    61rHs1KVdVwoHnOlGBYX5wkhLDjd6Kcw81k7Rnrwc052qNR0SR98xEYQ5Wkb2ir/
+
+    cp4MFG72Cz7JR0KVqDPtY/m7LeA3YslXitvsvX1zqjg+2vIBr1WWqzJaPWhsK4K+
+
+    Dz1P/Mc+OyC4JI4Mzw4rjhpi+x5vlawx53g08mhi0WP7TtNOPPGqTrObaBU0c5EC
+
+    AwEAAaNjMGEwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0O
+
+    BBYEFDWLUir1u1GLh7q5jYyCdQXMtyq6MB8GA1UdIwQYMBaAFDWLUir1u1GLh7q5
+
+    jYyCdQXMtyq6MA0GCSqGSIb3DQEBCwUAA4IBAQA/li2U/WI5+gKSP/JOWtkv9fmu
+
+    ZTlRq2R7okOv0rhrgznWICyooyIAToqTWGgrLKHvBJZKIySx6aKNlVGBGn/f9cX3
+
+    /Yzpo8OyYPK5d+ZsfIR1t4xZXF8H2pWTfM/j54tvSGXnE7IKskyEREdqCvN8jKC4
+
+    h8IFBcwu8eXoQ5ZCl3N0Pv9HzOHqVWsolkUUec123/0VrVpW3hCfM52Cn6pmljhb
+
+    rRfogGkBs1KWqbEYdlV3z9woWX2m2RzmVhv6baPZLNQaeRVLzPUSnk4oq4bqUprq
+
+    LysPqZgPzHX37GnHVzwxf81Ia397SFFe2u/We9k0/wVkijwAul7k/pjDDKqM
+
+    -----END CERTIFICATE-----
+
+    -----BEGIN CERTIFICATE-----
+
+    MIIDiTCCAnGgAwIBAgIIMI7WBaAGVZkwDQYJKoZIhvcNAQELBQAwUjFQME4GA1UE
+
+    AwxHb3BlbnNoaWZ0LWt1YmUtY29udHJvbGxlci1tYW5hZ2VyLW9wZXJhdG9yX2Nz
+
+    ci1zaWduZXItc2lnbmVyQDE3NzMyMDEyNDMwHhcNMjYwMzExMDM1NDAyWhcNMjYw
+
+    NTEwMDM1NDAzWjBSMVAwTgYDVQQDDEdvcGVuc2hpZnQta3ViZS1jb250cm9sbGVy
+
+    LW1hbmFnZXItb3BlcmF0b3JfY3NyLXNpZ25lci1zaWduZXJAMTc3MzIwMTI0MzCC
+
+    ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALoyI7Jxfa1stul8B0Lyq//m
+
+    t60GcHwBs/b3a90VcghRWebDlchudM9GaF8uy7H1nGQHTzCjn0eOC9vAyEhkmt4W
+
+    14Q4p+Rp41hsDxq8iX76mjyiDHZvgKICBSegiNbNjotTXcdjK5aTJrVPkIwRLxBT
+
+    C46iaQZaTYtEXp1rDep1XdAPC3uogQIdwIkppdQwWpBz1i7SKFYQrGP8U8D26VZD
+
+    tpkBgzVPnlBp6H+mFFo7c4dBQlOTAXfMCmGIZwvJ21Bzt2DmmOYLJI2XmnOQ4/Z/
+
+    0VKhZGwC8MFhAdNJzuZSepsBGc24jJW2F+ClteZOaElqjYxFgMKmjOw37VIA6hkC
+
+    AwEAAaNjMGEwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0O
+
+    BBYEFI8UhsTsYuXmK8zAM+YPRtJ+PdQzMB8GA1UdIwQYMBaAFI8UhsTsYuXmK8zA
+
+    M+YPRtJ+PdQzMA0GCSqGSIb3DQEBCwUAA4IBAQAvuqgXXcR1QVCf2Tsp/EFM/Z+N
+
+    1lVwkE1mCBeeS1RqNoG2ubNk/684oE6Coz5Ku1RxTxePcQclYFHIKmlWyShrcs9N
+
+    1Wg5cMRZMOSXweZBWMTgb+Fw8DO3DuOmMaeYpR1+EAuNL9ZeaPkT0O/CZaF8r9ZT
+
+    40GhTyUTPg3vROoDpace05n4AKtjpl61VoEkGy7B0x5UgOJqqf77T8/3t5dRcqhK
+
+    51N3PfufON8XuEvcS/8VwRHV3dYve5e7bqvnlv3lK+su7oI/4HIJb8VTyu6R4xag
+
+    dxODTV9rjykQP6n9R6KHFaVXcmadP4+CxYyhH2KkT4l7xzHLVWdBzufgZ9q7
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    auth.openshift.io/managed-certificate-type: ca-bundle
+  name: csr-controller-signer-ca
+  namespace: openshift-kube-controller-manager-operator

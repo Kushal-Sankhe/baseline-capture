@@ -1,0 +1,423 @@
+apiVersion: v1
+data:
+  gitops-rollouts.json: "{\n    \"annotations\": {\n        \"list\": []\n    },\n\
+    \    \"editable\": true,\n    \"gnetId\": null,\n    \"graphTooltip\": 0,\n  \
+    \  \"id\": 8,\n    \"iteration\": 1626193355138,\n    \"links\": [],\n    \"rows\"\
+    : [\n        {\n            \"collapse\": false,\n            \"editable\": true,\n\
+    \            \"height\": \"250px\",\n            \"title\": \"Rollouts\",\n  \
+    \          \"showTitle\": true,\n            \"panels\": [\n                {\n\
+    \                    \"cacheTimeout\": null,\n                    \"datasource\"\
+    : \"$datasource\",\n                    \"fieldConfig\": {\n                 \
+    \       \"defaults\": {\n                            \"color\": {\n          \
+    \                      \"mode\": \"thresholds\"\n                            },\n\
+    \                            \"custom\": {},\n                            \"mappings\"\
+    : [\n                                {\n                                    \"\
+    id\": 0,\n                                    \"op\": \"=\",\n               \
+    \                     \"text\": \"N/A\",\n                                   \
+    \ \"type\": 1,\n                                    \"value\": \"null\"\n    \
+    \                            }\n                            ],\n             \
+    \               \"thresholds\": {\n                                \"mode\": \"\
+    absolute\",\n                                \"steps\": [\n                  \
+    \                  {\n                                        \"color\": \"green\"\
+    ,\n                                        \"value\": null\n                 \
+    \                   },\n                                    {\n              \
+    \                          \"color\": \"red\",\n                             \
+    \           \"value\": 80\n                                    }\n           \
+    \                     ]\n                            },\n                    \
+    \        \"unit\": \"none\"\n                        },\n                    \
+    \    \"overrides\": []\n                    },\n                    \"fill\":\
+    \ 1,\n                    \"id\": 14,\n                    \"interval\": null,\n\
+    \                    \"links\": [],\n                    \"maxDataPoints\": 100,\n\
+    \                    \"options\": {\n                        \"colorMode\": \"\
+    value\",\n                        \"graphMode\": \"none\",\n                 \
+    \       \"justifyMode\": \"auto\",\n                        \"orientation\": \"\
+    horizontal\",\n                        \"reduceOptions\": {\n                \
+    \            \"calcs\": [\n                                \"lastNotNull\"\n \
+    \                           ],\n                            \"fields\": \"\",\n\
+    \                            \"values\": false\n                        },\n \
+    \                       \"text\": {},\n                        \"textMode\": \"\
+    auto\"\n                    },\n                    \"spaceLength\": 10,\n   \
+    \                 \"span\": 3,\n                    \"stack\": false,\n      \
+    \              \"targets\": [\n                        {\n                   \
+    \         \"expr\": \"sum(rollout_info{job=\\\"argo-rollouts-metrics\\\", namespace=~\\\
+    \"$namespace\\\"})\",\n                            \"format\": \"time_series\"\
+    ,\n                            \"intervalFactor\": 1,\n                      \
+    \      \"refId\": \"A\"\n                        }\n                    ],\n \
+    \                   \"timeFrom\": null,\n                    \"timeShift\": null,\n\
+    \                    \"title\": \"Total Rollouts\",\n                    \"type\"\
+    : \"singlestat\"\n                },\n                {\n                    \"\
+    datasource\": \"$datasource\",\n                    \"fieldConfig\": {\n     \
+    \                   \"defaults\": {\n                            \"color\": {\n\
+    \                                \"mode\": \"thresholds\"\n                  \
+    \          },\n                            \"custom\": {},\n                 \
+    \           \"mappings\": [],\n                            \"thresholds\": {\n\
+    \                                \"mode\": \"absolute\",\n                   \
+    \             \"steps\": [\n                                    {\n          \
+    \                              \"color\": \"green\",\n                       \
+    \                 \"value\": null\n                                    },\n  \
+    \                                  {\n                                       \
+    \ \"color\": \"red\",\n                                        \"value\": 80\n\
+    \                                    }\n                                ]\n  \
+    \                          }\n                        },\n                   \
+    \     \"overrides\": []\n                    },\n                    \"gridPos\"\
+    : {\n                        \"h\": 5,\n                        \"w\": 4,\n  \
+    \                      \"x\": 4,\n                        \"y\": 6\n         \
+    \           },\n                    \"id\": 37,\n                    \"options\"\
+    : {\n                        \"colorMode\": \"value\",\n                     \
+    \   \"graphMode\": \"area\",\n                        \"justifyMode\": \"auto\"\
+    ,\n                        \"orientation\": \"auto\",\n                      \
+    \  \"reduceOptions\": {\n                            \"calcs\": [\n          \
+    \                      \"lastNotNull\"\n                            ],\n     \
+    \                       \"fields\": \"\",\n                            \"values\"\
+    : false\n                        },\n                        \"text\": {},\n \
+    \                       \"textMode\": \"auto\"\n                    },\n     \
+    \               \"span\": 3,\n                    \"stack\": false,\n        \
+    \            \"targets\": [\n                        {\n                     \
+    \       \"expr\": \"sum(rollout_info_replicas_desired{job=\\\"argo-rollouts-metrics\\\
+    \",namespace=~\\\"$namespace\\\"})\",\n                            \"instant\"\
+    : true,\n                            \"interval\": \"\",\n                   \
+    \         \"legendFormat\": \"\",\n                            \"refId\": \"A\"\
+    \n                        }\n                    ],\n                    \"title\"\
+    : \"Replicas (desired)\",\n                    \"type\": \"singlestat\"\n    \
+    \            },\n                {\n                    \"datasource\": \"$datasource\"\
+    ,\n                    \"fieldConfig\": {\n\n                        \"defaults\"\
+    : {\n                            \"color\": {\n                              \
+    \  \"mode\": \"thresholds\"\n                            },\n                \
+    \            \"custom\": {},\n                            \"mappings\": [],\n\
+    \                            \"thresholds\": {\n                             \
+    \   \"mode\": \"absolute\",\n                                \"steps\": [\n  \
+    \                                  {\n                                       \
+    \ \"color\": \"green\",\n                                        \"value\": null\n\
+    \                                    },\n                                    {\n\
+    \                                        \"color\": \"red\",\n               \
+    \                         \"value\": 80\n                                    }\n\
+    \                                ]\n                            }\n          \
+    \              },\n                        \"overrides\": []\n               \
+    \     },\n                    \"gridPos\": {\n                        \"h\": 5,\n\
+    \                        \"w\": 4,\n                        \"x\": 8,\n      \
+    \                  \"y\": 6\n                    },\n                    \"id\"\
+    : 35,\n                    \"options\": {\n                        \"colorMode\"\
+    : \"value\",\n                        \"graphMode\": \"area\",\n             \
+    \           \"justifyMode\": \"auto\",\n                        \"orientation\"\
+    : \"auto\",\n                        \"reduceOptions\": {\n                  \
+    \          \"calcs\": [\n                                \"lastNotNull\"\n   \
+    \                         ],\n                            \"fields\": \"\",\n\
+    \                            \"values\": false\n                        },\n \
+    \                       \"text\": {},\n                        \"textMode\": \"\
+    auto\"\n                    },\n                    \"span\": 3,\n           \
+    \         \"stack\": false,\n                    \"targets\": [\n            \
+    \            {\n                            \"expr\": \"sum(rollout_info_replicas_available{job=\\\
+    \"argo-rollouts-metrics\\\",namespace=~\\\"$namespace\\\"})\",\n             \
+    \               \"hide\": false,\n                            \"instant\": true,\n\
+    \                            \"interval\": \"\",\n                           \
+    \ \"legendFormat\": \"\",\n                            \"refId\": \"A\"\n    \
+    \                    }\n                    ],\n                    \"timeFrom\"\
+    : null,\n                    \"timeShift\": null,\n                    \"title\"\
+    : \"Replica (available)\",\n                    \"type\": \"singlestat\"\n   \
+    \             },\n                {\n                    \"datasource\": \"$datasource\"\
+    ,\n                    \"fieldConfig\": {\n                        \"defaults\"\
+    : {\n                            \"color\": {\n                              \
+    \  \"mode\": \"thresholds\"\n                            },\n                \
+    \            \"custom\": {},\n                            \"mappings\": [],\n\
+    \                            \"thresholds\": {\n                             \
+    \   \"mode\": \"absolute\",\n                                \"steps\": [\n  \
+    \                                  {\n                                       \
+    \ \"color\": \"green\",\n                                        \"value\": null\n\
+    \                                    },\n                                    {\n\
+    \                                        \"color\": \"red\",\n               \
+    \                         \"value\": 80\n                                    }\n\
+    \                                ]\n                            }\n          \
+    \              },\n                        \"overrides\": []\n               \
+    \     },\n                    \"gridPos\": {\n                        \"h\": 5,\n\
+    \                        \"w\": 4,\n                        \"x\": 12,\n     \
+    \                   \"y\": 6\n                    },\n                    \"id\"\
+    : 38,\n                    \"options\": {\n                        \"colorMode\"\
+    : \"value\",\n                        \"graphMode\": \"area\",\n             \
+    \           \"justifyMode\": \"auto\",\n                        \"orientation\"\
+    : \"auto\",\n                        \"reduceOptions\": {\n                  \
+    \          \"calcs\": [\n                                \"lastNotNull\"\n   \
+    \                         ],\n                            \"fields\": \"\",\n\
+    \                            \"values\": false\n                        },\n \
+    \                       \"text\": {},\n                        \"textMode\": \"\
+    auto\"\n                    },\n                    \"span\": 3,\n           \
+    \         \"stack\": false,\n                    \"targets\": [\n            \
+    \            {\n                            \"expr\": \"sum(rollout_info_replicas_unavailable{job=\\\
+    \"argo-rollouts-metrics\\\",namespace=~\\\"$namespace\\\"})\",\n             \
+    \               \"hide\": false,\n                            \"instant\": true,\n\
+    \                            \"interval\": \"\",\n                           \
+    \ \"legendFormat\": \"\",\n                            \"refId\": \"A\"\n    \
+    \                    }\n                    ],\n                    \"timeFrom\"\
+    : null,\n                    \"timeShift\": null,\n                    \"title\"\
+    : \"Replica (unavailable)\",\n                    \"type\": \"singlestat\"\n \
+    \               },\n                {\n                    \"aliasColors\": {},\n\
+    \                    \"bars\": false,\n                    \"cacheTimeout\": null,\n\
+    \                    \"dashLength\": 10,\n                    \"dashes\": false,\n\
+    \                    \"datasource\": \"$datasource\",\n                    \"\
+    fieldConfig\": {\n                        \"defaults\": {\n                  \
+    \          \"custom\": {}\n                        },\n                      \
+    \  \"overrides\": []\n                    },\n                    \"fill\": 1,\n\
+    \                    \"fillGradient\": 0,\n                    \"hiddenSeries\"\
+    : false,\n                    \"id\": 25,\n                    \"legend\": {\n\
+    \                        \"avg\": false,\n                        \"current\"\
+    : false,\n                        \"max\": false,\n                        \"\
+    min\": false,\n                        \"show\": true,\n                     \
+    \   \"total\": false,\n                        \"values\": false\n           \
+    \         },\n                    \"lines\": true,\n                    \"linewidth\"\
+    : 1,\n                    \"links\": [],\n                    \"nullPointMode\"\
+    : \"null\",\n                    \"options\": {\n                        \"alertThreshold\"\
+    : true\n                    },\n                    \"paceLength\": 10,\n    \
+    \                \"percentage\": false,\n                    \"pluginVersion\"\
+    : \"7.4.3\",\n                    \"pointradius\": 2,\n                    \"\
+    points\": false,\n                    \"renderer\": \"flot\",\n              \
+    \      \"seriesOverrides\": [],\n                    \"spaceLength\": 10,\n  \
+    \                  \"span\": 12,\n                    \"stack\": false,\n    \
+    \                \"steppedLine\": false,\n                    \"targets\": [\n\
+    \                        {\n                            \"expr\": \"sum(rollout_info{job=\\\
+    \"argo-rollouts-metrics\\\", namespace=~\\\"$namespace\\\"}) by (phase)\",\n \
+    \                           \"format\": \"time_series\",\n                   \
+    \         \"legendFormat\": \"{{phase}}\",\n                            \"intervalFactor\"\
+    : 1,\n                            \"refId\": \"A\"\n                        }\n\
+    \                    ],\n                    \"thresholds\": [],\n           \
+    \         \"timeFrom\": null,\n                    \"timeRegions\": [],\n    \
+    \                \"timeShift\": null,\n                    \"title\": \"Phase\"\
+    ,\n                    \"tooltip\": {\n                        \"shared\": true,\n\
+    \                        \"sort\": 0,\n                        \"value_type\"\
+    : \"individual\"\n                    },\n                    \"type\": \"graph\"\
+    ,\n                    \"xaxis\": {\n                        \"buckets\": null,\n\
+    \                        \"mode\": \"time\",\n                        \"name\"\
+    : null,\n                        \"show\": true,\n                        \"values\"\
+    : []\n                    },\n                    \"yaxes\": [\n             \
+    \           {\n                            \"format\": \"short\",\n          \
+    \                  \"label\": null,\n                            \"logBase\":\
+    \ 1,\n                            \"max\": null,\n                           \
+    \ \"min\": null,\n                            \"show\": true\n               \
+    \         },\n                        {\n                            \"format\"\
+    : \"short\",\n                            \"label\": null,\n                 \
+    \           \"logBase\": 1,\n                            \"max\": null,\n    \
+    \                        \"min\": null,\n                            \"show\"\
+    : true\n                        }\n                    ],\n                  \
+    \  \"yaxis\": {\n                        \"align\": false,\n                 \
+    \       \"alignLevel\": null\n                    }\n                },\n    \
+    \            {\n                    \"aliasColors\": {},\n                   \
+    \ \"bars\": false,\n                    \"cacheTimeout\": null,\n            \
+    \        \"dashLength\": 10,\n                    \"dashes\": false,\n       \
+    \             \"datasource\": \"$datasource\",\n                    \"fieldConfig\"\
+    : {\n                        \"defaults\": {\n                            \"custom\"\
+    : {}\n                        },\n                        \"overrides\": []\n\
+    \                    },\n                    \"fill\": 1,\n                  \
+    \  \"fillGradient\": 0,\n                    \"hiddenSeries\": false,\n      \
+    \              \"id\": 25,\n                    \"legend\": {\n              \
+    \          \"avg\": false,\n                        \"current\": false,\n    \
+    \                    \"max\": false,\n                        \"min\": false,\n\
+    \                        \"show\": true,\n                        \"total\": false,\n\
+    \                        \"values\": false\n                    },\n         \
+    \           \"lines\": true,\n                    \"linewidth\": 1,\n        \
+    \            \"links\": [],\n                    \"nullPointMode\": \"null\",\n\
+    \                    \"options\": {\n                        \"alertThreshold\"\
+    : true\n                    },\n                    \"paceLength\": 10,\n    \
+    \                \"percentage\": false,\n                    \"pluginVersion\"\
+    : \"7.4.3\",\n                    \"pointradius\": 2,\n                    \"\
+    points\": false,\n                    \"renderer\": \"flot\",\n              \
+    \      \"seriesOverrides\": [],\n                    \"spaceLength\": 10,\n  \
+    \                  \"span\": 12,\n                    \"stack\": false,\n    \
+    \                \"steppedLine\": false,\n                    \"targets\": [\n\
+    \                        {\n                            \"expr\": \"sum(rollout_info{job=\\\
+    \"argo-rollouts-metrics\\\", namespace=~\\\"$namespace\\\"}) by (strategy)\",\n\
+    \                            \"format\": \"time_series\",\n                  \
+    \          \"legendFormat\": \"{{strategy}}\",\n                            \"\
+    intervalFactor\": 1,\n                            \"refId\": \"A\"\n         \
+    \               }\n                    ],\n                    \"thresholds\"\
+    : [],\n                    \"timeFrom\": null,\n                    \"timeRegions\"\
+    : [],\n                    \"timeShift\": null,\n                    \"title\"\
+    : \"Strategy\",\n                    \"tooltip\": {\n                        \"\
+    shared\": true,\n                        \"sort\": 0,\n                      \
+    \  \"value_type\": \"individual\"\n                    },\n                  \
+    \  \"type\": \"graph\",\n                    \"xaxis\": {\n                  \
+    \      \"buckets\": null,\n                        \"mode\": \"time\",\n     \
+    \                   \"name\": null,\n                        \"show\": true,\n\
+    \                        \"values\": []\n                    },\n            \
+    \        \"yaxes\": [\n                        {\n                           \
+    \ \"format\": \"short\",\n                            \"label\": null,\n     \
+    \                       \"logBase\": 1,\n                            \"max\":\
+    \ null,\n                            \"min\": null,\n                        \
+    \    \"show\": true\n                        },\n                        {\n \
+    \                           \"format\": \"short\",\n                         \
+    \   \"label\": null,\n                            \"logBase\": 1,\n          \
+    \                  \"max\": null,\n                            \"min\": null,\n\
+    \                            \"show\": true\n                        }\n     \
+    \               ],\n                    \"yaxis\": {\n                       \
+    \ \"align\": false,\n                        \"alignLevel\": null\n          \
+    \          }\n                }\n            ]\n        },\n        {\n      \
+    \      \"collapse\": false,\n            \"editable\": false,\n            \"\
+    height\": \"250px\",\n            \"title\": \"Controller Stats\",\n         \
+    \   \"showTitle\": true,\n            \"panels\": [\n                {\n     \
+    \               \"aliasColors\": {},\n                    \"bars\": false,\n \
+    \                   \"dashLength\": 10,\n                    \"dashes\": false,\n\
+    \                    \"datasource\": \"$datasource\",\n                    \"\
+    fieldConfig\": {\n                        \"defaults\": {\n                  \
+    \          \"custom\": {}\n                        },\n                      \
+    \  \"overrides\": []\n                    },\n                    \"fill\": 1,\n\
+    \                    \"fillGradient\": 0,\n                    \"gridPos\": {\n\
+    \                        \"h\": 8,\n                        \"w\": 24,\n     \
+    \                   \"x\": 0,\n                        \"y\": 11\n           \
+    \         },\n                    \"hiddenSeries\": false,\n                 \
+    \   \"id\": 6,\n                    \"legend\": {\n                        \"\
+    avg\": false,\n                        \"current\": false,\n                 \
+    \       \"max\": false,\n                        \"min\": false,\n           \
+    \             \"show\": true,\n                        \"total\": false,\n   \
+    \                     \"values\": false\n                    },\n            \
+    \        \"lines\": true,\n                    \"linewidth\": 1,\n           \
+    \         \"links\": [],\n                    \"nullPointMode\": \"null\",\n \
+    \                   \"options\": {\n                        \"alertThreshold\"\
+    : true\n                    },\n                    \"paceLength\": 10,\n    \
+    \                \"percentage\": false,\n                    \"pluginVersion\"\
+    : \"7.4.3\",\n                    \"pointradius\": 2,\n                    \"\
+    points\": false,\n                    \"renderer\": \"flot\",\n              \
+    \      \"seriesOverrides\": [],\n                    \"spaceLength\": 10,\n  \
+    \                  \"stack\": false,\n                    \"steppedLine\": false,\n\
+    \                    \"targets\": [\n                        {\n             \
+    \               \"expr\": \"sum(increase(rollout_reconcile_count{job=\\\"argo-rollouts-metrics\\\
+    \", namespace=~\\\"$namespace\\\"}[10m]))\",\n                            \"format\"\
+    : \"time_series\",\n                            \"intervalFactor\": 1,\n     \
+    \                       \"refId\": \"A\"\n                        }\n        \
+    \            ],\n                    \"thresholds\": [],\n                   \
+    \ \"timeFrom\": null,\n                    \"timeRegions\": [],\n            \
+    \        \"timeShift\": null,\n                    \"title\": \"Reconcile Activity\"\
+    ,\n                    \"tooltip\": {\n                        \"shared\": true,\n\
+    \                        \"sort\": 0,\n                        \"value_type\"\
+    : \"individual\"\n                    },\n                    \"type\": \"graph\"\
+    ,\n                    \"xaxis\": {\n                        \"buckets\": null,\n\
+    \                        \"mode\": \"time\",\n                        \"name\"\
+    : null,\n                        \"show\": true,\n                        \"values\"\
+    : []\n                    },\n                    \"yaxes\": [\n             \
+    \           {\n                            \"format\": \"short\",\n          \
+    \                  \"label\": null,\n                            \"logBase\":\
+    \ 1,\n                            \"max\": null,\n                           \
+    \ \"min\": null,\n                            \"show\": true\n               \
+    \         },\n                        {\n                            \"format\"\
+    : \"short\",\n                            \"label\": null,\n                 \
+    \           \"logBase\": 1,\n                            \"max\": null,\n    \
+    \                        \"min\": null,\n                            \"show\"\
+    : true\n                        }\n                    ],\n                  \
+    \  \"yaxis\": {\n                        \"align\": false,\n                 \
+    \       \"alignLevel\": null\n                    }\n                },\n    \
+    \            {\n                    \"cards\": {\n                        \"cardPadding\"\
+    : null,\n                        \"cardRound\": null\n                    },\n\
+    \                    \"color\": {\n                        \"cardColor\": \"#b4ff00\"\
+    ,\n                        \"colorScale\": \"sqrt\",\n                       \
+    \ \"colorScheme\": \"interpolateSpectral\",\n                        \"exponent\"\
+    : 0.5,\n                        \"min\": null,\n                        \"mode\"\
+    : \"spectrum\"\n                    },\n                    \"dataFormat\": \"\
+    tsbuckets\",\n                    \"datasource\": \"$datasource\",\n         \
+    \           \"fieldConfig\": {\n                        \"defaults\": {\n    \
+    \                        \"custom\": {}\n                        },\n        \
+    \                \"overrides\": []\n                    },\n                 \
+    \   \"gridPos\": {\n                        \"h\": 8,\n                      \
+    \  \"w\": 24,\n                        \"x\": 0,\n                        \"y\"\
+    : 19\n                    },\n                    \"heatmap\": {},\n         \
+    \           \"hideZeroBuckets\": false,\n                    \"highlightCards\"\
+    : true,\n                    \"id\": 8,\n                    \"legend\": {\n \
+    \                       \"show\": false\n                    },\n            \
+    \        \"links\": [],\n                    \"reverseYBuckets\": false,\n   \
+    \                 \"targets\": [\n                        {\n                \
+    \            \"expr\": \"sum(increase(rollout_reconcile_bucket{namespace=~\\\"\
+    $namespace\\\"}[10m])) by (le)\",\n                            \"format\": \"\
+    heatmap\",\n                            \"intervalFactor\": 1,\n             \
+    \               \"legendFormat\": \"{{le}}\",\n                            \"\
+    refId\": \"A\"\n                        }\n                    ],\n          \
+    \          \"timeFrom\": null,\n                    \"timeShift\": null,\n   \
+    \                 \"title\": \"Reconciliation Performance\",\n               \
+    \     \"tooltip\": {\n                        \"show\": true,\n              \
+    \          \"showHistogram\": false\n                    },\n                \
+    \    \"type\": \"graph\",\n                    \"xAxis\": {\n                \
+    \        \"show\": true\n                    },\n                    \"xBucketNumber\"\
+    : null,\n                    \"xBucketSize\": null,\n                    \"yAxis\"\
+    : {\n                        \"decimals\": null,\n                        \"format\"\
+    : \"short\",\n                        \"logBase\": 1,\n                      \
+    \  \"max\": null,\n                        \"min\": null,\n                  \
+    \      \"show\": true,\n                        \"splitFactor\": null\n      \
+    \              },\n                    \"yBucketBound\": \"auto\",\n         \
+    \           \"yBucketNumber\": null,\n                    \"yBucketSize\": null\n\
+    \                },\n                {\n                    \"aliasColors\": {},\n\
+    \                    \"bars\": false,\n                    \"dashLength\": 10,\n\
+    \                    \"dashes\": false,\n                    \"datasource\": \"\
+    $datasource\",\n                    \"fieldConfig\": {\n                     \
+    \   \"defaults\": {\n                            \"custom\": {}\n            \
+    \            },\n                        \"overrides\": []\n                 \
+    \   },\n                    \"fill\": 1,\n                    \"fillGradient\"\
+    : 0,\n                    \"gridPos\": {\n                        \"h\": 6,\n\
+    \                        \"w\": 24,\n                        \"x\": 0,\n     \
+    \                   \"y\": 27\n                    },\n                    \"\
+    hiddenSeries\": false,\n                    \"id\": 12,\n                    \"\
+    legend\": {\n                        \"avg\": false,\n                       \
+    \ \"current\": false,\n                        \"max\": false,\n             \
+    \           \"min\": false,\n                        \"show\": true,\n       \
+    \                 \"total\": false,\n                        \"values\": false\n\
+    \                    },\n                    \"lines\": true,\n              \
+    \      \"linewidth\": 1,\n                    \"links\": [],\n               \
+    \     \"nullPointMode\": \"null\",\n                    \"options\": {\n     \
+    \                   \"alertThreshold\": true\n                    },\n       \
+    \             \"paceLength\": 10,\n                    \"percentage\": false,\n\
+    \                    \"pluginVersion\": \"7.4.3\",\n                    \"pointradius\"\
+    : 2,\n                    \"points\": false,\n                    \"renderer\"\
+    : \"flot\",\n                    \"seriesOverrides\": [],\n                  \
+    \  \"spaceLength\": 10,\n                    \"stack\": false,\n             \
+    \       \"steppedLine\": false,\n                    \"targets\": [\n        \
+    \                {\n                            \"expr\": \"go_memstats_heap_alloc_bytes{job=\\\
+    \"argo-rollouts-metrics\\\", namespace=~\\\"$namespace\\\"}\",\n             \
+    \               \"format\": \"time_series\",\n                            \"intervalFactor\"\
+    : 1,\n                            \"refId\": \"A\"\n                        }\n\
+    \                    ],\n                    \"thresholds\": [],\n           \
+    \         \"timeFrom\": null,\n                    \"timeRegions\": [],\n    \
+    \                \"timeShift\": null,\n                    \"title\": \"Memory\
+    \ Used\",\n                    \"tooltip\": {\n                        \"shared\"\
+    : true,\n                        \"sort\": 0,\n                        \"value_type\"\
+    : \"individual\"\n                    },\n                    \"type\": \"graph\"\
+    ,\n                    \"xaxis\": {\n                        \"buckets\": null,\n\
+    \                        \"mode\": \"time\",\n                        \"name\"\
+    : null,\n                        \"show\": true,\n                        \"values\"\
+    : []\n                    },\n                    \"yaxes\": [\n             \
+    \           {\n                            \"format\": \"short\",\n          \
+    \                  \"label\": null,\n                            \"logBase\":\
+    \ 1,\n                            \"max\": null,\n                           \
+    \ \"min\": null,\n                            \"show\": true\n               \
+    \         },\n                        {\n                            \"format\"\
+    : \"short\",\n                            \"label\": null,\n                 \
+    \           \"logBase\": 1,\n                            \"max\": null,\n    \
+    \                        \"min\": null,\n                            \"show\"\
+    : true\n                        }\n                    ],\n                  \
+    \  \"yaxis\": {\n                        \"align\": false,\n                 \
+    \       \"alignLevel\": null\n                    }\n                }\n     \
+    \       ]\n        }\n    ],\n    \"schemaVersion\": 27,\n    \"tags\": [\n  \
+    \      \"GitOps\"\n    ],\n    \"style\": \"dark\",\n    \"templating\": {\n \
+    \       \"list\": [\n            {\n                \"current\": {\n         \
+    \           \"text\": \"default\",\n                    \"value\": \"default\"\
+    \n                },\n                \"hide\": 0,\n                \"label\"\
+    : \"Data source\",\n                \"name\": \"datasource\",\n              \
+    \  \"options\": [\n\n                ],\n                \"query\": \"prometheus\"\
+    ,\n                \"refresh\": 1,\n                \"regex\": \"\",\n       \
+    \         \"type\": \"datasource\"\n            },\n            {\n          \
+    \      \"allValue\": \".+\",\n                \"current\": {\n               \
+    \     \"selected\": true,\n                    \"text\": \"All\",\n          \
+    \          \"value\": \"$__all\"\n                },\n                \"datasource\"\
+    : \"$datasource\",\n                \"definition\": \"label_values(rollout_info,\
+    \ namespace)\",\n                \"description\": \"namespace\",\n           \
+    \     \"error\": null,\n                \"hide\": 0,\n                \"includeAll\"\
+    : true,\n                \"label\": \"namespace\",\n                \"multi\"\
+    : false,\n                \"name\": \"namespace\",\n                \"options\"\
+    : [],\n                \"query\": \"label_values(rollout_info, namespace)\",\n\
+    \                \"refresh\": 0,\n                \"regex\": \"\",\n         \
+    \       \"skipUrlSync\": false,\n                \"sort\": 1,\n              \
+    \  \"tagValuesQuery\": \"\",\n                \"tags\": [],\n                \"\
+    tagsQuery\": \"\",\n                \"type\": \"query\",\n                \"useTags\"\
+    : false\n            }\n        ]\n    },\n    \"time\": {\n        \"from\":\
+    \ \"now-6h\",\n        \"to\": \"now\"\n    },\n    \"timepicker\": {},\n    \"\
+    timezone\": \"\",\n    \"title\": \"GitOps / Rollouts\",\n    \"uid\": \"1aRz2fghq\"\
+    ,\n    \"version\": 1\n}\n"
+kind: ConfigMap
+metadata:
+  labels:
+    console.openshift.io/dashboard: 'true'
+    operator.argoproj.io/tracked-by: argocd
+  name: gitops-rollouts
+  namespace: openshift-config-managed

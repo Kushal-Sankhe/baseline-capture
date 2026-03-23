@@ -1,0 +1,22 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: nvidia-gpu-operator-7whmm
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: nvidia-gpu-operator
+  name: olm.og.nvidia-gpu-operator-7whmm.admin-bSKmm3euDVoBcD8r4a5RX1pPvzrXlC8ES6YDim
+rules:
+- apiGroups:
+  - nvidia.com
+  resources:
+  - clusterpolicies
+  verbs:
+  - '*'
+- apiGroups:
+  - nvidia.com
+  resources:
+  - nvidiadrivers
+  verbs:
+  - '*'

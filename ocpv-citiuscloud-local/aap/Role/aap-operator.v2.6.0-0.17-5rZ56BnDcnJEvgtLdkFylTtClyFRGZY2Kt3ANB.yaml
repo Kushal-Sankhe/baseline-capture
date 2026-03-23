@@ -1,0 +1,346 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: aap-operator.v2.6.0-0.1772556720
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: aap
+    olm.permissions.hash: 5R9kDUeZS4PIIqmNTvGAwqOUOZ5orQWJCZxkhr
+    operators.coreos.com/ansible-automation-platform-operator.aap: ''
+  name: aap-operator.v2.6.0-0.17-5rZ56BnDcnJEvgtLdkFylTtClyFRGZY2Kt3ANB
+  namespace: aap
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  - pods
+  - pods/exec
+  - pods/log
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - daemonsets
+  - replicasets
+  - statefulsets
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - route.openshift.io
+  resources:
+  - routes
+  - routes/custom-host
+  verbs:
+  - get
+  - list
+  - create
+  - delete
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - ''
+  - rbac.authorization.k8s.io
+  resources:
+  - pods
+  - services
+  - services/finalizers
+  - serviceaccounts
+  - endpoints
+  - persistentvolumeclaims
+  - events
+  - configmaps
+  - secrets
+  - roles
+  - rolebindings
+  verbs:
+  - get
+  - list
+  - create
+  - delete
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - apps
+  - networking.k8s.io
+  resources:
+  - deployments
+  - daemonsets
+  - replicasets
+  - statefulsets
+  - ingresses
+  verbs:
+  - get
+  - list
+  - create
+  - delete
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - pods/exec
+  - pods/attach
+  - pods/log
+  verbs:
+  - create
+  - get
+- apiGroups:
+  - ''
+  - batch
+  - extensions
+  resources:
+  - jobs
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - aap.ansible.com
+  resources:
+  - ansibleautomationplatforms
+  - ansibleautomationplatforms/status
+  - ansibleautomationplatforms/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollers
+  - automationcontrollers/status
+  - automationcontrollers/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - automationhub.ansible.com
+  resources:
+  - automationhubs
+  - automationhubs/status
+  - automationhubs/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - eda.ansible.com
+  resources:
+  - edas
+  - edas/status
+  - edas/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - lightspeed.ansible.com
+  resources:
+  - ansiblelightspeeds
+  - ansiblelightspeeds/status
+  - ansiblelightspeeds/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - mcpserver.ansible.com
+  resources:
+  - ansiblemcpservers
+  - ansiblemcpservers/status
+  - ansiblemcpservers/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - aap.ansible.com
+  resources:
+  - ansibleautomationplatformbackups
+  - ansibleautomationplatformbackups/status
+  - ansibleautomationplatformbackups/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollerbackups
+  - automationcontrollerbackups/status
+  - automationcontrollerbackups/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - automationhub.ansible.com
+  resources:
+  - automationhubbackups
+  - automationhubbackups/status
+  - automationhubbackups/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - eda.ansible.com
+  resources:
+  - edabackups
+  - edabackups/status
+  - edabackups/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - aap.ansible.com
+  resources:
+  - ansibleautomationplatformrestores
+  - ansibleautomationplatformrestores/status
+  - ansibleautomationplatformrestores/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - automationcontroller.ansible.com
+  resources:
+  - automationcontrollerrestores
+  - automationcontrollerrestores/status
+  - automationcontrollerrestores/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - automationhub.ansible.com
+  resources:
+  - automationhubrestores
+  - automationhubrestores/status
+  - automationhubrestores/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - eda.ansible.com
+  resources:
+  - edarestores
+  - edarestores/status
+  - edarestores/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch

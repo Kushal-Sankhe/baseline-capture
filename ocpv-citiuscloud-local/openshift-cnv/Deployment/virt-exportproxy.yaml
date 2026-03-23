@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: compute
+    app.kubernetes.io/managed-by: virt-operator
+    app.kubernetes.io/name: virt-exportproxy
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    kubevirt.io: virt-exportproxy
+  name: virt-exportproxy
+  namespace: openshift-cnv
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      kubevirt.io: virt-exportproxy
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/virt-exportproxy-rhel9@sha256:a28a7b69c80f23d4a0657b994b2ec7b2f3be0966a774bba44997fa6905ab39a4
+        livenessProbe: null
+        name: exportproxy
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 5m
+            memory: 150Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/virt-exportproxy/certificates
+          name: kubevirt-exportproxy-certs
+          readOnly: true
+        - mountPath: /profile-data
+          name: profile-data
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: kubevirt-exportproxy
+      volumes:
+      - name: kubevirt-exportproxy-certs
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: kubevirt-exportproxy-certs
+      - emptyDir: {}
+        name: profile-data

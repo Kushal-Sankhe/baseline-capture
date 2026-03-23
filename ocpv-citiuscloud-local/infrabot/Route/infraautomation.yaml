@@ -1,0 +1,16 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels: {}
+  name: infraautomation
+  namespace: infrabot
+spec:
+  host: infraautomation.infrabot.citiuscloud.local
+  port:
+    targetPort: http-internal
+  tls:
+    termination: edge
+  to:
+    kind: Service
+    name: infraautomation
+    weight: 100

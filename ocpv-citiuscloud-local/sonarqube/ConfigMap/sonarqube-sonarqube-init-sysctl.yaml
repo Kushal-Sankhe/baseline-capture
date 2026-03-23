@@ -1,0 +1,26 @@
+apiVersion: v1
+data:
+  init_sysctl.sh: "set -o errexit\nset -o xtrace\nvmMaxMapCount=524288\nif [[ \"$(sysctl\
+    \ -n vm.max_map_count)\" -lt $vmMaxMapCount ]]; then\n  sysctl -w vm.max_map_count=$vmMaxMapCount\n\
+    \  if [[ \"$(sysctl -n vm.max_map_count)\" -lt $vmMaxMapCount ]]; then\n    echo\
+    \ \"Failed to set initSysctl.vmMaxMapCount\"; exit 1\n  fi\nfi\nfsFileMax=131072\n\
+    if [[ \"$(sysctl -n fs.file-max)\" -lt $fsFileMax ]]; then\n  sysctl -w fs.file-max=$fsFileMax\n\
+    \  if [[ \"$(sysctl -n fs.file-max)\" -lt $fsFileMax ]]; then\n    echo \"Failed\
+    \ to set initSysctl.fsFileMax\"; exit 1\n  fi\nfi\nnofile=131072\nif [[ \"$(ulimit\
+    \ -n)\" != \"unlimited\" ]]; then\n  if [[ \"$(ulimit -n)\" -lt $nofile ]]; then\n\
+    \    ulimit -n $nofile\n    if [[ \"$(ulimit -n)\" -lt $nofile ]]; then\n    \
+    \  echo \"Failed to set initSysctl.nofile\"; exit 1\n    fi\n  fi\nfi\nnproc=8192\n\
+    if [[ \"$(ulimit -u)\" != \"unlimited\" ]]; then\n  if [[ \"$(ulimit -u)\" -lt\
+    \ $nproc ]]; then\n    ulimit -u $nproc\n    if [[ \"$(ulimit -u)\" -lt $nproc\
+    \ ]]; then\n      echo \"Failed to set initSysctl.nproc\"; exit 1\n    fi\n  fi\n\
+    fi"
+kind: ConfigMap
+metadata:
+  labels:
+    app: sonarqube
+    app.kubernetes.io/managed-by: Helm
+    chart: sonarqube-2025.6.0
+    heritage: Helm
+    release: sonarqube
+  name: sonarqube-sonarqube-init-sysctl
+  namespace: sonarqube

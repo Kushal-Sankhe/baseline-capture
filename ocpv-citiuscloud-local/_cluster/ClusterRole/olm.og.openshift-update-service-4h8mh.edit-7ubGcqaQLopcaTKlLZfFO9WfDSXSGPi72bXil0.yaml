@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-update-service-4h8mh
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-update-service
+  name: olm.og.openshift-update-service-4h8mh.edit-7ubGcqaQLopcaTKlLZfFO9WfDSXSGPi72bXil0
+rules:
+- apiGroups:
+  - updateservice.operator.openshift.io
+  resources:
+  - updateservices
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

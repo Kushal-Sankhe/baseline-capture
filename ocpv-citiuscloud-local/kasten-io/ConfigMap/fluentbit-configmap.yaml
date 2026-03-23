@@ -1,0 +1,21 @@
+apiVersion: v1
+data:
+  fluentbit.conf: "[SERVICE]\n    HTTP_Server On\n    HTTP_Listen 0.0.0.0\n    HTTP_PORT\
+    \ 24225\n\n[INPUT]\n    Name tcp\n    Listen 0.0.0.0\n    Port 24224\n\n[OUTPUT]\n\
+    \    Name stdout\n    Match *\n\n[OUTPUT]\n    Name file\n    Match *\n    File\
+    \ /mnt/k10state/k10.log\n"
+  logrotate.conf: "/mnt/k10state/k10.log {\n  create\n  missingok\n  rotate 6\n  size\
+    \ 1G\n}\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: fluentbit-configmap
+  namespace: kasten-io

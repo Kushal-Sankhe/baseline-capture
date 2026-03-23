@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/managed-by: cluster-monitoring-operator
+    app.kubernetes.io/name: prometheus-operator
+    app.kubernetes.io/part-of: openshift-monitoring
+    app.kubernetes.io/version: 0.81.0
+  name: prometheus-operator
+  namespace: openshift-monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/name: prometheus-operator
+      app.kubernetes.io/part-of: openshift-monitoring
+  template:
+    spec:
+      containers:
+      - env:
+        - name: GOGC
+          value: '30'
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:133cf7ed96e362638de935095a7179d2ed0c7c6cfbfc65ea5c9942d48aaed4c5
+        livenessProbe: null
+        name: prometheus-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 5m
+            memory: 150Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe: null
+        volumeMounts: []
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 15Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: prometheus-operator-tls
+          readOnly: true
+        - mountPath: /etc/tls/client
+          name: metrics-client-ca
+          readOnly: true
+        - mountPath: /etc/kube-rbac-policy
+          name: prometheus-operator-kube-rbac-proxy-config
+          readOnly: true
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: prometheus-operator
+      volumes:
+      - name: prometheus-operator-tls
+        secret:
+          defaultMode: 420
+          secretName: prometheus-operator-tls
+      - name: prometheus-operator-kube-rbac-proxy-config
+        secret:
+          defaultMode: 420
+          secretName: prometheus-operator-kube-rbac-proxy-config
+      - configMap:
+          defaultMode: 420
+          name: metrics-client-ca
+        name: metrics-client-ca

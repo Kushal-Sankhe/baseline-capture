@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: dummy-apm-app
+    app.kubernetes.io/component: dummy-apm-app
+    app.kubernetes.io/instance: dummy-apm-app
+  name: dummy-apm-app
+  namespace: apm-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      deployment: dummy-apm-app
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: image-registry.openshift-image-registry.svc:5000/apm-demo/dummy-apm-app@sha256:877ab135ac3b1203728506cd7608bbaed9b0968f5078d98c696f0934ba895753
+        livenessProbe: null
+        name: dummy-apm-app
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

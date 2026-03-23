@@ -1,0 +1,298 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-cluster-observability-operator-fvzjf
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-cluster-observability-operator
+  name: olm.og.openshift-cluster-observability-operator-fvzjf.view-5laO75pFzAIdKgSxYiECNL6SNMcxMt1WEQd0Kh
+rules:
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - persesdatasources.perses.dev
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - perses.dev
+  resources:
+  - persesdatasources
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - alertmanagerconfigs.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - alertmanagerconfigs
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - prometheusrules.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - prometheusrules
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - persesdashboards.perses.dev
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - perses.dev
+  resources:
+  - persesdashboards
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - thanosqueriers.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - thanosqueriers
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - thanosrulers.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - thanosrulers
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - scrapeconfigs.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - scrapeconfigs
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - persesglobaldatasources.perses.dev
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - perses.dev
+  resources:
+  - persesglobaldatasources
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - prometheuses.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - prometheuses
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - monitoringstacks.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - monitoringstacks
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - servicemonitors.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - servicemonitors
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - alertmanagers.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - alertmanagers
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - perses.perses.dev
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - perses.dev
+  resources:
+  - perses
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - probes.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - probes
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - observabilityinstallers.observability.openshift.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - observability.openshift.io
+  resources:
+  - observabilityinstallers
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - uiplugins.observability.openshift.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - observability.openshift.io
+  resources:
+  - uiplugins
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - prometheusagents.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - prometheusagents
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - podmonitors.monitoring.rhobs
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - podmonitors
+  verbs:
+  - get
+  - list
+  - watch

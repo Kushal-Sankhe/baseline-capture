@@ -1,0 +1,22 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels: {}
+  name: system:openshift:operator:etcd-backup-role
+rules:
+- apiGroups:
+  - operator.openshift.io
+  resources:
+  - etcdbackups
+  - etcdbackups/status
+  - etcdbackups/finalizers
+  verbs:
+  - create
+  - update
+  - delete
+- apiGroups:
+  - batch
+  resources:
+  - jobs/finalizers
+  verbs:
+  - update

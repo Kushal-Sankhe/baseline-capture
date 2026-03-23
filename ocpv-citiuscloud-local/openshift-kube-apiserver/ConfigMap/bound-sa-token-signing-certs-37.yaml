@@ -1,0 +1,37 @@
+apiVersion: v1
+data:
+  service-account-001.pub: '-----BEGIN RSA PUBLIC KEY-----
+
+    MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwZgMitW9aNfhFkP/7ROh
+
+    bN2q+44qjlSUBxyVRw8lzEllD+lnLFfCxDo535bElsn7EjiXsGxKvyc4cdgZUB1H
+
+    8v6MXVoqhb7HlKB8UuvPQX5Gw8H5+s3Ru28zWEyvSaMrOYKupeCNu2ADwAR9VXE3
+
+    yNQDxesSkzOry36VQvBKZv2NcVu3eJTw13MuW6vhHRVPQQHOMW34wCtQ8qn3OJ4p
+
+    Xb4gqJgyajS0md9krbk7gBL8sdeum4ynx3asbBXpRl3n47JkDm01+v14GJm9VSS0
+
+    0YYkwjxOk/LU9RTnKHv9pAuflxWJd3npCw5GK6dOd2QrMIMFe4UEzP78IAG3k/qy
+
+    30PTcEl1iF7BvV7xe9AK5OAK+CAHtZlvDwE0RYkLbIWQklpdXLcyGNrUVVSCBg71
+
+    oFn4+cqOtOR8bqM2edjvSeF+RshV3VZsoCYJ3HG7w+27ZRk5ED/eCd47bdglw/DH
+
+    Lx2MQy7Vp/sHFg5kETRW3omyAWLl9asZxKVyzj4XDEfp0Y59L4a06SYRFRYIL4//
+
+    Jij/j402RWfu8Xkn+DG8iuhOWHTOn3/crL1S7zcdxx5zdiaxQq/8/Mx7cw2jnFkB
+
+    v7O6gAEctr3IvbArUEoAJFDO3/+4CAbHIGvEL29A3E9C8QKvpwDFgcoHlCi+WpbM
+
+    yRvDc8qRrdftXc2Q5642e7ECAwEAAQ==
+
+    -----END RSA PUBLIC KEY-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    operator.openshift.io/controller-instance-name: kube-apiserver-RevisionController
+  name: bound-sa-token-signing-certs-37
+  namespace: openshift-kube-apiserver

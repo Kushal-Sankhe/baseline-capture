@@ -1,0 +1,34 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: cephcsi-operator.v4.19.6-rhodf
+  namespace: openshift-storage
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cephcsi-operator.v4.19.6-rhodf
+subjects:
+- kind: ServiceAccount
+  name: ceph-csi-cephfs-ctrlplugin-sa
+- kind: ServiceAccount
+  name: ceph-csi-cephfs-nodeplugin-sa
+- kind: ServiceAccount
+  name: ceph-csi-controller-manager
+- kind: ServiceAccount
+  name: ceph-csi-nfs-ctrlplugin-sa
+- kind: ServiceAccount
+  name: ceph-csi-nfs-nodeplugin-sa
+- kind: ServiceAccount
+  name: ceph-csi-rbd-ctrlplugin-sa
+- kind: ServiceAccount
+  name: ceph-csi-rbd-nodeplugin-sa
+- kind: ServiceAccount
+  name: ceph-csi-cephfs-ctrlplugin-sa
+- kind: ServiceAccount
+  name: ceph-csi-controller-manager
+- kind: ServiceAccount
+  name: ceph-csi-rbd-ctrlplugin-sa
+- kind: ServiceAccount
+  name: ceph-csi-rbd-nodeplugin-sa

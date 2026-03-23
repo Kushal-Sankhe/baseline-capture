@@ -1,0 +1,184 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels: {}
+  name: cluster-node-tuning-operator
+rules:
+- apiGroups:
+  - tuned.openshift.io
+  resources:
+  - tuneds
+  verbs:
+  - create
+  - get
+  - delete
+  - list
+  - update
+  - watch
+  - patch
+- apiGroups:
+  - tuned.openshift.io
+  resources:
+  - tuneds/finalizers
+  - tuneds/status
+  verbs:
+  - update
+- apiGroups:
+  - tuned.openshift.io
+  resources:
+  - profiles
+  verbs:
+  - create
+  - get
+  - delete
+  - list
+  - update
+  - watch
+  - patch
+- apiGroups:
+  - tuned.openshift.io
+  resources:
+  - profiles/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - apps
+  resources:
+  - daemonsets
+  verbs:
+  - create
+  - get
+  - delete
+  - list
+  - update
+  - watch
+- apiGroups:
+  - security.openshift.io
+  resources:
+  - securitycontextconstraints
+  verbs:
+  - use
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  - events
+  verbs:
+  - create
+  - get
+  - delete
+  - list
+  - update
+  - watch
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - nodes/metrics
+  - nodes/specs
+  verbs:
+  - get
+- apiGroups:
+  - config.openshift.io
+  resources:
+  - clusteroperators
+  - infrastructures
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+- apiGroups:
+  - config.openshift.io
+  resources:
+  - clusteroperators/status
+  - clusteroperators/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - config.openshift.io
+  resources:
+  - infrastructures/status
+  verbs:
+  - update
+- apiGroups:
+  - machineconfiguration.openshift.io
+  resources:
+  - kubeletconfigs
+  - machineconfigs
+  verbs:
+  - create
+  - get
+  - delete
+  - list
+  - update
+  - watch
+- apiGroups:
+  - machineconfiguration.openshift.io
+  resources:
+  - machineconfigpools
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - create
+  - get
+  - update
+  - patch
+- apiGroups:
+  - node.k8s.io
+  resources:
+  - runtimeclasses
+  verbs:
+  - create
+  - get
+  - delete
+  - list
+  - update
+  - watch
+- apiGroups:
+  - performance.openshift.io
+  resources:
+  - '*'
+  verbs:
+  - '*'
+- apiGroups:
+  - operators.coreos.com
+  resources:
+  - clusterserviceversions
+  - operatorgroups
+  - subscriptions
+  verbs:
+  - get
+  - delete
+  - list
+  - update
+  - watch
+- apiGroups:
+  - config.openshift.io
+  resources:
+  - clusterversions
+  - featuregates
+  verbs:
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - replicasets
+  verbs:
+  - get

@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: forklift
+    service: forklift-services
+  name: forklift-services
+  namespace: openshift-mtv
+spec:
+  ports:
+  - name: api-https
+    port: 8443
+    protocol: TCP
+    targetPort: 8444
+  selector:
+    app: forklift
+    service: forklift-api
+  type: ClusterIP

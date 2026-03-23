@@ -1,0 +1,34 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-workload-availability-4sfrj
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-workload-availability
+  name: olm.og.openshift-workload-availability-4sfrj.admin-bJrsQiHjbhRySlKRWQCB4X87nd8NQhzS14VFpE
+rules:
+- apiGroups:
+  - remediation.medik8s.io
+  resources:
+  - nodehealthchecks
+  verbs:
+  - '*'
+- apiGroups:
+  - self-node-remediation.medik8s.io
+  resources:
+  - selfnoderemediationtemplates
+  verbs:
+  - '*'
+- apiGroups:
+  - self-node-remediation.medik8s.io
+  resources:
+  - selfnoderemediationconfigs
+  verbs:
+  - '*'
+- apiGroups:
+  - self-node-remediation.medik8s.io
+  resources:
+  - selfnoderemediations
+  verbs:
+  - '*'

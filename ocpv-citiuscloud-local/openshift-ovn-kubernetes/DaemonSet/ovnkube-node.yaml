@@ -1,0 +1,377 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    networkoperator.openshift.io/generates-operator-status: stand-alone
+  name: ovnkube-node
+  namespace: openshift-ovn-kubernetes
+spec:
+  selector:
+    matchLabels:
+      app: ovnkube-node
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OVN_LOG_LEVEL
+          value: info
+        - name: K8S_NODE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8153a67f4f2a82ef6310f397940278ee2ba6cc27e1ed2415c14bd92897d34c18
+        livenessProbe: null
+        name: ovn-controller
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 300Mi
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - mountPath: /ovnkube-lib
+          name: ovnkube-script-lib
+        - mountPath: /run/openvswitch
+          name: run-openvswitch
+        - mountPath: /run/ovn/
+          name: run-ovn
+        - mountPath: /etc/openvswitch
+          name: etc-openvswitch
+        - mountPath: /etc/ovn/
+          name: etc-openvswitch
+        - mountPath: /var/lib/openvswitch
+          name: var-lib-openvswitch
+        - mountPath: /env
+          name: env-overrides
+        - mountPath: /var/log/ovn/
+          name: node-log
+        - mountPath: /dev/log
+          name: log-socket
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8153a67f4f2a82ef6310f397940278ee2ba6cc27e1ed2415c14bd92897d34c18
+        livenessProbe: null
+        name: ovn-acl-logging
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /ovnkube-lib
+          name: ovnkube-script-lib
+        - mountPath: /var/log/ovn/
+          name: node-log
+        - mountPath: /run/ovn/
+          name: run-ovn
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy-node
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /ovnkube-lib
+          name: ovnkube-script-lib
+        - mountPath: /etc/pki/tls/metrics-cert
+          name: ovn-node-metrics-cert
+          readOnly: true
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy-ovn-metrics
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /ovnkube-lib
+          name: ovnkube-script-lib
+        - mountPath: /etc/pki/tls/metrics-cert
+          name: ovn-node-metrics-cert
+          readOnly: true
+      - env:
+        - name: OVN_LOG_LEVEL
+          value: info
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8153a67f4f2a82ef6310f397940278ee2ba6cc27e1ed2415c14bd92897d34c18
+        livenessProbe: null
+        name: northd
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 70Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /ovnkube-lib
+          name: ovnkube-script-lib
+        - mountPath: /etc/ovn
+          name: etc-openvswitch
+        - mountPath: /var/log/ovn
+          name: node-log
+        - mountPath: /run/ovn/
+          name: run-ovn
+        - mountPath: /env
+          name: env-overrides
+      - env:
+        - name: OVN_LOG_LEVEL
+          value: info
+        - name: K8S_NODE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8153a67f4f2a82ef6310f397940278ee2ba6cc27e1ed2415c14bd92897d34c18
+        livenessProbe: null
+        name: nbdb
+        readinessProbe:
+          exec:
+            command:
+            - /bin/bash
+            - -c
+            - 'set -xeo pipefail
+
+              . /ovnkube-lib/ovnkube-lib.sh || exit 1
+
+              ovndb-readiness-probe "nb"
+
+              '
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 10m
+            memory: 300Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /ovnkube-lib
+          name: ovnkube-script-lib
+        - mountPath: /etc/ovn/
+          name: etc-openvswitch
+        - mountPath: /var/log/ovn
+          name: node-log
+        - mountPath: /run/ovn/
+          name: run-ovn
+        - mountPath: /env
+          name: env-overrides
+      - env:
+        - name: OVN_LOG_LEVEL
+          value: info
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8153a67f4f2a82ef6310f397940278ee2ba6cc27e1ed2415c14bd92897d34c18
+        livenessProbe: null
+        name: sbdb
+        readinessProbe:
+          exec:
+            command:
+            - /bin/bash
+            - -c
+            - 'set -xeo pipefail
+
+              . /ovnkube-lib/ovnkube-lib.sh || exit 1
+
+              ovndb-readiness-probe "sb"
+
+              '
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 10m
+            memory: 300Mi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /ovnkube-lib
+          name: ovnkube-script-lib
+        - mountPath: /etc/ovn/
+          name: etc-openvswitch
+        - mountPath: /run/ovn/
+          name: run-ovn
+        - mountPath: /var/log/ovn
+          name: node-log
+        - mountPath: /env
+          name: env-overrides
+      - env:
+        - name: KUBERNETES_SERVICE_PORT
+          value: '6443'
+        - name: KUBERNETES_SERVICE_HOST
+          value: api-int.ocpv.citiuscloud.local
+        - name: OVN_CONTROLLER_INACTIVITY_PROBE
+          value: '180000'
+        - name: OVN_KUBE_LOG_LEVEL
+          value: '4'
+        - name: K8S_NODE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8153a67f4f2a82ef6310f397940278ee2ba6cc27e1ed2415c14bd92897d34c18
+        livenessProbe: null
+        name: ovnkube-controller
+        readinessProbe:
+          exec:
+            command:
+            - /bin/bash
+            - -c
+            - '#!/bin/bash
+
+              test -f /etc/cni/net.d/10-ovn-kubernetes.conf
+
+              '
+          failureThreshold: 3
+          initialDelaySeconds: 5
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 600Mi
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - mountPath: /ovnkube-lib
+          name: ovnkube-script-lib
+        - mountPath: /var/lib/kubelet
+          mountPropagation: HostToContainer
+          name: host-kubelet
+          readOnly: true
+        - mountPath: /etc/systemd/system
+          name: systemd-units
+          readOnly: true
+        - mountPath: /host
+          mountPropagation: HostToContainer
+          name: host-slash
+          readOnly: true
+        - mountPath: /run/ovn-kubernetes/
+          name: host-run-ovn-kubernetes
+        - mountPath: /run/netns
+          mountPropagation: HostToContainer
+          name: host-run-netns
+          readOnly: true
+        - mountPath: /run/systemd/private
+          mountPropagation: HostToContainer
+          name: run-systemd
+          readOnly: true
+          subPath: private
+        - mountPath: /cni-bin-dir
+          name: host-cni-bin
+        - mountPath: /etc/cni/net.d
+          name: host-cni-netd
+        - mountPath: /var/lib/cni/networks/ovn-k8s-cni-overlay
+          name: host-var-lib-cni-networks-ovn-kubernetes
+        - mountPath: /run/openvswitch
+          name: run-openvswitch
+        - mountPath: /var/log/ovnkube/
+          name: etc-openvswitch
+        - mountPath: /run/ovn/
+          name: run-ovn
+        - mountPath: /etc/openvswitch
+          name: etc-openvswitch
+        - mountPath: /etc/ovn/
+          name: etc-openvswitch
+        - mountPath: /var/lib/openvswitch
+          name: var-lib-openvswitch
+        - mountPath: /run/ovnkube-config/
+          name: ovnkube-config
+        - mountPath: /env
+          name: env-overrides
+      securityContext: {}
+      serviceAccountName: ovn-kubernetes-node
+      volumes:
+      - hostPath:
+          path: /var/lib/kubelet
+          type: ''
+        name: host-kubelet
+      - hostPath:
+          path: /etc/systemd/system
+          type: ''
+        name: systemd-units
+      - hostPath:
+          path: /
+          type: ''
+        name: host-slash
+      - hostPath:
+          path: /run/netns
+          type: ''
+        name: host-run-netns
+      - hostPath:
+          path: /run/systemd
+          type: ''
+        name: run-systemd
+      - hostPath:
+          path: /var/lib/openvswitch/data
+          type: ''
+        name: var-lib-openvswitch
+      - hostPath:
+          path: /var/lib/ovn-ic/etc
+          type: ''
+        name: etc-openvswitch
+      - hostPath:
+          path: /var/run/openvswitch
+          type: ''
+        name: run-openvswitch
+      - hostPath:
+          path: /var/run/ovn-ic
+          type: ''
+        name: run-ovn
+      - hostPath:
+          path: /var/log/ovn
+          type: ''
+        name: node-log
+      - hostPath:
+          path: /dev/log
+          type: ''
+        name: log-socket
+      - hostPath:
+          path: /run/ovn-kubernetes
+          type: ''
+        name: host-run-ovn-kubernetes
+      - hostPath:
+          path: /var/lib/cni/bin
+          type: ''
+        name: host-cni-bin
+      - hostPath:
+          path: /var/run/multus/cni/net.d
+          type: ''
+        name: host-cni-netd
+      - hostPath:
+          path: /var/lib/cni/networks/ovn-k8s-cni-overlay
+          type: ''
+        name: host-var-lib-cni-networks-ovn-kubernetes
+      - configMap:
+          defaultMode: 420
+          name: ovnkube-config
+        name: ovnkube-config
+      - configMap:
+          defaultMode: 420
+          name: env-overrides
+          optional: true
+        name: env-overrides
+      - name: ovn-node-metrics-cert
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: ovn-node-metrics-cert
+      - configMap:
+          defaultMode: 484
+          name: ovnkube-script-lib
+        name: ovnkube-script-lib

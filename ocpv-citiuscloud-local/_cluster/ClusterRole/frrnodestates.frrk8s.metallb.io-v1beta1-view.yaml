@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-23806ab78992d02d-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: frrnodestates.frrk8s.metallb.io-v1beta1-view
+rules:
+- apiGroups:
+  - frrk8s.metallb.io
+  resources:
+  - frrnodestates
+  verbs:
+  - get
+  - list
+  - watch

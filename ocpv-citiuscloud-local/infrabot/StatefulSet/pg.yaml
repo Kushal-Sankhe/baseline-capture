@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels: {}
+  name: pg
+  namespace: infrabot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pg
+  serviceName: postgres
+  template:
+    spec:
+      containers:
+      - env:
+        - name: PGDATA
+          value: /var/lib/postgresql/data/pgdata
+        image: postgres:14
+        livenessProbe: null
+        name: postgres
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: pg-data
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      creationTimestamp: null
+      name: pg-data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 10Gi
+      storageClassName: ocs-storagecluster-ceph-rbd
+      volumeMode: Filesystem
+    status:
+      phase: Pending

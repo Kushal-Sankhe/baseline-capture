@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels: {}
+  name: openshift-network-public-role
+  namespace: openshift-config-managed
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - openshift-network-features
+  resources:
+  - configmaps
+  verbs:
+  - get

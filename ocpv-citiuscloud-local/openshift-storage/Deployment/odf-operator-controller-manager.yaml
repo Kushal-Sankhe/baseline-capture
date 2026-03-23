@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/name: odf-operator
+    control-plane: controller-manager
+    olm.deployment-spec-hash: 7lDHbGpOcexWOrQ1IjGGAir5bX0GS9xNro2Ww3
+    olm.managed: 'true'
+    olm.owner: odf-operator.v4.19.5-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    operators.coreos.com/odf-operator.openshift-storage: ''
+  name: odf-operator-controller-manager
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: PKGS_CONFIG_MAP_NAME
+          value: odf-operator-pkgs-config-4.19.5-rhodf
+        - name: OPERATOR_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: OPERATOR_CONDITION_NAME
+          value: odf-operator.v4.19.5-rhodf
+        envFrom:
+        - configMapRef:
+            name: odf-operator-manager-config
+        image: registry.redhat.io/odf4/odf-rhel9-operator@sha256:d279a8285a543137bb33a817d914e31b694129813dbb3aaa0ce42ff45777d479
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 90
+        resources:
+          limits:
+            cpu: 200m
+            memory: 300Mi
+          requests:
+            cpu: 200m
+            memory: 200Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: cert
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: odf-operator-controller-manager
+      volumes:
+      - name: cert
+        secret:
+          defaultMode: 420
+          secretName: odf-operator-webhook-server-cert

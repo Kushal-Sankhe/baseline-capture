@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-9a9d678dee4f5a86-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: operatorconfigs.csi.ceph.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - csi.ceph.io
+  resources:
+  - operatorconfigs
+  verbs:
+  - '*'

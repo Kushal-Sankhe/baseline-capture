@@ -1,0 +1,465 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/component: state
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    component: state
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: state-svc
+  namespace: kasten-io
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: k10
+      component: state
+      release: k10
+      run: state-svc
+  template:
+    spec:
+      containers:
+      - env:
+        - name: VERSION
+          valueFrom:
+            configMapKeyRef:
+              key: version
+              name: k10-config
+        - name: FLUENTBIT_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              key: fluentbitEndpoint
+              name: k10-config
+              optional: true
+        - name: K10_CAPABILITIES
+          value: ' mc'
+        - name: K10_HOST_SVC
+          value: state
+        - name: MODEL_STORE_DIR
+          value: /tmp/k10store
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              key: loglevel
+              name: k10-config
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: K10_LIMITER_SNAPSHOT_EXPORTS_PER_ACTION
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterSnapshotExportsPerAction
+              name: k10-config
+        - name: K10_LIMITER_WORKLOAD_SNAPSHOTS_PER_ACTION
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterWorkloadSnapshotsPerAction
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_UPLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelUpload
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_DOWNLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelDownload
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_BLOCK_UPLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelBlockUpload
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_BLOCK_DOWNLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelBlockDownload
+              name: k10-config
+        - name: K10_DATA_STORE_ESTIMATION_TYPE
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreEstimationType
+              name: k10-config
+        - name: K10_DATA_STORE_ADAPTIVE_ESTIMATION_THRESHOLD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreAdaptiveEstimationThreshold
+              name: k10-config
+        - name: K10_DATA_STORE_GENERAL_CONTENT_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreGeneralContentCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_GENERAL_METADATA_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreGeneralMetadataCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_TOTAL_CACHE_SIZE_LIMIT_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreTotalCacheSizeLimitMB
+              name: k10-config
+        - name: K10_DATA_STORE_RESTORE_CONTENT_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreRestoreContentCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_RESTORE_METADATA_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreRestoreMetadataCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_RESTORE_USE_LEGACY
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreRestoreUseLegacy
+              name: k10-config
+        - name: K10_LIMITER_GENERIC_VOLUME_BACKUPS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterGenericVolumeBackupsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_SNAPSHOT_EXPORTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterSnapshotExportsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_VOLUME_RESTORES_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterVolumeRestoresPerCluster
+              name: k10-config
+        - name: K10_LIMITER_CSI_SNAPSHOTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterCsiSnapshotsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_VM_SNAPSHOTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterVMSnapshotsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_DIRECT_SNAPSHOTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterDirectSnapshotsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_IMAGE_COPIES_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterImageCopiesPerCluster
+              name: k10-config
+        - name: K10_EPHEMERAL_PVC_OVERHEAD
+          valueFrom:
+            configMapKeyRef:
+              key: K10EphemeralPVCOverhead
+              name: k10-config
+        - name: K10_PERSISTENCE_STORAGE_CLASS
+          valueFrom:
+            configMapKeyRef:
+              key: K10PersistenceStorageClass
+              name: k10-config
+        - name: AWS_ASSUME_ROLE_DURATION
+          valueFrom:
+            configMapKeyRef:
+              key: AWSAssumeRoleDuration
+              name: k10-config
+        - name: K10_CATALOG_OPERATIONS_BATCH_LIMIT
+          valueFrom:
+            configMapKeyRef:
+              key: k10CatalogOperationsBatchLimit
+              name: k10-config
+        - name: KANISTER_TOOLS
+          valueFrom:
+            configMapKeyRef:
+              key: KanisterToolsImage
+              name: k10-config
+        - name: CACERT_CONFIGMAP_NAME
+          value: custom-ca-bundle-store
+        - name: CACERT_CONFIGMAP_KEY
+          value: custom-ca-bundle.pem
+        - name: K10_RELEASE_NAME
+          value: k10
+        - name: KANISTER_FUNCTION_VERSION
+          valueFrom:
+            configMapKeyRef:
+              key: kanisterFunctionVersion
+              name: k10-config
+        envFrom: []
+        image: gcr.io/kasten-images/state:8.5.2
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v0/healthz
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 300
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: state-svc
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v0/healthz
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 3m
+            memory: 130Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /mnt/k10-features
+          name: k10-features
+        - mountPath: /etc/ssl/certs/custom-ca-bundle.pem
+          name: custom-ca-bundle-store
+          subPath: custom-ca-bundle.pem
+      - env:
+        - name: VERSION
+          valueFrom:
+            configMapKeyRef:
+              key: version
+              name: k10-config
+        - name: FLUENTBIT_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              key: fluentbitEndpoint
+              name: k10-config
+              optional: true
+        - name: K10_CAPABILITIES
+          value: ' mc'
+        - name: K10_HOST_SVC
+          value: state
+        - name: MODEL_STORE_DIR
+          valueFrom:
+            configMapKeyRef:
+              key: modelstoredirname
+              name: k10-config
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              key: loglevel
+              name: k10-config
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: K10_LIMITER_SNAPSHOT_EXPORTS_PER_ACTION
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterSnapshotExportsPerAction
+              name: k10-config
+        - name: K10_LIMITER_WORKLOAD_SNAPSHOTS_PER_ACTION
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterWorkloadSnapshotsPerAction
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_UPLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelUpload
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_DOWNLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelDownload
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_BLOCK_UPLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelBlockUpload
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_BLOCK_DOWNLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelBlockDownload
+              name: k10-config
+        - name: K10_DATA_STORE_ESTIMATION_TYPE
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreEstimationType
+              name: k10-config
+        - name: K10_DATA_STORE_ADAPTIVE_ESTIMATION_THRESHOLD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreAdaptiveEstimationThreshold
+              name: k10-config
+        - name: K10_DATA_STORE_GENERAL_CONTENT_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreGeneralContentCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_GENERAL_METADATA_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreGeneralMetadataCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_TOTAL_CACHE_SIZE_LIMIT_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreTotalCacheSizeLimitMB
+              name: k10-config
+        - name: K10_DATA_STORE_RESTORE_CONTENT_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreRestoreContentCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_RESTORE_METADATA_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreRestoreMetadataCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_RESTORE_USE_LEGACY
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreRestoreUseLegacy
+              name: k10-config
+        - name: K10_LIMITER_GENERIC_VOLUME_BACKUPS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterGenericVolumeBackupsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_SNAPSHOT_EXPORTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterSnapshotExportsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_VOLUME_RESTORES_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterVolumeRestoresPerCluster
+              name: k10-config
+        - name: K10_LIMITER_CSI_SNAPSHOTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterCsiSnapshotsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_VM_SNAPSHOTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterVMSnapshotsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_DIRECT_SNAPSHOTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterDirectSnapshotsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_IMAGE_COPIES_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterImageCopiesPerCluster
+              name: k10-config
+        - name: K10_EPHEMERAL_PVC_OVERHEAD
+          valueFrom:
+            configMapKeyRef:
+              key: K10EphemeralPVCOverhead
+              name: k10-config
+        - name: K10_PERSISTENCE_STORAGE_CLASS
+          valueFrom:
+            configMapKeyRef:
+              key: K10PersistenceStorageClass
+              name: k10-config
+        - name: AWS_ASSUME_ROLE_DURATION
+          valueFrom:
+            configMapKeyRef:
+              key: AWSAssumeRoleDuration
+              name: k10-config
+        - name: K10_CATALOG_OPERATIONS_BATCH_LIMIT
+          valueFrom:
+            configMapKeyRef:
+              key: k10CatalogOperationsBatchLimit
+              name: k10-config
+        - name: KANISTER_TOOLS
+          valueFrom:
+            configMapKeyRef:
+              key: KanisterToolsImage
+              name: k10-config
+        - name: CACERT_CONFIGMAP_NAME
+          value: custom-ca-bundle-store
+        - name: CACERT_CONFIGMAP_KEY
+          value: custom-ca-bundle.pem
+        - name: K10_RELEASE_NAME
+          value: k10
+        - name: KANISTER_FUNCTION_VERSION
+          valueFrom:
+            configMapKeyRef:
+              key: kanisterFunctionVersion
+              name: k10-config
+        envFrom: []
+        image: gcr.io/kasten-images/events:8.5.2
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v0/healthz
+            port: 8001
+            scheme: HTTP
+          initialDelaySeconds: 300
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: events-svc
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v0/healthz
+            port: 8001
+            scheme: HTTP
+          initialDelaySeconds: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 3m
+            memory: 120Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /mnt/k10-features
+          name: k10-features
+        - mountPath: /etc/ssl/certs/custom-ca-bundle.pem
+          name: custom-ca-bundle-store
+          subPath: custom-ca-bundle.pem
+      initContainers: []
+      securityContext:
+        fsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: state-svc
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: k10-features
+        name: k10-features
+      - configMap:
+          defaultMode: 420
+          name: custom-ca-bundle-store
+        name: custom-ca-bundle-store

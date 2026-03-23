@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a7388e66d2f86b9b-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: nimbuilds.apps.nvidia.com-v1alpha1-view
+rules:
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimbuilds
+  verbs:
+  - get
+  - list
+  - watch

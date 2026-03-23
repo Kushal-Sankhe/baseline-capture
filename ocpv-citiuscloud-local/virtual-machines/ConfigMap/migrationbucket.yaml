@@ -1,0 +1,13 @@
+apiVersion: v1
+data:
+  BUCKET_HOST: rook-ceph-rgw-ocs-storagecluster-cephobjectstore.openshift-storage.svc
+  BUCKET_NAME: migrationbucket-bc61045c-7e33-4719-8cfe-7907446cf6d1
+  BUCKET_PORT: '443'
+  BUCKET_REGION: ''
+  BUCKET_SUBREGION: ''
+kind: ConfigMap
+metadata:
+  labels:
+    bucket-provisioner: openshift-storage.ceph.rook.io-bucket
+  name: migrationbucket
+  namespace: virtual-machines

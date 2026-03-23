@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: quay
+    quay-component: quay
+    quay-operator/quayregistry: my-registry
+  name: my-registry-quay-app
+  namespace: openshift-operators
+spec:
+  ports:
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: 8443
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: 8080
+  - name: jwtproxy
+    port: 8081
+    protocol: TCP
+    targetPort: 8081
+  - name: grpc
+    port: 55443
+    protocol: TCP
+    targetPort: 55443
+  selector:
+    app: quay
+    quay-component: quay-app
+    quay-operator/quayregistry: my-registry
+  type: ClusterIP

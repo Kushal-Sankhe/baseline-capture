@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels: {}
+  name: user-settings-38b413ce-dc60-4691-9883-bbf94d82129c-rolebinding
+  namespace: openshift-console-user-settings
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: user-settings-38b413ce-dc60-4691-9883-bbf94d82129c-role
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: User
+  name: mukesh

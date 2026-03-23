@@ -1,0 +1,7 @@
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  labels: {}
+  name: cluster-storage-operator
+  namespace: openshift-cluster-storage-operator

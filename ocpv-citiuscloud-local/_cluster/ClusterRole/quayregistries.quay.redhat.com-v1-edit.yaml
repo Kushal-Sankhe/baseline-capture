@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-f16045609fe79bba-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: quayregistries.quay.redhat.com-v1-edit
+rules:
+- apiGroups:
+  - quay.redhat.com
+  resources:
+  - quayregistries
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

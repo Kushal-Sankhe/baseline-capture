@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: infraautomation
+  name: infraautomation
+  namespace: infrabot2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: infraautomation
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: citiusdockerpro/infraautomation:3.3.14
+        livenessProbe: null
+        name: infraautomation
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/cache/nginx
+          name: nginx-cache
+        - mountPath: /var/run
+          name: nginx-run
+        - mountPath: /tmp
+          name: nginx-tmp
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes:
+      - emptyDir: {}
+        name: nginx-cache
+      - emptyDir: {}
+        name: nginx-run
+      - emptyDir: {}
+        name: nginx-tmp

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/odf-operator.openshift-storage: ''
+  name: odf-operator-webhook-server-service
+  namespace: openshift-storage
+spec:
+  ports:
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: 9443
+  selector:
+    app.kubernetes.io/name: odf-operator
+  type: ClusterIP

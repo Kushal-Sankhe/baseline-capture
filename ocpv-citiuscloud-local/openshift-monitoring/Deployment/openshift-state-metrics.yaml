@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: exporter
+    app.kubernetes.io/managed-by: cluster-monitoring-operator
+    app.kubernetes.io/name: openshift-state-metrics
+    app.kubernetes.io/part-of: openshift-monitoring
+  name: openshift-state-metrics
+  namespace: openshift-monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: exporter
+      app.kubernetes.io/name: openshift-state-metrics
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy-main
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 20Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: openshift-state-metrics-tls
+        - mountPath: /etc/kube-rbac-policy
+          name: openshift-state-metrics-kube-rbac-proxy-config
+          readOnly: true
+        - mountPath: /etc/tls/client
+          name: metrics-client-ca
+          readOnly: true
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy-self
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 20Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/tls/private
+          name: openshift-state-metrics-tls
+        - mountPath: /etc/kube-rbac-policy
+          name: openshift-state-metrics-kube-rbac-proxy-config
+          readOnly: true
+        - mountPath: /etc/tls/client
+          name: metrics-client-ca
+          readOnly: true
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b31fbc4b00ebd7ffc56a81e5226c7d618151d9b3bfb34290cad8a1a2acf386c6
+        livenessProbe: null
+        name: openshift-state-metrics
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 1m
+            memory: 32Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: openshift-state-metrics
+      volumes:
+      - name: openshift-state-metrics-tls
+        secret:
+          defaultMode: 420
+          secretName: openshift-state-metrics-tls
+      - name: openshift-state-metrics-kube-rbac-proxy-config
+        secret:
+          defaultMode: 420
+          secretName: openshift-state-metrics-kube-rbac-proxy-config
+      - configMap:
+          defaultMode: 420
+          name: metrics-client-ca
+        name: metrics-client-ca

@@ -1,0 +1,14 @@
+apiVersion: v1
+data:
+  httpd.conf: "LoadModule ssl_module modules/mod_ssl.so\nListen 9001 https\nServerRoot\
+    \ \"/etc/httpd\"\n\n<VirtualHost *:9001>\n\tDocumentRoot /var/www/html/plugin\n\
+    \tSSLEngine on\n\tSSLCertificateFile \"/etc/httpd-ssl/certs/tls.crt\"\n\tSSLCertificateKeyFile\
+    \ \"/etc/httpd-ssl/private/tls.key\"\n</VirtualHost>"
+kind: ConfigMap
+metadata:
+  labels:
+    app: gitops-plugin
+    app.kubernetes.io/part-of: gitops-plugin
+    operator.argoproj.io/tracked-by: argocd
+  name: httpd-cfg
+  namespace: openshift-gitops

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: network-check-source
+  name: network-check-source
+  namespace: openshift-network-diagnostics
+spec:
+  ports:
+  - name: check-endpoints
+    port: 17698
+    protocol: TCP
+    targetPort: 17698
+  selector:
+    app: network-check-source
+  type: ClusterIP

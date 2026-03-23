@@ -1,0 +1,22 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels:
+    app: directvolumemigration-rsync-transfer-block
+    app.kubernetes.io/part-of: openshift-migration
+    directvolumemigration: 3f78102f-691d-48ec-abc7-2552ebcc2065
+    migration.openshift.io/migrated-by-migplan: e5b40abb-a230-483a-bce5-a7e9ece63b32
+    owner: directvolumemigration
+    purpose: rsync
+  name: dvm-block
+  namespace: jiteesh
+spec:
+  host: dvm-block-jiteesh.apps.ocpv.citiuscloud.local
+  port:
+    targetPort: 6443
+  tls:
+    termination: passthrough
+  to:
+    kind: Service
+    name: dvm-block
+    weight: 100

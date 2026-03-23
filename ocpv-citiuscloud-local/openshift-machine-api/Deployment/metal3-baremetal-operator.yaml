@@ -1,0 +1,104 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    baremetal.openshift.io/cluster-baremetal-operator: metal3-baremetal-operator
+    baremetal.openshift.io/metal3-validating-webhook: metal3-validating-webhook
+    k8s-app: metal3
+  name: metal3-baremetal-operator
+  namespace: openshift-machine-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      baremetal.openshift.io/cluster-baremetal-operator: metal3-baremetal-operator
+      baremetal.openshift.io/metal3-validating-webhook: metal3-validating-webhook
+      k8s-app: metal3
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: OPERATOR_NAME
+          value: baremetal-operator
+        - name: IRONIC_CACERT_FILE
+          value: /certs/ironic/tls.crt
+        - name: IRONIC_INSECURE
+          value: 'true'
+        - name: DEPLOY_KERNEL_URL
+          value: file:///shared/html/images/ironic-python-agent.kernel
+        - name: IRONIC_ENDPOINT
+          value: https://metal3-state.openshift-machine-api.svc.cluster.local:6388/v1/
+        - name: LIVE_ISO_FORCE_PERSISTENT_BOOT_DEVICE
+          value: Never
+        - name: METAL3_AUTH_ROOT_DIR
+          value: /auth
+        - name: IRONIC_EXTERNAL_IP
+        - name: IRONIC_EXTERNAL_URL_V6
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:42787017942f6fca4ac7a95e28ddda174f7cd94fe2cef11551a6dabefbd85638
+        livenessProbe: null
+        name: metal3-baremetal-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 20m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /auth/ironic
+          name: metal3-ironic-basic-auth
+          readOnly: true
+        - mountPath: /certs/ironic
+          name: metal3-ironic-tls
+          readOnly: true
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: cert
+          readOnly: true
+        - mountPath: /etc/pki/ca-trust/extracted/pem
+          name: trusted-ca
+          readOnly: true
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: cluster-baremetal-operator
+      volumes:
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: cbo-trusted-ca
+          optional: true
+        name: trusted-ca
+      - name: cert
+        secret:
+          defaultMode: 420
+          secretName: baremetal-operator-webhook-server-cert
+      - name: metal3-ironic-basic-auth
+        secret:
+          defaultMode: 420
+          items:
+          - key: username
+            path: username
+          - key: password
+            path: password
+          secretName: metal3-ironic-password
+      - name: metal3-ironic-tls
+        secret:
+          defaultMode: 420
+          secretName: metal3-ironic-tls

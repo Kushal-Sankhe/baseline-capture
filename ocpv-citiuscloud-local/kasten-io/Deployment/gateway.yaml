@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/component: gateway
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    component: gateway
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: gateway
+  namespace: kasten-io
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: gateway
+  template:
+    spec:
+      containers:
+      - env:
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              key: loglevel
+              name: k10-config
+        - name: VERSION
+          valueFrom:
+            configMapKeyRef:
+              key: version
+              name: k10-config
+        - name: K10_CAPABILITIES
+          value: ' mc'
+        - name: ENABLE_DEX
+          value: 'true'
+        envFrom:
+        - configMapRef:
+            name: k10-gateway
+        image: gcr.io/kasten-images/gateway:8.5.2
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: gateway
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 200m
+            memory: 300Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: gateway
+      volumes: []

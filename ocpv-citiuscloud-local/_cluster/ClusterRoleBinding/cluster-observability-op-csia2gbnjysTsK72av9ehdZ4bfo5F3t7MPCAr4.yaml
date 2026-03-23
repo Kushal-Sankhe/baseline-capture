@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: cluster-observability-operator.v1.4.0
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cluster-observability-operator
+    olm.permissions.hash: 1s1LWxucjTegx5X3iqywvYuGmfb99e028AH8Vf
+    operators.coreos.com/cluster-observability-operator.openshift-cluster-observability: ''
+  name: cluster-observability-op-csia2gbnjysTsK72av9ehdZ4bfo5F3t7MPCAr4
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-observability-op-csia2gbnjysTsK72av9ehdZ4bfo5F3t7MPCAr4
+subjects:
+- kind: ServiceAccount
+  name: observability-operator-sa
+  namespace: openshift-cluster-observability-operator

@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-30c8159ceafd612e-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: dataprotectionapplications.oadp.openshift.io-v1alpha1-edit
+rules:
+- apiGroups:
+  - oadp.openshift.io
+  resources:
+  - dataprotectionapplications
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

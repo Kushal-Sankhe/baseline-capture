@@ -1,0 +1,415 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/component: executor
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    component: executor
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: executor-svc
+  namespace: kasten-io
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: k10
+      component: executor
+      release: k10
+      run: executor-svc
+  template:
+    spec:
+      containers:
+      - env:
+        - name: AWS_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              key: aws_access_key_id
+              name: aws-creds
+              optional: true
+        - name: AWS_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              key: aws_secret_access_key
+              name: aws-creds
+              optional: true
+        - name: K10_AWS_IAM_ROLE
+          valueFrom:
+            secretKeyRef:
+              key: role
+              name: aws-creds
+              optional: true
+        - name: VERSION
+          valueFrom:
+            configMapKeyRef:
+              key: version
+              name: k10-config
+        - name: FLUENTBIT_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              key: fluentbitEndpoint
+              name: k10-config
+              optional: true
+        - name: K10_CAPABILITIES
+          value: ' mc'
+        - name: K10_HOST_SVC
+          value: executor
+        - name: KUBEVIRT_VM_UNFREEZE_TIMEOUT
+          valueFrom:
+            configMapKeyRef:
+              key: kubeVirtVMsUnFreezeTimeout
+              name: k10-config
+        - name: K10_IMPORT_LATEST_RESTORE_POINT_ONLY
+          valueFrom:
+            configMapKeyRef:
+              key: k10ImportLatestRestorePointOnly
+              name: k10-config
+        - name: QUICK_DISASTER_RECOVERY_ENABLED
+          valueFrom:
+            configMapKeyRef:
+              key: quickDisasterRecoveryEnabled
+              name: k10-config
+        - name: MODEL_STORE_DIR
+          valueFrom:
+            configMapKeyRef:
+              key: modelstoredirname
+              name: k10-config
+        - name: DATA_MOVER_IMAGE
+          value: gcr.io/kasten-images/datamover:8.5.2
+        - name: DATA_STORE_LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              key: DataStoreLogLevel
+              name: k10-config
+        - name: DATA_STORE_FILE_LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              key: DataStoreFileLogLevel
+              name: k10-config
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              key: loglevel
+              name: k10-config
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: K10_LIMITER_SNAPSHOT_EXPORTS_PER_ACTION
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterSnapshotExportsPerAction
+              name: k10-config
+        - name: K10_LIMITER_WORKLOAD_SNAPSHOTS_PER_ACTION
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterWorkloadSnapshotsPerAction
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_UPLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelUpload
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_DOWNLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelDownload
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_BLOCK_UPLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelBlockUpload
+              name: k10-config
+        - name: K10_DATA_STORE_PARALLEL_BLOCK_DOWNLOAD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreParallelBlockDownload
+              name: k10-config
+        - name: K10_DATA_STORE_ESTIMATION_TYPE
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreEstimationType
+              name: k10-config
+        - name: K10_DATA_STORE_ADAPTIVE_ESTIMATION_THRESHOLD
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreAdaptiveEstimationThreshold
+              name: k10-config
+        - name: K10_DATA_STORE_GENERAL_CONTENT_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreGeneralContentCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_GENERAL_METADATA_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreGeneralMetadataCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_TOTAL_CACHE_SIZE_LIMIT_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreTotalCacheSizeLimitMB
+              name: k10-config
+        - name: K10_DATA_STORE_RESTORE_CONTENT_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreRestoreContentCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_RESTORE_METADATA_CACHE_SIZE_MB
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreRestoreMetadataCacheSizeMB
+              name: k10-config
+        - name: K10_DATA_STORE_RESTORE_USE_LEGACY
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreRestoreUseLegacy
+              name: k10-config
+        - name: K10_LIMITER_GENERIC_VOLUME_BACKUPS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterGenericVolumeBackupsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_SNAPSHOT_EXPORTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterSnapshotExportsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_VOLUME_RESTORES_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterVolumeRestoresPerCluster
+              name: k10-config
+        - name: K10_LIMITER_CSI_SNAPSHOTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterCsiSnapshotsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_VM_SNAPSHOTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterVMSnapshotsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_DIRECT_SNAPSHOTS_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterDirectSnapshotsPerCluster
+              name: k10-config
+        - name: K10_LIMITER_IMAGE_COPIES_PER_CLUSTER
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterImageCopiesPerCluster
+              name: k10-config
+        - name: K10_EPHEMERAL_PVC_OVERHEAD
+          valueFrom:
+            configMapKeyRef:
+              key: K10EphemeralPVCOverhead
+              name: k10-config
+        - name: K10_PERSISTENCE_STORAGE_CLASS
+          valueFrom:
+            configMapKeyRef:
+              key: K10PersistenceStorageClass
+              name: k10-config
+        - name: AWS_ASSUME_ROLE_DURATION
+          valueFrom:
+            configMapKeyRef:
+              key: AWSAssumeRoleDuration
+              name: k10-config
+        - name: K10_CATALOG_OPERATIONS_BATCH_LIMIT
+          valueFrom:
+            configMapKeyRef:
+              key: k10CatalogOperationsBatchLimit
+              name: k10-config
+        - name: K10_DATA_STORE_DISABLE_COMPRESSION
+          valueFrom:
+            configMapKeyRef:
+              key: k10DataStoreDisableCompression
+              name: k10-config
+        - name: K10_KANISTER_POD_METRICS_IMAGE
+          value: gcr.io/kasten-images/metric-sidecar:8.5.2
+        - name: TIMEOUT_WORKER_POD_READY
+          valueFrom:
+            configMapKeyRef:
+              key: K10TimeoutWorkerPodReady
+              name: k10-config
+        - name: WORKER_POD_METRIC_SIDECAR_ENABLED
+          valueFrom:
+            configMapKeyRef:
+              key: WorkerPodMetricSidecarEnabled
+              name: k10-config
+        - name: WORKER_POD_METRIC_SIDECAR_METRICS_INTERVAL
+          valueFrom:
+            configMapKeyRef:
+              key: WorkerPodPushgatewayMetricsInterval
+              name: k10-config
+        - name: K10_SCC_NAME
+          value: k10-scc
+        - name: K10_LIMITER_EXECUTOR_THREADS
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterExecutorThreads
+              name: k10-config
+        - name: K10_LIMITER_CSI_SNAPSHOT_RESTORES_PER_ACTION
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterCsiSnapshotRestoresPerAction
+              name: k10-config
+        - name: K10_LIMITER_VOLUME_RESTORES_PER_ACTION
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterVolumeRestoresPerAction
+              name: k10-config
+        - name: K10_LIMITER_WORKLOAD_RESTORES_PER_ACTION
+          valueFrom:
+            configMapKeyRef:
+              key: K10LimiterWorkloadRestoresPerAction
+              name: k10-config
+        - name: K10_TIMEOUT_BLUEPRINT_BACKUP
+          valueFrom:
+            configMapKeyRef:
+              key: K10TimeoutBlueprintBackup
+              name: k10-config
+        - name: K10_TIMEOUT_BLUEPRINT_RESTORE
+          valueFrom:
+            configMapKeyRef:
+              key: K10TimeoutBlueprintRestore
+              name: k10-config
+        - name: K10_TIMEOUT_BLUEPRINT_DELETE
+          valueFrom:
+            configMapKeyRef:
+              key: K10TimeoutBlueprintDelete
+              name: k10-config
+        - name: K10_TIMEOUT_BLUEPRINT_HOOKS
+          valueFrom:
+            configMapKeyRef:
+              key: K10TimeoutBlueprintHooks
+              name: k10-config
+        - name: K10_TIMEOUT_CHECK_REPO_POD_READY
+          valueFrom:
+            configMapKeyRef:
+              key: K10TimeoutCheckRepoPodReady
+              name: k10-config
+        - name: K10_TIMEOUT_STATS_POD_READY
+          valueFrom:
+            configMapKeyRef:
+              key: K10TimeoutStatsPodReady
+              name: k10-config
+        - name: K10_TIMEOUT_EFS_RESTORE_POD_READY
+          valueFrom:
+            configMapKeyRef:
+              key: K10TimeoutEFSRestorePodReady
+              name: k10-config
+        - name: KANISTER_MANAGED_DATA_SERVICES_BLUEPRINTS_ENABLED
+          valueFrom:
+            configMapKeyRef:
+              key: KanisterManagedDataServicesBlueprintsEnabled
+              name: k10-config
+        - name: K10_FORCE_ROOT_IN_BLUEPRINT_ACTIONS
+          valueFrom:
+            configMapKeyRef:
+              key: K10ForceRootInBlueprintActions
+              name: k10-config
+        - name: EFS_BACKUP_VAULT_NAME
+          valueFrom:
+            configMapKeyRef:
+              key: efsBackupVaultName
+              name: k10-config
+        - name: VMWARE_GOM_TIMEOUT_MIN
+          valueFrom:
+            configMapKeyRef:
+              key: vmWareTaskTimeoutMin
+              name: k10-config
+        - name: KANISTER_TOOLS
+          valueFrom:
+            configMapKeyRef:
+              key: KanisterToolsImage
+              name: k10-config
+        - name: CACERT_CONFIGMAP_NAME
+          value: custom-ca-bundle-store
+        - name: CACERT_CONFIGMAP_KEY
+          value: custom-ca-bundle.pem
+        - name: K10_RELEASE_NAME
+          value: k10
+        - name: KANISTER_FUNCTION_VERSION
+          valueFrom:
+            configMapKeyRef:
+              key: kanisterFunctionVersion
+              name: k10-config
+        - name: K10_DEFAULT_PRIORITY_CLASS_NAME
+          valueFrom:
+            configMapKeyRef:
+              key: K10DefaultPriorityClassName
+              name: k10-config
+        - name: K10_PROMETHEUS_HOST
+          value: prometheus-server-exp
+        - name: K10_PROMETHEUS_PORT
+          value: '80'
+        - name: K10_PROMETHEUS_BASE_URL
+          value: /k10/prometheus/
+        envFrom: []
+        image: gcr.io/kasten-images/executor:8.5.2
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v0/healthz
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 300
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: executor-svc
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v0/healthz
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 3m
+            memory: 160Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /mnt/k10-features
+          name: k10-features
+        - mountPath: /tmp
+          name: datastore-cache-vol
+        - mountPath: /etc/ssl/certs/custom-ca-bundle.pem
+          name: custom-ca-bundle-store
+          subPath: custom-ca-bundle.pem
+      initContainers: []
+      securityContext:
+        fsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: executor-svc
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: k10-features
+        name: k10-features
+      - emptyDir: {}
+        name: datastore-cache-vol
+      - configMap:
+          defaultMode: 420
+          name: custom-ca-bundle-store
+        name: custom-ca-bundle-store

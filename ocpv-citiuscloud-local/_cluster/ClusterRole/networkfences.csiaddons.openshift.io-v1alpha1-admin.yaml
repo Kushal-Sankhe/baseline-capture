@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-41719b2096907ede-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: networkfences.csiaddons.openshift.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - csiaddons.openshift.io
+  resources:
+  - networkfences
+  verbs:
+  - '*'

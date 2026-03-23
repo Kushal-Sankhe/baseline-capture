@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a74fbda763930f5e-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: networkfenceclasses.csiaddons.openshift.io-v1alpha1-edit
+rules:
+- apiGroups:
+  - csiaddons.openshift.io
+  resources:
+  - networkfenceclasses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

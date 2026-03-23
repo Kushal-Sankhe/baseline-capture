@@ -1,0 +1,172 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-cluster-observability-operator-fvzjf
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-cluster-observability-operator
+  name: olm.og.openshift-cluster-observability-operator-fvzjf.edit-2cjS99IEOxlEf5CR9D3rEDS4byiYYychyqHPhU
+rules:
+- apiGroups:
+  - perses.dev
+  resources:
+  - persesdatasources
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - alertmanagerconfigs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - prometheusrules
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - perses.dev
+  resources:
+  - persesdashboards
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - thanosqueriers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - thanosrulers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - scrapeconfigs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - perses.dev
+  resources:
+  - persesglobaldatasources
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - prometheuses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - monitoringstacks
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - servicemonitors
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - alertmanagers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - perses.dev
+  resources:
+  - perses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - probes
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - observability.openshift.io
+  resources:
+  - observabilityinstallers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - observability.openshift.io
+  resources:
+  - uiplugins
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - prometheusagents
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - podmonitors
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

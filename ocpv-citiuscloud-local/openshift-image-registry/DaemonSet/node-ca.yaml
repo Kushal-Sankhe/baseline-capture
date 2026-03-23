@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels: {}
+  name: node-ca
+  namespace: openshift-image-registry
+spec:
+  selector:
+    matchLabels:
+      name: node-ca
+  template:
+    spec:
+      containers:
+      - env: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:bdd30676d89ad78789870f077b9392185de4551bee3045d8c0d50525248a7794
+        livenessProbe: null
+        name: node-ca
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 10Mi
+        securityContext:
+          privileged: true
+          runAsGroup: 0
+          runAsUser: 1001
+        volumeMounts:
+        - mountPath: /tmp/serviceca
+          name: serviceca
+        - mountPath: /etc/docker/certs.d
+          name: host
+      securityContext: {}
+      serviceAccountName: node-ca
+      volumes:
+      - hostPath:
+          path: /etc/docker/certs.d
+          type: ''
+        name: host
+      - configMap:
+          defaultMode: 420
+          name: image-registry-certificates
+        name: serviceca

@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-48437caf6fced14c-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: prometheusrules.monitoring.rhobs-v1-admin
+rules:
+- apiGroups:
+  - monitoring.rhobs
+  resources:
+  - prometheusrules
+  verbs:
+  - '*'

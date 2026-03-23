@@ -1,0 +1,114 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: cluster-storage-operator
+  namespace: openshift-cluster-storage-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: cluster-storage-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_IMAGE_VERSION
+          value: 4.19.10
+        - name: OPERAND_IMAGE_VERSION
+          value: 4.19.10
+        - name: AWS_EBS_DRIVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:580cdee34bde433d22dbacab7b3b563cd7dced8aa8836b3fe604fc67bf350020
+        - name: AWS_EBS_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:819b56ea297b595420a403433b2422a630a5a4afc8e0ed88bd4c961185238d65
+        - name: GCP_PD_DRIVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7717b5a6d1614894ca320a1388a306cd30b40776ad800594a10995d1de95f4e3
+        - name: GCP_PD_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:378332580458c5e755b9bce872e678cd4d1afe23def8edb679be71f7f0315eb5
+        - name: OPENSTACK_CINDER_DRIVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:3574a458136e84b629cebf918463bb256567dac82e789b5f0f4f10048aad5f5f
+        - name: OPENSTACK_CINDER_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:10e94c4f636a4579f45a774b01888db944a5ac02f87b75050894d740d9041496
+        - name: OVIRT_DRIVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4201e1585841bc179ad35d025fdb2cbc34735a09a1be637c68d32eb6663afbf9
+        - name: OVIRT_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a09f9e9fd59efcbd623888398a9a46e8d768ae5d15009c224308e97295f40004
+        - name: MANILA_DRIVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b6a9a02e3a618c0c783348a2e2139a2e9f8bc53ec5ddbe0cdc89600742ec6fef
+        - name: MANILA_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4ba8d8f4ecee01b3d9f10a7ee54f193cb3474b6e47bdb583ed8d4f838d943ad3
+        - name: MANILA_NFS_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:40523943069c10d5e6a71939f93a4953dfa334204875edab44d577002d015293
+        - name: PROVISIONER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f2ec9042fa0bd00dfa3f60796a3b93d84bbb20376cdc236fc9415049e7bbc20a
+        - name: ATTACHER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f3898160ecfc697434b19780ecb43d1b2425875466e80de9aeb416939875eec9
+        - name: RESIZER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8bcc3c6369442858ef901f881e32eed47bf1bd3529f7f0f10e313c79b3bb6c1c
+        - name: SNAPSHOTTER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:05fbae557a957f3476c40540610d47fa65448857d78ac54364c82b6f4d376c72
+        - name: NODE_DRIVER_REGISTRAR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:776bc29a6b7cf2b542128756e87ec4cd1b2ea74724f1184e75c0e55b5e9ff66f
+        - name: LIVENESS_PROBE_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:bacc764b81c9e81ee873b4040e6e06c41893c18b100fafa63182aac17b4b9107
+        - name: VSPHERE_PROBLEM_DETECTOR_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1e878382c0e70246181b711c75d0dab3b127941dbdeb787eb714d2414408e37c
+        - name: AZURE_DISK_DRIVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b1173dd6b67dde653e34dbc038333fd94ba8483f5577f2ba4ce53f353d6eae68
+        - name: AZURE_DISK_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0dea05d50c81990641f0bf7114cdcc4120e50062f89d9b20c26590415ab4a0c4
+        - name: AZURE_FILE_DRIVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:02cbcd1755ecd7b0f7e7baac8a57e8ebc63150ae808ba1117ca2d1a31ada8555
+        - name: AZURE_FILE_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9e4caeca0f8054037d8aac036e4537722383f7912b0e85ae8a8b21ceffaee166
+        - name: KUBE_RBAC_PROXY_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        - name: VMWARE_VSPHERE_DRIVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:87f5250570029deed8e6adbacbbc5bc63979e72dd1556fd6e5f649ca0fb81d17
+        - name: VMWARE_VSPHERE_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c084adc72bd26c1455e1ab7edda0d431a5cabbd53aea85664a7a020cc34d951e
+        - name: VMWARE_VSPHERE_SYNCER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:bdbe327084432a0350aa50178c958da3df143ec8950e19d8fe99cc0220289a1d
+        - name: CLUSTER_CLOUD_CONTROLLER_MANAGER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fc290ac5dafec97ae18440db051ecc1e4a5cc2a073afc7a0b090fcd61d2a5040
+        - name: IBM_VPC_BLOCK_DRIVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:34b6ac32bb3f7b4b6f5bdf7bc1b7a25911d0743fce7b4522c9592ff64cb0bcc6
+        - name: IBM_VPC_BLOCK_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fd6ace6699619d794e21da7dcf0299ef6fcc136c98bdad20fe01609e925abf31
+        - name: POWERVS_BLOCK_CSI_DRIVER_OPERATOR_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:dd16cf6104ae3ace4e03203849cef08b02e4fa5fc6beaf04fd1ea389c1991197
+        - name: POWERVS_BLOCK_CSI_DRIVER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6ec863e3554c57c2835d3483bb1dc3abe530ccd15f6a2a180bdbab4b8a094b25
+        - name: TOOLS_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:25f3f9913c492846c93f76a0c418797b50e00f9f9186d6e9053d5656d594efec
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:25d7c48f20bb9146349445aeb7e75389267a8e151323d0d2787512f45d48a2e3
+        livenessProbe: null
+        name: cluster-storage-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/secrets/serving-cert
+          name: cluster-storage-operator-serving-cert
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 11411
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: cluster-storage-operator
+      volumes:
+      - name: cluster-storage-operator-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: cluster-storage-operator-serving-cert

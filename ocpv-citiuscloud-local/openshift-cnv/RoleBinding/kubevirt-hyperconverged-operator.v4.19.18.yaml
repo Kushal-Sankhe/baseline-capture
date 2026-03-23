@@ -1,0 +1,40 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: kubevirt-hyperconverged-operator.v4.19.18
+  namespace: openshift-cnv
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kubevirt-hyperconverged-operator.v4.19.18
+subjects:
+- kind: ServiceAccount
+  name: hyperconverged-cluster-operator
+- kind: ServiceAccount
+  name: hyperconverged-cluster-cli-download
+- kind: ServiceAccount
+  name: cluster-network-addons-operator
+- kind: ServiceAccount
+  name: kubevirt-operator
+- kind: ServiceAccount
+  name: ssp-operator
+- kind: ServiceAccount
+  name: cdi-operator
+- kind: ServiceAccount
+  name: hostpath-provisioner-operator
+- kind: ServiceAccount
+  name: aaq-operator
+- kind: ServiceAccount
+  name: cluster-network-addons-operator
+- kind: ServiceAccount
+  name: kubevirt-operator
+- kind: ServiceAccount
+  name: ssp-operator
+- kind: ServiceAccount
+  name: cdi-operator
+- kind: ServiceAccount
+  name: hostpath-provisioner-operator
+- kind: ServiceAccount
+  name: aaq-operator

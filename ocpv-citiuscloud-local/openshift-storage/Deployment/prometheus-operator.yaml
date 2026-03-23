@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    olm.deployment-spec-hash: 6pXbCKOECi13KF7addBhIWlMHBxbFwjxei46wF
+    olm.managed: 'true'
+    olm.owner: odf-prometheus-operator.v4.19.6-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    operators.coreos.com/odf-prometheus-operator.openshift-storage: ''
+  name: prometheus-operator
+  namespace: openshift-storage
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      k8s-app: prometheus-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: NAMESPACES
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: OPERATOR_CONDITION_NAME
+          value: odf-prometheus-operator.v4.19.6-rhodf
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-prometheus-rhel9-operator@sha256:4d9247c1e740d358183a27499968e7a713b8488969a6328c15701ec3f6060e2f
+        livenessProbe: null
+        name: prometheus-operator
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 200m
+            memory: 200Mi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: prometheus-operator
+      volumes: []

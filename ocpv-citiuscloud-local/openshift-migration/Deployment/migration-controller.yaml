@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: migration
+    app.kubernetes.io/part-of: openshift-migration
+    control-plane: controller-manager
+    controller-tools.k8s.io: '1.0'
+  name: migration-controller
+  namespace: openshift-migration
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: migration
+      control-plane: controller-manager
+      controller-tools.k8s.io: '1.0'
+  template:
+    spec:
+      containers:
+      - env:
+        - name: EXCLUDED_RESOURCES
+          value: imagetags,templateinstances,clusterserviceversions,packagemanifests,subscriptions,servicebrokers,servicebindings,serviceclasses,serviceinstances,serviceplans,operatorgroups,events,events.events.k8s.io,rolebindings.authorization.openshift.io
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: ROLE
+          value: mtc
+        - name: SECRET_NAME
+          value: webhook-server-secret
+        - name: MIGRATION_REGISTRY_IMAGE
+          value: registry.redhat.io/rhmtc/openshift-migration-registry-rhel8@sha256:e2366f65b5630089146bdeff0c6cf19a8772be25caa38db17f60d8d66cb312da
+        envFrom:
+        - configMapRef:
+            name: migration-controller
+        image: registry.redhat.io/rhmtc/openshift-migration-controller-rhel8@sha256:5fc8064d949ec8c00ff45f83e89c99fb2ce419ce0a1ff043ce4e91f96c0c3e66
+        livenessProbe: null
+        name: mtc
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '1'
+            memory: 10Gi
+          requests:
+            cpu: 100m
+            memory: 350Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /tmp/cert
+          name: cert
+          readOnly: true
+      - env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: ROLE
+          value: discovery
+        - name: SECRET_NAME
+          value: webhook-server-secret
+        envFrom:
+        - configMapRef:
+            name: migration-controller
+        image: registry.redhat.io/rhmtc/openshift-migration-controller-rhel8@sha256:5fc8064d949ec8c00ff45f83e89c99fb2ce419ce0a1ff043ce4e91f96c0c3e66
+        livenessProbe: null
+        name: discovery
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '1'
+            memory: 10Gi
+          requests:
+            cpu: 100m
+            memory: 350Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/cache/discovery
+          name: discovery
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: migration-controller
+      volumes:
+      - name: cert
+        secret:
+          defaultMode: 420
+          secretName: webhook-server-secret
+      - emptyDir: {}
+        name: discovery

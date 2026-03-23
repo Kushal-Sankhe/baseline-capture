@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: templating
+    app.kubernetes.io/managed-by: ssp-operator
+    app.kubernetes.io/name: template-validator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    name: virt-template-validator
+  name: virt-template-validator
+  namespace: openshift-cnv
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      kubevirt.io: virt-template-validator
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/kubevirt-template-validator-rhel9@sha256:25fea97c5b852a3cf9f2ab1b1ee8b222512f1cbed4196bc120a7183ab58c9cf6
+        livenessProbe: null
+        name: webhook
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 50m
+            memory: 150Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/webhook/certs
+          name: tls
+          readOnly: true
+        - mountPath: /tls-options
+          name: config-map
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: template-validator
+      volumes:
+      - name: tls
+        secret:
+          defaultMode: 420
+          secretName: virt-template-validator-certs
+      - configMap:
+          defaultMode: 420
+          name: virt-template-validator
+        name: config-map

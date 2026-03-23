@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-nmstate
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-nmstate
+  name: olm.og.openshift-nmstate.edit-6p7ghVQNaQwbAMPqbxfOZD8uVPBs2i68dkF1y0
+rules:
+- apiGroups:
+  - nmstate.io
+  resources:
+  - nmstates
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    olm.deployment-spec-hash: aBkUeoUDrwd3s5QoY9S89SuURnzq3OjwO3maC7
+    olm.managed: 'true'
+    olm.owner: compliance-operator.v1.8.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-compliance
+    operators.coreos.com/compliance-operator.openshift-compliance: ''
+  name: compliance-operator
+  namespace: openshift-compliance
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: compliance-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: OPERATOR_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: RELATED_IMAGE_OPENSCAP
+          value: registry.redhat.io/compliance/openshift-compliance-openscap-rhel8@sha256:c16b188963ef3a2003c9b6deef8a4a05ac06427457093874347bde5b7c4554a5
+        - name: RELATED_IMAGE_OPERATOR
+          value: registry.redhat.io/compliance/openshift-compliance-rhel8-operator@sha256:5f8566e8d351468005957d203503f6a8d04fc79b2bcf53c1ef197fa02edaa762
+        - name: RELATED_IMAGE_PROFILE
+          value: registry.redhat.io/compliance/openshift-compliance-content-rhel8@sha256:99fa315d40b3fbd82ec593054abb466f67685cd337170ab8f014fc68ffb68e8e
+        - name: OPERATOR_CONDITION_NAME
+          value: compliance-operator.v1.8.2
+        envFrom: []
+        image: registry.redhat.io/compliance/openshift-compliance-rhel8-operator@sha256:5f8566e8d351468005957d203503f6a8d04fc79b2bcf53c1ef197fa02edaa762
+        livenessProbe: null
+        name: compliance-operator
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 200m
+            memory: 500Mi
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/secrets/serving-cert
+          name: serving-cert
+          readOnly: true
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: compliance-operator
+      volumes:
+      - name: serving-cert
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: compliance-operator-serving-cert

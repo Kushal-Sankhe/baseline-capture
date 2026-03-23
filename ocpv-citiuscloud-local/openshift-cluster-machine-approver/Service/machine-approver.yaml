@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: machine-approver
+  name: machine-approver
+  namespace: openshift-cluster-machine-approver
+spec:
+  ports:
+  - name: https
+    port: 9192
+    protocol: TCP
+    targetPort: https
+  selector:
+    app: machine-approver
+  type: ClusterIP

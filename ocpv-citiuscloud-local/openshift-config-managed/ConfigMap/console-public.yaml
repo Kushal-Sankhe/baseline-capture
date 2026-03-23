@@ -1,0 +1,8 @@
+apiVersion: v1
+data:
+  consoleURL: https://console-openshift-console.apps.ocpv.citiuscloud.local
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: console-public
+  namespace: openshift-config-managed

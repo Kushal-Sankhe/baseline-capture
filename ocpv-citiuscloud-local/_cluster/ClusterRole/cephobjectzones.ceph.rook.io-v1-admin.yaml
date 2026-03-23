@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-8506b5939604d5d8-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: cephobjectzones.ceph.rook.io-v1-admin
+rules:
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephobjectzones
+  verbs:
+  - '*'

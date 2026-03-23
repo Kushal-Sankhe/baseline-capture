@@ -1,0 +1,49 @@
+apiVersion: v1
+data:
+  ca-bundle.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDMjCCAhqgAwIBAgIIQpUwUmTXS/EwDQYJKoZIhvcNAQELBQAwNzESMBAGA1UE
+
+    CxMJb3BlbnNoaWZ0MSEwHwYDVQQDExhrdWJlLWFwaXNlcnZlci1sYi1zaWduZXIw
+
+    HhcNMjUwOTExMDUzMjEwWhcNMzUwOTA5MDUzMjEwWjA3MRIwEAYDVQQLEwlvcGVu
+
+    c2hpZnQxITAfBgNVBAMTGGt1YmUtYXBpc2VydmVyLWxiLXNpZ25lcjCCASIwDQYJ
+
+    KoZIhvcNAQEBBQADggEPADCCAQoCggEBAM9oV6hlzykPIHaLDIXuNSgtxCUyFpwY
+
+    J2xND2Qq3Jj+DBM2Xo++umfSHsWIO0QeK9Gm0utzOddCsSwCa5SfOQs/yRh2q95w
+
+    fZTIcVUL6yX/u7S6ytZtLLZiioBnI1dNeo/VIr3cvJJ5kq/fNqvOzruJjNgQYXmj
+
+    nh4LnyQhjVFTtowi/wBi1BOPSc/q+qpsB2Ed0EHQaM4qXtRl2DAAe22muIEEqt/g
+
+    H1LP7GpeyYCHjAb9t8hmu8mX8D7k7lA3Sqn5w9xjAYiaBftaXq2rsROdaokXK0nn
+
+    +ZFC0T20c+aFLdLdxtTwqG9+S/mgiQ897t6nNaBV/dDUm4G64JmfgB0CAwEAAaNC
+
+    MEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0OBBYEFFOo
+
+    5e5YXkcD1ufzUm0Vx+Pl3A1fMA0GCSqGSIb3DQEBCwUAA4IBAQCaFl7Sl/VF9uYY
+
+    EMY8wuTNXyNZlFaFPUUdlKC3J7CTpQ8FychRK0J1/dbUNXTqw5CirbyRBrjIPYDS
+
+    XxlC4830wmExFLZ76WknSp/mTiS+NfzUxfTpxhbJPKqzvZwNylD4vZXFFcNvWhtP
+
+    lgiE6TGFAMOqGVqtOk3jXLHUqZnd5nXfm1gFNRSp+qiTQSl214tagwGqbS2Cl/MA
+
+    6qidKmeVc8S4i1NmhFSxe01cC2KIBxnIGqb8mP0miZuiJxobd72hHQP94V2fUfZk
+
+    P5jmdxCb+U4EbDc4WrmB2WoGvLXZKU230uc7Q7oYKkuKsXdLJjMHgPWrEN42TBbm
+
+    ukg43EtH
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    auth.openshift.io/managed-certificate-type: ca-bundle
+  name: loadbalancer-serving-ca
+  namespace: openshift-kube-apiserver-operator

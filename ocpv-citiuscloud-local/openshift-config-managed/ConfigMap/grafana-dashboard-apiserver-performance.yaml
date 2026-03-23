@@ -1,0 +1,1078 @@
+apiVersion: v1
+data:
+  api-performance.json: "{\n  \"annotations\": {\n    \"list\": [\n      {\n     \
+    \   \"builtIn\": 1,\n        \"datasource\": \"-- Grafana --\",\n        \"enable\"\
+    : true,\n        \"hide\": true,\n        \"iconColor\": \"rgba(0, 211, 255, 1)\"\
+    ,\n        \"name\": \"Annotations & Alerts\",\n        \"type\": \"dashboard\"\
+    \n      }\n    ]\n  },\n  \"editable\": true,\n  \"gnetId\": null,\n  \"graphTooltip\"\
+    : 0,\n  \"id\": 4,\n  \"iteration\": 1608700026625,\n  \"links\": [],\n  \"panels\"\
+    : [\n    {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"\",\n      \"fieldConfig\": {\n        \"defaults\": {\n\
+    \          \"custom\": {},\n          \"links\": []\n        },\n        \"overrides\"\
+    : []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n        \"y\":\
+    \ 0\n      },\n      \"hiddenSeries\": false,\n      \"id\": 26,\n      \"interval\"\
+    : \"\",\n      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n\
+    \        \"max\": false,\n        \"min\": false,\n        \"show\": true,\n \
+    \       \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"histogram_quantile(0.99,\
+    \ sum(resource_verb:apiserver_request_duration_seconds_bucket:rate:$period{apiserver=\\\
+    \"$apiserver\\\"}) by (verb, le))\",\n          \"format\": \"time_series\",\n\
+    \          \"interval\": \"\",\n          \"legendFormat\": \"{{verb}}\",\n  \
+    \        \"refId\": \"A\"\n        }\n      ],\n      \"thresholds\": [\n    \
+    \    {\n          \"colorMode\": \"ok\",\n          \"fill\": false,\n       \
+    \   \"line\": true,\n          \"op\": \"lt\",\n          \"value\": 1,\n    \
+    \      \"yaxis\": \"left\"\n        }\n      ],\n      \"timeFrom\": null,\n \
+    \     \"timeRegions\": [],\n      \"timeShift\": null,\n      \"title\": \"API\
+    \ Request Duration by Verb - 99th Percentile\",\n      \"tooltip\": {\n      \
+    \  \"shared\": true,\n        \"sort\": 2,\n        \"value_type\": \"individual\"\
+    \n      },\n      \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\"\
+    : null,\n        \"mode\": \"time\",\n        \"name\": null,\n        \"show\"\
+    : true,\n        \"values\": []\n      },\n      \"yaxes\": [\n        {\n   \
+    \       \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        },\n        {\n          \"format\": \"short\",\n          \"\
+    label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n        \
+    \  \"min\": null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\"\
+    : {\n        \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n\
+    \    {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"\",\n      \"fieldConfig\": {\n        \"defaults\": {\n\
+    \          \"custom\": {},\n          \"links\": []\n        },\n        \"overrides\"\
+    : []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\"\
+    : 0\n      },\n      \"hiddenSeries\": false,\n      \"id\": 35,\n      \"interval\"\
+    : \"\",\n      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n\
+    \        \"max\": false,\n        \"min\": false,\n        \"show\": true,\n \
+    \       \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"histogram_quantile(0.99,\
+    \ operation:etcd_request_duration_seconds_bucket:rate$period)\",\n          \"\
+    format\": \"time_series\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{operation}}\",\n          \"refId\": \"A\"\n        }\n      ],\n      \"\
+    thresholds\": [\n        {\n          \"colorMode\": \"ok\",\n          \"fill\"\
+    : false,\n          \"line\": true,\n          \"op\": \"lt\",\n          \"value\"\
+    : 1,\n          \"yaxis\": \"left\"\n        }\n      ],\n      \"timeFrom\":\
+    \ null,\n      \"timeRegions\": [],\n      \"timeShift\": null,\n      \"title\"\
+    : \"etcd Request Duration - 99th Percentile\",\n      \"tooltip\": {\n       \
+    \ \"shared\": true,\n        \"sort\": 2,\n        \"value_type\": \"individual\"\
+    \n      },\n      \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\"\
+    : null,\n        \"mode\": \"time\",\n        \"name\": null,\n        \"show\"\
+    : true,\n        \"values\": []\n      },\n      \"yaxes\": [\n        {\n   \
+    \       \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        },\n        {\n          \"format\": \"short\",\n          \"\
+    label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n        \
+    \  \"min\": null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\"\
+    : {\n        \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n\
+    \    {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"\",\n      \"fieldConfig\": {\n        \"defaults\": {\n\
+    \          \"custom\": {},\n          \"links\": []\n        },\n        \"overrides\"\
+    : []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n        \"y\":\
+    \ 8\n      },\n      \"hiddenSeries\": false,\n      \"id\": 32,\n      \"interval\"\
+    : \"\",\n      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n\
+    \        \"max\": false,\n        \"min\": false,\n        \"show\": true,\n \
+    \       \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"topk(20, histogram_quantile(0.99,\
+    \ resource_verb:apiserver_request_duration_seconds_bucket:rate:$period{apiserver=\\\
+    \"$apiserver\\\"}))\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"{{resource}}-{{verb}}\",\n          \"\
+    refId\": \"A\"\n        }\n      ],\n      \"thresholds\": [\n        {\n    \
+    \      \"colorMode\": \"ok\",\n          \"fill\": false,\n          \"line\"\
+    : true,\n          \"op\": \"lt\",\n          \"value\": 1,\n          \"yaxis\"\
+    : \"left\"\n        }\n      ],\n      \"timeFrom\": null,\n      \"timeRegions\"\
+    : [],\n      \"timeShift\": null,\n      \"title\": \"Request Duration by Resource\
+    \ and Verb - 99th Percentile\",\n      \"tooltip\": {\n        \"shared\": true,\n\
+    \        \"sort\": 2,\n        \"value_type\": \"individual\"\n      },\n    \
+    \  \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\": null,\n    \
+    \    \"mode\": \"time\",\n        \"name\": null,\n        \"show\": true,\n \
+    \       \"values\": []\n      },\n      \"yaxes\": [\n        {\n          \"\
+    format\": \"short\",\n          \"label\": null,\n          \"logBase\": 1,\n\
+    \          \"max\": null,\n          \"min\": null,\n          \"show\": true\n\
+    \        },\n        {\n          \"format\": \"short\",\n          \"label\"\
+    : null,\n          \"logBase\": 1,\n          \"max\": null,\n          \"min\"\
+    : null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\": {\n \
+    \       \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n   \
+    \ {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"\",\n      \"fieldConfig\": {\n        \"defaults\": {\n\
+    \          \"custom\": {},\n          \"links\": []\n        },\n        \"overrides\"\
+    : []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\"\
+    : 8\n      },\n      \"hiddenSeries\": false,\n      \"id\": 8,\n      \"legend\"\
+    : {\n        \"avg\": false,\n        \"current\": false,\n        \"max\": false,\n\
+    \        \"min\": false,\n        \"show\": true,\n        \"total\": false,\n\
+    \        \"values\": false\n      },\n      \"lines\": true,\n      \"linewidth\"\
+    : 1,\n      \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"topk(20, resource_verb:apiserver_request_total:rate$period{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{resource}}-{{verb}}\",\n          \"refId\": \"A\"\n        }\n      ],\n\
+    \      \"thresholds\": [],\n      \"timeFrom\": null,\n      \"timeRegions\":\
+    \ [],\n      \"timeShift\": null,\n      \"title\": \"Request Rate by Resource\
+    \ and Verb\",\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\"\
+    : 2,\n        \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\"\
+    ,\n      \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\"\
+    ,\n        \"name\": null,\n        \"show\": true,\n        \"values\": []\n\
+    \      },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n \
+    \         \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"\",\n      \"\
+    fieldConfig\": {\n        \"defaults\": {\n          \"custom\": {},\n       \
+    \   \"links\": []\n        },\n        \"overrides\": []\n      },\n      \"fill\"\
+    : 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n        \"h\": 8,\n  \
+    \      \"w\": 12,\n        \"x\": 0,\n        \"y\": 16\n      },\n      \"hiddenSeries\"\
+    : false,\n      \"id\": 34,\n      \"interval\": \"\",\n      \"legend\": {\n\
+    \        \"avg\": false,\n        \"current\": false,\n        \"max\": false,\n\
+    \        \"min\": false,\n        \"show\": true,\n        \"total\": false,\n\
+    \        \"values\": false\n      },\n      \"lines\": true,\n      \"linewidth\"\
+    : 1,\n      \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"histogram_quantile(0.99, list:apiserver_request_duration_seconds_bucket:rate$period{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"read\",\n          \"refId\": \"A\"\n \
+    \       },\n        {\n          \"expr\": \"histogram_quantile(0.99, write:apiserver_request_duration_seconds_bucket:rate$period{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"write\",\n          \"refId\": \"B\"\n        }\n      ],\n      \"thresholds\"\
+    : [\n        {\n          \"colorMode\": \"ok\",\n          \"fill\": false,\n\
+    \          \"line\": true,\n          \"op\": \"lt\",\n          \"value\": 1,\n\
+    \          \"yaxis\": \"left\"\n        }\n      ],\n      \"timeFrom\": null,\n\
+    \      \"timeRegions\": [],\n      \"timeShift\": null,\n      \"title\": \"Request\
+    \ Duration by Read vs Write - 99th Percentile\",\n      \"tooltip\": {\n     \
+    \   \"shared\": true,\n        \"sort\": 2,\n        \"value_type\": \"individual\"\
+    \n      },\n      \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\"\
+    : null,\n        \"mode\": \"time\",\n        \"name\": null,\n        \"show\"\
+    : true,\n        \"values\": []\n      },\n      \"yaxes\": [\n        {\n   \
+    \       \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        },\n        {\n          \"format\": \"short\",\n          \"\
+    label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n        \
+    \  \"min\": null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\"\
+    : {\n        \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n\
+    \    {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"\",\n      \"fieldConfig\": {\n        \"defaults\": {\n\
+    \          \"custom\": {},\n          \"links\": []\n        },\n        \"overrides\"\
+    : []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\"\
+    : 16\n      },\n      \"hiddenSeries\": false,\n      \"id\": 16,\n      \"legend\"\
+    : {\n        \"avg\": false,\n        \"current\": false,\n        \"max\": false,\n\
+    \        \"min\": false,\n        \"show\": true,\n        \"total\": false,\n\
+    \        \"values\": false\n      },\n      \"lines\": true,\n      \"linewidth\"\
+    : 1,\n      \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"read:apiserver_request_total:rate$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"read\",\n          \"refId\": \"B\"\n        },\n        {\n          \"expr\"\
+    : \"write:apiserver_request_total:rate$period{apiserver=\\\"$apiserver\\\"}\"\
+    ,\n          \"interval\": \"\",\n          \"legendFormat\": \"write\",\n   \
+    \       \"refId\": \"A\"\n        }\n      ],\n      \"thresholds\": [],\n   \
+    \   \"timeFrom\": null,\n      \"timeRegions\": [],\n      \"timeShift\": null,\n\
+    \      \"title\": \"Request Rate by Read vs Write\",\n      \"tooltip\": {\n \
+    \       \"shared\": true,\n        \"sort\": 2,\n        \"value_type\": \"individual\"\
+    \n      },\n      \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\"\
+    : null,\n        \"mode\": \"time\",\n        \"name\": null,\n        \"show\"\
+    : true,\n        \"values\": []\n      },\n      \"yaxes\": [\n        {\n   \
+    \       \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        },\n        {\n          \"format\": \"short\",\n          \"\
+    label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n        \
+    \  \"min\": null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\"\
+    : {\n        \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n\
+    \    {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"Number of requests dropped with 'Try again later' response\"\
+    ,\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"custom\": {},\n\
+    \          \"links\": []\n        },\n        \"overrides\": []\n      },\n  \
+    \    \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n        \"\
+    h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n        \"y\": 24\n      },\n\
+    \      \"hiddenSeries\": false,\n      \"id\": 14,\n      \"legend\": {\n    \
+    \    \"avg\": false,\n        \"current\": false,\n        \"max\": false,\n \
+    \       \"min\": false,\n        \"show\": true,\n        \"total\": false,\n\
+    \        \"values\": false\n      },\n      \"lines\": true,\n      \"linewidth\"\
+    : 1,\n      \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"group_resource:apiserver_request_total:rate$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{group}}:{{resource}}\",\n          \"refId\": \"A\"\n        }\n      ],\n\
+    \      \"thresholds\": [],\n      \"timeFrom\": null,\n      \"timeRegions\":\
+    \ [],\n      \"timeShift\": null,\n      \"title\": \"Requests Dropped Rate\"\
+    ,\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n   \
+    \     \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n \
+    \     \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\",\n\
+    \        \"name\": null,\n        \"show\": true,\n        \"values\": []\n  \
+    \    },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n   \
+    \       \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {\n\
+    \        \"apiserver_request_terminations_total{apiserver=\\\"$apiserver\\\",code=\\\
+    \"503\\\",component=\\\"aggregator\\\",endpoint=\\\"https\\\",instance=\\\"10.0.0.3:6443\\\
+    \",job=\\\"apiserver\\\",namespace=\\\"default\\\",service=\\\"kubernetes\\\"\
+    ,subresource=\\\"/apis/packages.operators.coreos.com/v1\\\",verb=\\\"LIST\\\"\
+    }\": \"red\"\n      },\n      \"bars\": false,\n      \"dashLength\": 10,\n  \
+    \    \"dashes\": false,\n      \"datasource\": \"$datasource\",\n      \"description\"\
+    : \"Number of requests which apiserver terminated in self-defense.\",\n      \"\
+    fieldConfig\": {\n        \"defaults\": {\n          \"custom\": {},\n       \
+    \   \"links\": []\n        },\n        \"overrides\": []\n      },\n      \"fill\"\
+    : 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n        \"h\": 8,\n  \
+    \      \"w\": 12,\n        \"x\": 12,\n        \"y\": 24\n      },\n      \"hiddenSeries\"\
+    : false,\n      \"id\": 10,\n      \"legend\": {\n        \"avg\": false,\n  \
+    \      \"current\": false,\n        \"max\": false,\n        \"min\": false,\n\
+    \        \"show\": true,\n        \"total\": false,\n        \"values\": false\n\
+    \      },\n      \"lines\": true,\n      \"linewidth\": 1,\n      \"nullPointMode\"\
+    : \"null\",\n      \"options\": {\n        \"alertThreshold\": true\n      },\n\
+    \      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\"\
+    : 2,\n      \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"component_resource:apiserver_request_terminations_total:rate:$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{component}}-{{resource}}\",\n          \"refId\": \"A\"\n        }\n   \
+    \   ],\n      \"thresholds\": [],\n      \"timeFrom\": null,\n      \"timeRegions\"\
+    : [],\n      \"timeShift\": null,\n      \"title\": \"Requests Terminated Rate\"\
+    ,\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n   \
+    \     \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n \
+    \     \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\",\n\
+    \        \"name\": null,\n        \"show\": true,\n        \"values\": []\n  \
+    \    },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n   \
+    \       \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"\",\n      \"\
+    fieldConfig\": {\n        \"defaults\": {\n          \"custom\": {},\n       \
+    \   \"links\": []\n        },\n        \"overrides\": []\n      },\n      \"fill\"\
+    : 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n        \"h\": 8,\n  \
+    \      \"w\": 12,\n        \"x\": 0,\n        \"y\": 32\n      },\n      \"hiddenSeries\"\
+    : false,\n      \"id\": 28,\n      \"legend\": {\n        \"avg\": false,\n  \
+    \      \"current\": false,\n        \"max\": false,\n        \"min\": false,\n\
+    \        \"show\": true,\n        \"total\": false,\n        \"values\": false\n\
+    \      },\n      \"lines\": true,\n      \"linewidth\": 1,\n      \"nullPointMode\"\
+    : \"null\",\n      \"options\": {\n        \"alertThreshold\": true\n      },\n\
+    \      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\"\
+    : 2,\n      \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"code:apiserver_request_total:rate$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{code}}\",\n          \"refId\": \"A\"\n        }\n      ],\n      \"thresholds\"\
+    : [],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n      \"timeShift\"\
+    : null,\n      \"title\": \"Request Rate by Status\",\n      \"tooltip\": {\n\
+    \        \"shared\": true,\n        \"sort\": 2,\n        \"value_type\": \"individual\"\
+    \n      },\n      \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\"\
+    : null,\n        \"mode\": \"time\",\n        \"name\": null,\n        \"show\"\
+    : true,\n        \"values\": []\n      },\n      \"yaxes\": [\n        {\n   \
+    \       \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        },\n        {\n          \"format\": \"short\",\n          \"\
+    label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n        \
+    \  \"min\": null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\"\
+    : {\n        \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n\
+    \    {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": null,\n      \"description\"\
+    : \"\",\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"custom\"\
+    : {},\n          \"links\": []\n        },\n        \"overrides\": []\n      },\n\
+    \      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n      \
+    \  \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\": 32\n    \
+    \  },\n      \"hiddenSeries\": false,\n      \"id\": 30,\n      \"interval\":\
+    \ \"\",\n      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n\
+    \        \"max\": false,\n        \"min\": false,\n        \"show\": true,\n \
+    \       \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": true,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"instance:apiserver_request_total:rate$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{instance}}\",\n          \"refId\": \"A\"\n        }\n      ],\n      \"\
+    thresholds\": [],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n   \
+    \   \"timeShift\": null,\n      \"title\": \"Request Rate by Instance\",\n   \
+    \   \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n        \"\
+    value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n      \"xaxis\"\
+    : {\n        \"buckets\": null,\n        \"mode\": \"time\",\n        \"name\"\
+    : null,\n        \"show\": true,\n        \"values\": []\n      },\n      \"yaxes\"\
+    : [\n        {\n          \"format\": \"short\",\n          \"label\": null,\n\
+    \          \"logBase\": 1,\n          \"max\": null,\n          \"min\": null,\n\
+    \          \"show\": true\n        },\n        {\n          \"format\": \"short\"\
+    ,\n          \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        }\n      ],\n   \
+    \   \"yaxis\": {\n        \"align\": false,\n        \"alignLevel\": null\n  \
+    \    }\n    },\n    {\n      \"aliasColors\": {},\n      \"bars\": false,\n  \
+    \    \"dashLength\": 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\"\
+    ,\n      \"description\": \"\",\n      \"fieldConfig\": {\n        \"defaults\"\
+    : {\n          \"custom\": {},\n          \"links\": []\n        },\n        \"\
+    overrides\": []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n  \
+    \    \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n\
+    \        \"y\": 40\n      },\n      \"hiddenSeries\": false,\n      \"id\": 41,\n\
+    \      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n \
+    \       \"max\": false,\n        \"min\": false,\n        \"show\": true,\n  \
+    \      \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"topk(20, resource:apiserver_longrunning_requests:sum{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{resource}}\",\n          \"refId\": \"A\"\n        }\n      ],\n      \"\
+    thresholds\": [],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n   \
+    \   \"timeShift\": null,\n      \"title\": \"Long Running Requests by Resource\"\
+    ,\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n   \
+    \     \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n \
+    \     \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\",\n\
+    \        \"name\": null,\n        \"show\": true,\n        \"values\": []\n  \
+    \    },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n   \
+    \       \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"\",\n      \"\
+    fieldConfig\": {\n        \"defaults\": {\n          \"custom\": {},\n       \
+    \   \"links\": []\n        },\n        \"overrides\": []\n      },\n      \"fill\"\
+    : 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n        \"h\": 8,\n  \
+    \      \"w\": 12,\n        \"x\": 12,\n        \"y\": 40\n      },\n      \"hiddenSeries\"\
+    : false,\n      \"id\": 33,\n      \"legend\": {\n        \"avg\": false,\n  \
+    \      \"current\": false,\n        \"max\": false,\n        \"min\": false,\n\
+    \        \"show\": true,\n        \"total\": false,\n        \"values\": false\n\
+    \      },\n      \"lines\": true,\n      \"linewidth\": 1,\n      \"nullPointMode\"\
+    : \"null\",\n      \"options\": {\n        \"alertThreshold\": true\n      },\n\
+    \      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\"\
+    : 2,\n      \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"instance:apiserver_longrunning_requests:sum{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{instance}}\",\n          \"refId\": \"A\"\n        }\n      ],\n      \"\
+    thresholds\": [],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n   \
+    \   \"timeShift\": null,\n      \"title\": \"Long Running Requests by Instance\"\
+    ,\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n   \
+    \     \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n \
+    \     \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\",\n\
+    \        \"name\": null,\n        \"show\": true,\n        \"values\": []\n  \
+    \    },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n   \
+    \       \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"fieldConfig\": {\n        \"\
+    defaults\": {\n          \"custom\": {},\n          \"links\": []\n        },\n\
+    \        \"overrides\": []\n      },\n      \"fill\": 1,\n      \"fillGradient\"\
+    : 0,\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"\
+    x\": 0,\n        \"y\": 48\n      },\n      \"hiddenSeries\": false,\n      \"\
+    id\": 2,\n      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n\
+    \        \"max\": false,\n        \"min\": false,\n        \"show\": true,\n \
+    \       \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": true,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"instance_request_kind:apiserver_current_inflight_requests:sum{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{instance}}:{{request_kind}}\",\n          \"refId\": \"A\"\n        }\n\
+    \      ],\n      \"thresholds\": [],\n      \"timeFrom\": null,\n      \"timeRegions\"\
+    : [],\n      \"timeShift\": null,\n      \"title\": \"Requests in Flight\",\n\
+    \      \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n     \
+    \   \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n   \
+    \   \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\",\n  \
+    \      \"name\": null,\n        \"show\": true,\n        \"values\": []\n    \
+    \  },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n     \
+    \     \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"Response size\
+    \ distribution in bytes for each group, version, verb, resource, subresource,\
+    \ scope and component.\",\n      \"fieldConfig\": {\n        \"defaults\": {\n\
+    \          \"custom\": {},\n          \"links\": []\n        },\n        \"overrides\"\
+    : []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\"\
+    : 48\n      },\n      \"hiddenSeries\": false,\n      \"id\": 37,\n      \"interval\"\
+    : \"\",\n      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n\
+    \        \"max\": false,\n        \"min\": false,\n        \"show\": true,\n \
+    \       \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"instance:apiserver_response_sizes_sum:rate$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"{{instance}}\",\n          \"refId\": \"\
+    A\"\n        }\n      ],\n      \"thresholds\": [\n        {\n          \"colorMode\"\
+    : \"ok\",\n          \"fill\": false,\n          \"line\": true,\n          \"\
+    op\": \"lt\",\n          \"value\": 1,\n          \"yaxis\": \"left\"\n      \
+    \  }\n      ],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n      \"\
+    timeShift\": null,\n      \"title\": \"Response Bytes per Second by Instance\"\
+    ,\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n   \
+    \     \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n \
+    \     \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\",\n\
+    \        \"name\": null,\n        \"show\": true,\n        \"values\": []\n  \
+    \    },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n   \
+    \       \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"Response size\
+    \ distribution in bytes for each group, version, verb, resource, subresource,\
+    \ scope and component.\",\n      \"fieldConfig\": {\n        \"defaults\": {\n\
+    \          \"custom\": {},\n          \"links\": []\n        },\n        \"overrides\"\
+    : []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n        \"y\":\
+    \ 56\n      },\n      \"hiddenSeries\": false,\n      \"id\": 31,\n      \"interval\"\
+    : \"\",\n      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n\
+    \        \"max\": false,\n        \"min\": false,\n        \"show\": true,\n \
+    \       \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"topk(10, resource_verb:apiserver_response_sizes_sum:rate$period{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"{{resource}}:{{verb}}\",\n          \"\
+    refId\": \"A\"\n        }\n      ],\n      \"thresholds\": [\n        {\n    \
+    \      \"colorMode\": \"ok\",\n          \"fill\": false,\n          \"line\"\
+    : true,\n          \"op\": \"lt\",\n          \"value\": 1,\n          \"yaxis\"\
+    : \"left\"\n        }\n      ],\n      \"timeFrom\": null,\n      \"timeRegions\"\
+    : [],\n      \"timeShift\": null,\n      \"title\": \"Response Bytes per Second\
+    \ by Resource and Verb\",\n      \"tooltip\": {\n        \"shared\": true,\n \
+    \       \"sort\": 2,\n        \"value_type\": \"individual\"\n      },\n     \
+    \ \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\": null,\n     \
+    \   \"mode\": \"time\",\n        \"name\": null,\n        \"show\": true,\n  \
+    \      \"values\": []\n      },\n      \"yaxes\": [\n        {\n          \"format\"\
+    : \"short\",\n          \"label\": null,\n          \"logBase\": 1,\n        \
+    \  \"max\": null,\n          \"min\": null,\n          \"show\": true\n      \
+    \  },\n        {\n          \"format\": \"short\",\n          \"label\": null,\n\
+    \          \"logBase\": 1,\n          \"max\": null,\n          \"min\": null,\n\
+    \          \"show\": true\n        }\n      ],\n      \"yaxis\": {\n        \"\
+    align\": false,\n        \"alignLevel\": null\n      }\n    },\n    {\n      \"\
+    aliasColors\": {\n        \"{flow_schema=\\\"catch-all\\\",priority_level=\\\"\
+    catch-all\\\"}\": \"red\"\n      },\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"Number of requests rejected by API Priority and Fairness\
+    \ system\",\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"custom\"\
+    : {},\n          \"links\": []\n        },\n        \"overrides\": []\n      },\n\
+    \      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n      \
+    \  \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\": 56\n    \
+    \  },\n      \"hiddenSeries\": false,\n      \"id\": 18,\n      \"legend\": {\n\
+    \        \"avg\": false,\n        \"current\": false,\n        \"max\": false,\n\
+    \        \"min\": false,\n        \"show\": true,\n        \"total\": false,\n\
+    \        \"values\": false\n      },\n      \"lines\": true,\n      \"linewidth\"\
+    : 1,\n      \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"flow_schema_priority_level_reason:apiserver_flowcontrol_rejected_requests_total:rate$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{flow_schema}}:{{priority_level}}:{{reason}}\",\n          \"refId\": \"\
+    A\"\n        }\n      ],\n      \"thresholds\": [],\n      \"timeFrom\": null,\n\
+    \      \"timeRegions\": [],\n      \"timeShift\": null,\n      \"title\": \"Priority\
+    \ & Fairness: Requests Rejected\",\n      \"tooltip\": {\n        \"shared\":\
+    \ true,\n        \"sort\": 2,\n        \"value_type\": \"individual\"\n      },\n\
+    \      \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\": null,\n\
+    \        \"mode\": \"time\",\n        \"name\": null,\n        \"show\": true,\n\
+    \        \"values\": []\n      },\n      \"yaxes\": [\n        {\n          \"\
+    format\": \"short\",\n          \"label\": null,\n          \"logBase\": 1,\n\
+    \          \"max\": null,\n          \"min\": null,\n          \"show\": true\n\
+    \        },\n        {\n          \"format\": \"short\",\n          \"label\"\
+    : null,\n          \"logBase\": 1,\n          \"max\": null,\n          \"min\"\
+    : null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\": {\n \
+    \       \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n   \
+    \ {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"Length of time a request spent waiting in its queue\",\n\
+    \      \"fieldConfig\": {\n        \"defaults\": {\n          \"custom\": {},\n\
+    \          \"links\": []\n        },\n        \"overrides\": []\n      },\n  \
+    \    \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n        \"\
+    h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n        \"y\": 64\n      },\n\
+    \      \"hiddenSeries\": false,\n      \"id\": 23,\n      \"legend\": {\n    \
+    \    \"avg\": false,\n        \"current\": false,\n        \"max\": false,\n \
+    \       \"min\": false,\n        \"show\": true,\n        \"total\": false,\n\
+    \        \"values\": false\n      },\n      \"lines\": true,\n      \"linewidth\"\
+    : 1,\n      \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"histogram_quantile(0.99, flow_schema_priority_level:apiserver_flowcontrol_request_wait_duration_seconds_bucket:rate$period{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"intervalFactor\": 1,\n          \"legendFormat\": \"{{flow_schema}}:{{priority_level}}\"\
+    ,\n          \"refId\": \"A\"\n        }\n      ],\n      \"thresholds\": [],\n\
+    \      \"timeFrom\": null,\n      \"timeRegions\": [],\n      \"timeShift\": null,\n\
+    \      \"title\": \"Priority & Fairness: Request Wait Duration - 99th Percentile\"\
+    ,\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n   \
+    \     \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n \
+    \     \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\",\n\
+    \        \"name\": null,\n        \"show\": true,\n        \"values\": []\n  \
+    \    },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n   \
+    \       \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {\n\
+    \        \"graceful_test_request_counter{code=\\\"<error>\\\",instance=\\\"localhost:9000\\\
+    \",job=\\\"performance\\\",method=\\\"GET\\\"}\": \"red\",\n        \"{code=\\\
+    \"<error>\\\",instance=\\\"localhost:9000\\\",job=\\\"performance\\\",method=\\\
+    \"GET\\\"}\": \"red\"\n      },\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"Length of queue in the API Priority and Fairness system,\
+    \ as seen by each request after it is enqueued\",\n      \"fieldConfig\": {\n\
+    \        \"defaults\": {\n          \"custom\": {},\n          \"links\": []\n\
+    \        },\n        \"overrides\": []\n      },\n      \"fill\": 1,\n      \"\
+    fillGradient\": 0,\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n\
+    \        \"x\": 12,\n        \"y\": 64\n      },\n      \"hiddenSeries\": false,\n\
+    \      \"id\": 6,\n      \"legend\": {\n        \"avg\": false,\n        \"current\"\
+    : false,\n        \"max\": false,\n        \"min\": false,\n        \"show\":\
+    \ true,\n        \"total\": false,\n        \"values\": false\n      },\n    \
+    \  \"lines\": true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\"\
+    ,\n      \"options\": {\n        \"alertThreshold\": true\n      },\n      \"\
+    percentage\": false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\"\
+    : 2,\n      \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"histogram_quantile(0.99,\
+    \ flow_schema_priority_reason:apiserver_flowcontrol_request_queue_length_after_enqueue_bucket:rate$period{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{flow_schema}}:{{priority_level}}\",\n          \"refId\": \"A\"\n      \
+    \  }\n      ],\n      \"thresholds\": [],\n      \"timeFrom\": null,\n      \"\
+    timeRegions\": [],\n      \"timeShift\": null,\n      \"title\": \"Priority &\
+    \ Fairness: Request Queue Length\",\n      \"tooltip\": {\n        \"shared\"\
+    : true,\n        \"sort\": 2,\n        \"value_type\": \"individual\"\n      },\n\
+    \      \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\": null,\n\
+    \        \"mode\": \"time\",\n        \"name\": null,\n        \"show\": true,\n\
+    \        \"values\": []\n      },\n      \"yaxes\": [\n        {\n          \"\
+    format\": \"short\",\n          \"label\": null,\n          \"logBase\": 1,\n\
+    \          \"max\": null,\n          \"min\": null,\n          \"show\": true\n\
+    \        },\n        {\n          \"format\": \"short\",\n          \"label\"\
+    : null,\n          \"logBase\": 1,\n          \"max\": null,\n          \"min\"\
+    : null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\": {\n \
+    \       \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n   \
+    \ {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"Number of requests released by API Priority and Fairness\
+    \ system for service\",\n      \"fieldConfig\": {\n        \"defaults\": {\n \
+    \         \"custom\": {},\n          \"links\": []\n        },\n        \"overrides\"\
+    : []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n        \"y\":\
+    \ 72\n      },\n      \"hiddenSeries\": false,\n      \"id\": 4,\n      \"legend\"\
+    : {\n        \"avg\": false,\n        \"current\": false,\n        \"max\": false,\n\
+    \        \"min\": false,\n        \"show\": true,\n        \"total\": false,\n\
+    \        \"values\": false\n      },\n      \"lines\": true,\n      \"linewidth\"\
+    : 1,\n      \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"flow_schema_priority_level:apiserver_flowcontrol_request_execution_seconds_bucket:rate$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{flow_schema}}:{{priority_level}}\",\n          \"refId\": \"A\"\n      \
+    \  }\n      ],\n      \"thresholds\": [],\n      \"timeFrom\": null,\n      \"\
+    timeRegions\": [],\n      \"timeShift\": null,\n      \"title\": \"Priority &\
+    \ Fairness: Request Dispatch Rate\",\n      \"tooltip\": {\n        \"shared\"\
+    : true,\n        \"sort\": 2,\n        \"value_type\": \"individual\"\n      },\n\
+    \      \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\": null,\n\
+    \        \"mode\": \"time\",\n        \"name\": null,\n        \"show\": true,\n\
+    \        \"values\": []\n      },\n      \"yaxes\": [\n        {\n          \"\
+    format\": \"short\",\n          \"label\": null,\n          \"logBase\": 1,\n\
+    \          \"max\": null,\n          \"min\": null,\n          \"show\": true\n\
+    \        },\n        {\n          \"format\": \"short\",\n          \"label\"\
+    : null,\n          \"logBase\": 1,\n          \"max\": null,\n          \"min\"\
+    : null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\": {\n \
+    \       \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n   \
+    \ {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"Duration of request execution in the API Priority and Fairness\
+    \ system\",\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"custom\"\
+    : {},\n          \"links\": []\n        },\n        \"overrides\": []\n      },\n\
+    \      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n      \
+    \  \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\": 72\n    \
+    \  },\n      \"hiddenSeries\": false,\n      \"id\": 24,\n      \"legend\": {\n\
+    \        \"avg\": false,\n        \"current\": false,\n        \"max\": false,\n\
+    \        \"min\": false,\n        \"show\": true,\n        \"total\": false,\n\
+    \        \"values\": false\n      },\n      \"lines\": true,\n      \"linewidth\"\
+    : 1,\n      \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"histogram_quantile(0.99, flow_schema_priority_level_le:apiserver_flowcontrol_request_execution_seconds_bucket:rate$period{apiserver=\\\
+    \"$apiserver\\\"}) \",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{flow_schema}}:{{priority_level}}\",\n          \"refId\": \"A\"\n      \
+    \  }\n      ],\n      \"thresholds\": [],\n      \"timeFrom\": null,\n      \"\
+    timeRegions\": [],\n      \"timeShift\": null,\n      \"title\": \"Priority &\
+    \ Fairness: Request Execution Duration - 99th Percentile\",\n      \"tooltip\"\
+    : {\n        \"shared\": true,\n        \"sort\": 2,\n        \"value_type\":\
+    \ \"individual\"\n      },\n      \"type\": \"graph\",\n      \"xaxis\": {\n \
+    \       \"buckets\": null,\n        \"mode\": \"time\",\n        \"name\": null,\n\
+    \        \"show\": true,\n        \"values\": []\n      },\n      \"yaxes\": [\n\
+    \        {\n          \"format\": \"short\",\n          \"label\": null,\n   \
+    \       \"logBase\": 1,\n          \"max\": null,\n          \"min\": null,\n\
+    \          \"show\": true\n        },\n        {\n          \"format\": \"short\"\
+    ,\n          \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        }\n      ],\n   \
+    \   \"yaxis\": {\n        \"align\": false,\n        \"alignLevel\": null\n  \
+    \    }\n    },\n    {\n      \"aliasColors\": {},\n      \"bars\": false,\n  \
+    \    \"dashLength\": 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\"\
+    ,\n      \"description\": \"Number of requests currently executing in the API\
+    \ Priority and Fairness system\",\n      \"fieldConfig\": {\n        \"defaults\"\
+    : {\n          \"custom\": {},\n          \"links\": []\n        },\n        \"\
+    overrides\": []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n  \
+    \    \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n\
+    \        \"y\": 80\n      },\n      \"hiddenSeries\": false,\n      \"id\": 36,\n\
+    \      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n \
+    \       \"max\": false,\n        \"min\": false,\n        \"show\": true,\n  \
+    \      \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"flow_schema_priority_level:apiserver_flowcontrol_current_executing_requests:sum{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{flow_schema}}:{{priority_level}}\",\n          \"refId\": \"A\"\n      \
+    \  }\n      ],\n      \"thresholds\": [],\n      \"timeFrom\": null,\n      \"\
+    timeRegions\": [],\n      \"timeShift\": null,\n      \"title\": \"Priority &\
+    \ Fairness: Currently Executing Requests\",\n      \"tooltip\": {\n        \"\
+    shared\": true,\n        \"sort\": 2,\n        \"value_type\": \"individual\"\n\
+    \      },\n      \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\"\
+    : null,\n        \"mode\": \"time\",\n        \"name\": null,\n        \"show\"\
+    : true,\n        \"values\": []\n      },\n      \"yaxes\": [\n        {\n   \
+    \       \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        },\n        {\n          \"format\": \"short\",\n          \"\
+    label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n        \
+    \  \"min\": null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\"\
+    : {\n        \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n\
+    \    {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"Shared concurrency limit in the API Priority and Fairness\
+    \ system\",\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"custom\"\
+    : {},\n          \"links\": []\n        },\n        \"overrides\": []\n      },\n\
+    \      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n      \
+    \  \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\": 80\n    \
+    \  },\n      \"hiddenSeries\": false,\n      \"id\": 21,\n      \"legend\": {\n\
+    \        \"avg\": false,\n        \"current\": false,\n        \"max\": false,\n\
+    \        \"min\": false,\n        \"show\": true,\n        \"total\": false,\n\
+    \        \"values\": false\n      },\n      \"lines\": true,\n      \"linewidth\"\
+    : 1,\n      \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"priority_level:apiserver_flowcontrol_request_concurrency_limit:sum{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{priority_level}}\",\n          \"refId\": \"A\"\n        }\n      ],\n \
+    \     \"thresholds\": [],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n\
+    \      \"timeShift\": null,\n      \"title\": \"Priority & Fairness: Concurrency\
+    \ Limit by Priority Level\",\n      \"tooltip\": {\n        \"shared\": true,\n\
+    \        \"sort\": 2,\n        \"value_type\": \"individual\"\n      },\n    \
+    \  \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\": null,\n    \
+    \    \"mode\": \"time\",\n        \"name\": null,\n        \"show\": true,\n \
+    \       \"values\": []\n      },\n      \"yaxes\": [\n        {\n          \"\
+    format\": \"short\",\n          \"label\": null,\n          \"logBase\": 1,\n\
+    \          \"max\": null,\n          \"min\": null,\n          \"show\": true\n\
+    \        },\n        {\n          \"format\": \"short\",\n          \"label\"\
+    : null,\n          \"logBase\": 1,\n          \"max\": null,\n          \"min\"\
+    : null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\": {\n \
+    \       \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n   \
+    \ {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"Number of requests currently pending in queues of the API\
+    \ Priority and Fairness system\",\n      \"fieldConfig\": {\n        \"defaults\"\
+    : {\n          \"custom\": {},\n          \"links\": []\n        },\n        \"\
+    overrides\": []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n  \
+    \    \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n\
+    \        \"y\": 88\n      },\n      \"hiddenSeries\": false,\n      \"id\": 20,\n\
+    \      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n \
+    \       \"max\": false,\n        \"min\": false,\n        \"show\": true,\n  \
+    \      \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"flow_schema_priority_level:apiserver_flowcontrol_current_inqueue_requests:sum{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{flow_schema}}:{{priority_level}}\",\n          \"refId\": \"A\"\n      \
+    \  }\n      ],\n      \"thresholds\": [],\n      \"timeFrom\": null,\n      \"\
+    timeRegions\": [],\n      \"timeShift\": null,\n      \"title\": \"Priority &\
+    \ Fairness: Pending in Queue\",\n      \"tooltip\": {\n        \"shared\": true,\n\
+    \        \"sort\": 2,\n        \"value_type\": \"individual\"\n      },\n    \
+    \  \"type\": \"graph\",\n      \"xaxis\": {\n        \"buckets\": null,\n    \
+    \    \"mode\": \"time\",\n        \"name\": null,\n        \"show\": true,\n \
+    \       \"values\": []\n      },\n      \"yaxes\": [\n        {\n          \"\
+    format\": \"short\",\n          \"label\": null,\n          \"logBase\": 1,\n\
+    \          \"max\": null,\n          \"min\": null,\n          \"show\": true\n\
+    \        },\n        {\n          \"format\": \"short\",\n          \"label\"\
+    : null,\n          \"logBase\": 1,\n          \"max\": null,\n          \"min\"\
+    : null,\n          \"show\": true\n        }\n      ],\n      \"yaxis\": {\n \
+    \       \"align\": false,\n        \"alignLevel\": null\n      }\n    },\n   \
+    \ {\n      \"aliasColors\": {},\n      \"bars\": false,\n      \"dashLength\"\
+    : 10,\n      \"dashes\": false,\n      \"datasource\": \"$datasource\",\n    \
+    \  \"description\": \"Counter of apiserver self-requests broken out for each verb,\
+    \ API resource and subresource.\",\n      \"fieldConfig\": {\n        \"defaults\"\
+    : {\n          \"custom\": {},\n          \"links\": []\n        },\n        \"\
+    overrides\": []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n  \
+    \    \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n\
+    \        \"y\": 88\n      },\n      \"hiddenSeries\": false,\n      \"id\": 38,\n\
+    \      \"interval\": \"\",\n      \"legend\": {\n        \"avg\": false,\n   \
+    \     \"current\": false,\n        \"max\": false,\n        \"min\": false,\n\
+    \        \"show\": true,\n        \"total\": false,\n        \"values\": false\n\
+    \      },\n      \"lines\": true,\n      \"linewidth\": 1,\n      \"nullPointMode\"\
+    : \"null\",\n      \"options\": {\n        \"alertThreshold\": true\n      },\n\
+    \      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\"\
+    : 2,\n      \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"resource_verb:apiserver_selfrequest_total:rate$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"{{resource}}:{{verb}}\",\n          \"\
+    refId\": \"A\"\n        }\n      ],\n      \"thresholds\": [\n        {\n    \
+    \      \"colorMode\": \"ok\",\n          \"fill\": false,\n          \"line\"\
+    : true,\n          \"op\": \"lt\",\n          \"value\": 1,\n          \"yaxis\"\
+    : \"left\"\n        }\n      ],\n      \"timeFrom\": null,\n      \"timeRegions\"\
+    : [],\n      \"timeShift\": null,\n      \"title\": \"Self-requests Rate by Resource\
+    \ and Verb\",\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\"\
+    : 2,\n        \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\"\
+    ,\n      \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\"\
+    ,\n        \"name\": null,\n        \"show\": true,\n        \"values\": []\n\
+    \      },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n \
+    \         \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"Number of requests\
+    \ which apiserver aborted possibly due to a timeout, for each group, version,\
+    \ verb, resource, subresource and scope\",\n      \"fieldConfig\": {\n       \
+    \ \"defaults\": {\n          \"custom\": {},\n          \"links\": []\n      \
+    \  },\n        \"overrides\": []\n      },\n      \"fill\": 1,\n      \"fillGradient\"\
+    : 0,\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"\
+    x\": 0,\n        \"y\": 96\n      },\n      \"hiddenSeries\": false,\n      \"\
+    id\": 39,\n      \"interval\": \"\",\n      \"legend\": {\n        \"avg\": false,\n\
+    \        \"current\": false,\n        \"max\": false,\n        \"min\": false,\n\
+    \        \"show\": true,\n        \"total\": false,\n        \"values\": false\n\
+    \      },\n      \"lines\": true,\n      \"linewidth\": 1,\n      \"nullPointMode\"\
+    : \"null\",\n      \"options\": {\n        \"alertThreshold\": true\n      },\n\
+    \      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\"\
+    : 2,\n      \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"resource_verb:apiserver_request_aborts_total:rate$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"{{resource}}:{{verb}}\",\n          \"\
+    refId\": \"A\"\n        }\n      ],\n      \"thresholds\": [\n        {\n    \
+    \      \"colorMode\": \"ok\",\n          \"fill\": false,\n          \"line\"\
+    : true,\n          \"op\": \"lt\",\n          \"value\": 1,\n          \"yaxis\"\
+    : \"left\"\n        }\n      ],\n      \"timeFrom\": null,\n      \"timeRegions\"\
+    : [],\n      \"timeShift\": null,\n      \"title\": \"Requests Aborted Rate by\
+    \ Instance\",\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\"\
+    : 2,\n        \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\"\
+    ,\n      \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\"\
+    ,\n        \"name\": null,\n        \"show\": true,\n        \"values\": []\n\
+    \      },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n \
+    \         \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"\",\n      \"\
+    fieldConfig\": {\n        \"defaults\": {\n          \"custom\": {},\n       \
+    \   \"links\": []\n        },\n        \"overrides\": []\n      },\n      \"fill\"\
+    : 1,\n      \"fillGradient\": 0,\n      \"gridPos\": {\n        \"h\": 8,\n  \
+    \      \"w\": 12,\n        \"x\": 12,\n        \"y\": 96\n      },\n      \"hiddenSeries\"\
+    : false,\n      \"id\": 40,\n      \"interval\": \"\",\n      \"legend\": {\n\
+    \        \"avg\": false,\n        \"current\": false,\n        \"max\": false,\n\
+    \        \"min\": false,\n        \"show\": true,\n        \"total\": false,\n\
+    \        \"values\": false\n      },\n      \"lines\": true,\n      \"linewidth\"\
+    : 1,\n      \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"topk(20, histogram_quantile(0.99, filter:apiserver_request_filter_duration_seconds_bucket:rate$period{apiserver=\\\
+    \"$apiserver\\\"}))\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"{{filter}}\",\n          \"refId\": \"\
+    A\"\n        }\n      ],\n      \"thresholds\": [\n        {\n          \"colorMode\"\
+    : \"ok\",\n          \"fill\": false,\n          \"line\": true,\n          \"\
+    op\": \"lt\",\n          \"value\": 1,\n          \"yaxis\": \"left\"\n      \
+    \  }\n      ],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n      \"\
+    timeShift\": null,\n      \"title\": \"Server Filter Duration - 99th Percentile\"\
+    ,\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n   \
+    \     \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n \
+    \     \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\",\n\
+    \        \"name\": null,\n        \"show\": true,\n        \"values\": []\n  \
+    \    },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n   \
+    \       \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"Number of events\
+    \ sent in watch clients\",\n      \"fieldConfig\": {\n        \"defaults\": {\n\
+    \          \"custom\": {},\n          \"links\": []\n        },\n        \"overrides\"\
+    : []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n      \"gridPos\"\
+    : {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n        \"y\":\
+    \ 104\n      },\n      \"hiddenSeries\": false,\n      \"id\": 42,\n      \"interval\"\
+    : \"\",\n      \"legend\": {\n        \"avg\": false,\n        \"current\": false,\n\
+    \        \"max\": false,\n        \"min\": false,\n        \"show\": true,\n \
+    \       \"total\": false,\n        \"values\": false\n      },\n      \"lines\"\
+    : true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\",\n      \"\
+    options\": {\n        \"alertThreshold\": true\n      },\n      \"percentage\"\
+    : false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\": 2,\n   \
+    \   \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"topk(25, group_kind:apiserver_watch_events_total:rate$period{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"{{group}}:{{kind}}\",\n          \"refId\"\
+    : \"A\"\n        }\n      ],\n      \"thresholds\": [\n        {\n          \"\
+    colorMode\": \"ok\",\n          \"fill\": false,\n          \"line\": true,\n\
+    \          \"op\": \"lt\",\n          \"value\": 1,\n          \"yaxis\": \"left\"\
+    \n        }\n      ],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n\
+    \      \"timeShift\": null,\n      \"title\": \"Rate of Events Sent to Watch Clients\"\
+    ,\n      \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n   \
+    \     \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n \
+    \     \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\",\n\
+    \        \"name\": null,\n        \"show\": true,\n        \"values\": []\n  \
+    \    },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n   \
+    \       \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"Watch event\
+    \ size distribution in bytes\",\n      \"fieldConfig\": {\n        \"defaults\"\
+    : {\n          \"custom\": {},\n          \"links\": []\n        },\n        \"\
+    overrides\": []\n      },\n      \"fill\": 1,\n      \"fillGradient\": 0,\n  \
+    \    \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n\
+    \        \"y\": 104\n      },\n      \"hiddenSeries\": false,\n      \"id\": 43,\n\
+    \      \"interval\": \"\",\n      \"legend\": {\n        \"avg\": false,\n   \
+    \     \"current\": false,\n        \"max\": false,\n        \"min\": false,\n\
+    \        \"show\": true,\n        \"total\": false,\n        \"values\": false\n\
+    \      },\n      \"lines\": true,\n      \"linewidth\": 1,\n      \"nullPointMode\"\
+    : \"null\",\n      \"options\": {\n        \"alertThreshold\": true\n      },\n\
+    \      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\"\
+    : 2,\n      \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"topk(20, group_kind:apiserver_watch_events_sizes_sum:rate$period{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"{{group}}:{{kind}}\",\n          \"refId\"\
+    : \"A\"\n        }\n      ],\n      \"thresholds\": [\n        {\n          \"\
+    colorMode\": \"ok\",\n          \"fill\": false,\n          \"line\": true,\n\
+    \          \"op\": \"lt\",\n          \"value\": 1,\n          \"yaxis\": \"left\"\
+    \n        }\n      ],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n\
+    \      \"timeShift\": null,\n      \"title\": \"Watch Event Size per Second by\
+    \ Group and Kind \",\n      \"tooltip\": {\n        \"shared\": true,\n      \
+    \  \"sort\": 2,\n        \"value_type\": \"individual\"\n      },\n      \"type\"\
+    : \"graph\",\n      \"xaxis\": {\n        \"buckets\": null,\n        \"mode\"\
+    : \"time\",\n        \"name\": null,\n        \"show\": true,\n        \"values\"\
+    : []\n      },\n      \"yaxes\": [\n        {\n          \"format\": \"short\"\
+    ,\n          \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"Number of currently\
+    \ registered watchers for a given resources\",\n      \"fieldConfig\": {\n   \
+    \     \"defaults\": {\n          \"custom\": {},\n          \"links\": []\n  \
+    \      },\n        \"overrides\": []\n      },\n      \"fill\": 1,\n      \"fillGradient\"\
+    : 0,\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"\
+    x\": 0,\n        \"y\": 112\n      },\n      \"hiddenSeries\": false,\n      \"\
+    id\": 45,\n      \"interval\": \"\",\n      \"legend\": {\n        \"avg\": false,\n\
+    \        \"current\": false,\n        \"max\": false,\n        \"min\": false,\n\
+    \        \"show\": true,\n        \"total\": false,\n        \"values\": false\n\
+    \      },\n      \"lines\": true,\n      \"linewidth\": 1,\n      \"nullPointMode\"\
+    : \"null\",\n      \"options\": {\n        \"alertThreshold\": true\n      },\n\
+    \      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\"\
+    : 2,\n      \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"topk(25, group_resource:apiserver_longrunning_requests:sum{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"{{group}}:{{resource}}\",\n          \"\
+    refId\": \"A\"\n        }\n      ],\n      \"thresholds\": [\n        {\n    \
+    \      \"colorMode\": \"ok\",\n          \"fill\": false,\n          \"line\"\
+    : true,\n          \"op\": \"lt\",\n          \"value\": 1,\n          \"yaxis\"\
+    : \"left\"\n        }\n      ],\n      \"timeFrom\": null,\n      \"timeRegions\"\
+    : [],\n      \"timeShift\": null,\n      \"title\": \"Registered Watchers\",\n\
+    \      \"tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n     \
+    \   \"value_type\": \"individual\"\n      },\n      \"type\": \"graph\",\n   \
+    \   \"xaxis\": {\n        \"buckets\": null,\n        \"mode\": \"time\",\n  \
+    \      \"name\": null,\n        \"show\": true,\n        \"values\": []\n    \
+    \  },\n      \"yaxes\": [\n        {\n          \"format\": \"short\",\n     \
+    \     \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        },\n        {\n \
+    \         \"format\": \"short\",\n          \"label\": null,\n          \"logBase\"\
+    : 1,\n          \"max\": null,\n          \"min\": null,\n          \"show\":\
+    \ true\n        }\n      ],\n      \"yaxis\": {\n        \"align\": false,\n \
+    \       \"alignLevel\": null\n      }\n    },\n    {\n      \"aliasColors\": {},\n\
+    \      \"bars\": false,\n      \"dashLength\": 10,\n      \"dashes\": false,\n\
+    \      \"datasource\": \"$datasource\",\n      \"description\": \"Number of requests\
+    \ dropped with 'TLS handshake error from' error\",\n      \"fieldConfig\": {\n\
+    \        \"defaults\": {\n          \"custom\": {},\n          \"links\": []\n\
+    \        },\n        \"overrides\": []\n      },\n      \"fill\": 1,\n      \"\
+    fillGradient\": 0,\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n\
+    \        \"x\": 12,\n        \"y\": 112\n      },\n      \"hiddenSeries\": false,\n\
+    \      \"id\": 44,\n      \"interval\": \"\",\n      \"legend\": {\n        \"\
+    avg\": false,\n        \"current\": false,\n        \"max\": false,\n        \"\
+    min\": false,\n        \"show\": true,\n        \"total\": false,\n        \"\
+    values\": false\n      },\n      \"lines\": true,\n      \"linewidth\": 1,\n \
+    \     \"nullPointMode\": \"null\",\n      \"options\": {\n        \"alertThreshold\"\
+    : true\n      },\n      \"percentage\": false,\n      \"pluginVersion\": \"7.3.6\"\
+    ,\n      \"pointradius\": 2,\n      \"points\": false,\n      \"renderer\": \"\
+    flot\",\n      \"seriesOverrides\": [],\n      \"spaceLength\": 10,\n      \"\
+    stack\": false,\n      \"steppedLine\": false,\n      \"targets\": [\n       \
+    \ {\n          \"expr\": \"cluster:apiserver_tls_handshake_errors_total:rate$period{apiserver=\\\
+    \"$apiserver\\\"}\",\n          \"format\": \"time_series\",\n          \"interval\"\
+    : \"\",\n          \"legendFormat\": \"\",\n          \"refId\": \"A\"\n     \
+    \   }\n      ],\n      \"thresholds\": [\n        {\n          \"colorMode\":\
+    \ \"ok\",\n          \"fill\": false,\n          \"line\": true,\n          \"\
+    op\": \"lt\",\n          \"value\": 1,\n          \"yaxis\": \"left\"\n      \
+    \  }\n      ],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n      \"\
+    timeShift\": null,\n      \"title\": \"Rate of TLS Handshake Error\",\n      \"\
+    tooltip\": {\n        \"shared\": true,\n        \"sort\": 2,\n        \"value_type\"\
+    : \"individual\"\n      },\n      \"type\": \"graph\",\n      \"xaxis\": {\n \
+    \       \"buckets\": null,\n        \"mode\": \"time\",\n        \"name\": null,\n\
+    \        \"show\": true,\n        \"values\": []\n      },\n      \"yaxes\": [\n\
+    \        {\n          \"format\": \"short\",\n          \"label\": null,\n   \
+    \       \"logBase\": 1,\n          \"max\": null,\n          \"min\": null,\n\
+    \          \"show\": true\n        },\n        {\n          \"format\": \"short\"\
+    ,\n          \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        }\n      ],\n   \
+    \   \"yaxis\": {\n        \"align\": false,\n        \"alignLevel\": null\n  \
+    \    }\n    },\n    {\n      \"aliasColors\": {},\n      \"bars\": false,\n  \
+    \    \"dashLength\": 10,\n      \"dashes\": false,\n      \"datasource\": null,\n\
+    \      \"description\": \"Number of stored objects at the time of last check split\
+    \ by kind.\",\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"\
+    custom\": {\n            \"align\": null,\n            \"filterable\": false\n\
+    \          },\n          \"mappings\": [],\n          \"thresholds\": {\n    \
+    \        \"mode\": \"absolute\",\n            \"steps\": [\n              {\n\
+    \                \"color\": \"green\",\n                \"value\": null\n    \
+    \          },\n              {\n                \"color\": \"red\",\n        \
+    \        \"value\": 80\n              }\n            ]\n          }\n        },\n\
+    \        \"overrides\": []\n      },\n      \"fill\": 1,\n      \"fillGradient\"\
+    : 0,\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"\
+    x\": 12,\n        \"y\": 120\n      },\n      \"hiddenSeries\": false,\n     \
+    \ \"id\": 47,\n      \"legend\": {\n        \"avg\": false,\n        \"current\"\
+    : false,\n        \"max\": false,\n        \"min\": false,\n        \"show\":\
+    \ true,\n        \"total\": false,\n        \"values\": false\n      },\n    \
+    \  \"lines\": true,\n      \"linewidth\": 1,\n      \"nullPointMode\": \"null\"\
+    ,\n      \"options\": {\n        \"alertThreshold\": true\n      },\n      \"\
+    percentage\": false,\n      \"pluginVersion\": \"7.3.6\",\n      \"pointradius\"\
+    : 2,\n      \"points\": false,\n      \"renderer\": \"flot\",\n      \"seriesOverrides\"\
+    : [],\n      \"spaceLength\": 10,\n      \"stack\": false,\n      \"steppedLine\"\
+    : false,\n      \"targets\": [\n        {\n          \"expr\": \"topk(25, resource:apiserver_storage_objects:max{apiserver=\\\
+    \"$apiserver\\\"})\",\n          \"interval\": \"\",\n          \"legendFormat\"\
+    : \"{{resource}}\",\n          \"refId\": \"A\"\n        }\n      ],\n      \"\
+    thresholds\": [],\n      \"timeFrom\": null,\n      \"timeRegions\": [],\n   \
+    \   \"timeShift\": null,\n      \"title\": \"etcd Object Count\",\n      \"tooltip\"\
+    : {\n        \"shared\": true,\n        \"sort\": 2,\n        \"value_type\":\
+    \ \"individual\"\n      },\n      \"type\": \"graph\",\n      \"xaxis\": {\n \
+    \       \"buckets\": null,\n        \"mode\": \"time\",\n        \"name\": null,\n\
+    \        \"show\": true,\n        \"values\": []\n      },\n      \"yaxes\": [\n\
+    \        {\n          \"format\": \"short\",\n          \"label\": null,\n   \
+    \       \"logBase\": 1,\n          \"max\": null,\n          \"min\": null,\n\
+    \          \"show\": true\n        },\n        {\n          \"format\": \"short\"\
+    ,\n          \"label\": null,\n          \"logBase\": 1,\n          \"max\": null,\n\
+    \          \"min\": null,\n          \"show\": true\n        }\n      ],\n   \
+    \   \"yaxis\": {\n        \"align\": false,\n        \"alignLevel\": null\n  \
+    \    }\n    }\n  ],\n  \"refresh\": \"10s\",\n  \"schemaVersion\": 26,\n  \"style\"\
+    : \"dark\",\n  \"tags\": [],\n  \"templating\": {\n    \"list\": [\n      {\n\
+    \        \"current\": {\n          \"selected\": false,\n          \"text\": \"\
+    default\",\n          \"value\": \"default\"\n        },\n        \"error\": null,\n\
+    \        \"hide\": 0,\n        \"includeAll\": false,\n        \"label\": \"datasource\"\
+    ,\n        \"multi\": false,\n        \"name\": \"datasource\",\n        \"options\"\
+    : [],\n        \"query\": \"prometheus\",\n        \"queryValue\": \"\",\n   \
+    \     \"refresh\": 1,\n        \"regex\": \"\",\n        \"skipUrlSync\": false,\n\
+    \        \"type\": \"datasource\"\n      },\n      {\n        \"allValue\": null,\n\
+    \        \"current\": {\n          \"selected\": false,\n          \"text\": \"\
+    kube-apiserver\",\n          \"value\": \"kube-apiserver\"\n        },\n     \
+    \   \"datasource\": \"$datasource\",\n        \"definition\": \"label_values(apiserver_request_total,\
+    \ apiserver)\",\n        \"error\": null,\n        \"hide\": 0,\n        \"includeAll\"\
+    : false,\n        \"label\": \"apiserver\",\n        \"multi\": false,\n     \
+    \   \"name\": \"apiserver\",\n        \"options\": [],\n        \"query\": \"\
+    label_values(apiserver_request_total, apiserver)\",\n        \"refresh\": 1,\n\
+    \        \"regex\": \"\",\n        \"skipUrlSync\": false,\n        \"sort\":\
+    \ 1,\n        \"tagValuesQuery\": \"\",\n        \"tags\": [],\n        \"tagsQuery\"\
+    : \"\",\n        \"type\": \"query\",\n        \"useTags\": false\n      },\n\
+    \      {\n        \"auto\": true,\n        \"auto_count\": 30,\n        \"auto_min\"\
+    : \"10s\",\n        \"current\": {\n          \"selected\": false,\n         \
+    \ \"text\": \"5m\",\n          \"value\": \"5m\"\n        },\n        \"error\"\
+    : null,\n        \"hide\": 0,\n        \"label\": \"interval\",\n        \"name\"\
+    : \"period\",\n        \"options\": [\n          {\n            \"selected\":\
+    \ false,\n            \"text\": \"1m\",\n            \"value\": \"1m\"\n     \
+    \     },\n          {\n            \"selected\": true,\n            \"text\":\
+    \ \"5m\",\n            \"value\": \"5m\"\n          }\n        ],\n        \"\
+    query\": \"1m,5m\",\n        \"queryValue\": \"\",\n        \"refresh\": 2,\n\
+    \        \"skipUrlSync\": false,\n        \"type\": \"interval\"\n      }\n  \
+    \  ]\n  },\n  \"time\": {\n    \"from\": \"now-30m\",\n    \"to\": \"now\"\n \
+    \ },\n  \"timepicker\": {\n    \"refresh_intervals\": [\n      \"5s\",\n     \
+    \ \"10s\",\n      \"30s\",\n      \"1m\",\n      \"5m\",\n      \"15m\",\n   \
+    \   \"30m\",\n      \"1h\",\n      \"2h\",\n      \"1d\"\n    ]\n  },\n  \"timezone\"\
+    : \"\",\n  \"title\": \"API Performance\",\n  \"uid\": \"X9gzM6XFF\",\n  \"version\"\
+    : 2\n}"
+kind: ConfigMap
+metadata:
+  labels:
+    console.openshift.io/dashboard: 'true'
+  name: grafana-dashboard-apiserver-performance
+  namespace: openshift-config-managed

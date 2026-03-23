@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: phosphoric
+  namespace: jiteesh
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: phosphoric
+  template:
+    spec:
+      containers:
+      - env:
+        - name: DECODER_RING
+          valueFrom:
+            secretKeyRef:
+              key: decoder_ring
+              name: secretname
+        envFrom:
+        - configMapRef:
+            name: sentia
+        image: image-registry.openshift-image-registry.svc:5000/openshift/httpd:latest
+        livenessProbe: null
+        name: container
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: test-sa
+      volumes: []

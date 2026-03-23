@@ -1,0 +1,18 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels:
+    component: oadp-infrabot-dpa-1-aws-registry
+    openshift.io/oadp: 'True'
+    service: oadp-infrabot-dpa-1-aws-registry-svc
+    track: registry-routes
+  name: oadp-infrabot-dpa-1-aws-registry-route
+  namespace: openshift-adp
+spec:
+  host: oadp-infrabot-dpa-1-aws-registry-route-openshift-adp.apps.ocpv.citiuscloud.local
+  port: {}
+  tls: {}
+  to:
+    kind: Service
+    name: oadp-infrabot-dpa-1-aws-registry-svc
+    weight: 100

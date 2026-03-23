@@ -1,0 +1,17 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels: {}
+  name: ocs-storagecluster-cephobjectstore-secure
+  namespace: openshift-storage
+spec:
+  host: ocs-storagecluster-cephobjectstore-secure-openshift-storage.apps.ocpv.citiuscloud.local
+  port:
+    targetPort: https
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: reencrypt
+  to:
+    kind: Service
+    name: rook-ceph-rgw-ocs-storagecluster-cephobjectstore
+    weight: 100

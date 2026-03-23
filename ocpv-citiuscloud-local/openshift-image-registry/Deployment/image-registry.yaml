@@ -1,0 +1,137 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    docker-registry: default
+  name: image-registry
+  namespace: openshift-image-registry
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      docker-registry: default
+  template:
+    spec:
+      containers:
+      - env:
+        - name: REGISTRY_STORAGE
+          value: filesystem
+        - name: REGISTRY_STORAGE_FILESYSTEM_ROOTDIRECTORY
+          value: /registry
+        - name: REGISTRY_HTTP_ADDR
+          value: :5000
+        - name: REGISTRY_HTTP_NET
+          value: tcp
+        - name: REGISTRY_HTTP_SECRET
+          value: 7c6851e9bfa6f9c39c474984a310043f745cec8445f24469e51da107015df37e235be548ad18f0302336e452cf04ca988d4ad27ac3bd4a1150304f8c0a831b93
+        - name: REGISTRY_LOG_LEVEL
+          value: info
+        - name: REGISTRY_OPENSHIFT_QUOTA_ENABLED
+          value: 'true'
+        - name: REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR
+          value: inmemory
+        - name: REGISTRY_STORAGE_DELETE_ENABLED
+          value: 'true'
+        - name: REGISTRY_HEALTH_STORAGEDRIVER_ENABLED
+          value: 'true'
+        - name: REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL
+          value: 10s
+        - name: REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD
+          value: '1'
+        - name: REGISTRY_OPENSHIFT_METRICS_ENABLED
+          value: 'true'
+        - name: REGISTRY_OPENSHIFT_SERVER_ADDR
+          value: image-registry.openshift-image-registry.svc:5000
+        - name: REGISTRY_HTTP_TLS_CERTIFICATE
+          value: /etc/secrets/tls.crt
+        - name: REGISTRY_HTTP_TLS_KEY
+          value: /etc/secrets/tls.key
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:bdd30676d89ad78789870f077b9392185de4551bee3045d8c0d50525248a7794
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 5000
+            scheme: HTTPS
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: registry
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 5000
+            scheme: HTTPS
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /registry
+          name: registry-storage
+        - mountPath: /etc/secrets
+          name: registry-tls
+        - mountPath: /etc/pki/ca-trust/extracted
+          name: ca-trust-extracted
+        - mountPath: /etc/pki/ca-trust/source/anchors
+          name: registry-certificates
+        - mountPath: /usr/share/pki/ca-trust-source
+          name: trusted-ca
+        - mountPath: /var/lib/kubelet/
+          name: installation-pull-secrets
+        - mountPath: /var/run/secrets/openshift/serviceaccount
+          name: bound-sa-token
+          readOnly: true
+      initContainers: []
+      securityContext:
+        fsGroup: 1000370000
+        fsGroupChangePolicy: OnRootMismatch
+      serviceAccountName: registry
+      volumes:
+      - emptyDir: {}
+        name: registry-storage
+      - name: registry-tls
+        projected:
+          defaultMode: 420
+          sources:
+          - secret:
+              name: image-registry-tls
+      - emptyDir: {}
+        name: ca-trust-extracted
+      - configMap:
+          defaultMode: 420
+          name: image-registry-certificates
+        name: registry-certificates
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: anchors/ca-bundle.crt
+          name: trusted-ca
+          optional: true
+        name: trusted-ca
+      - name: installation-pull-secrets
+        secret:
+          defaultMode: 420
+          items:
+          - key: .dockerconfigjson
+            path: config.json
+          optional: true
+          secretName: installation-pull-secrets
+      - name: bound-sa-token
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              audience: openshift
+              expirationSeconds: 3600
+              path: token

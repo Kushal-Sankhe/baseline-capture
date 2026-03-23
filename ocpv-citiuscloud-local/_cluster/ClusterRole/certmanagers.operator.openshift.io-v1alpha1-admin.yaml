@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-6b2803760d945750-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: certmanagers.operator.openshift.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - operator.openshift.io
+  resources:
+  - certmanagers
+  verbs:
+  - '*'

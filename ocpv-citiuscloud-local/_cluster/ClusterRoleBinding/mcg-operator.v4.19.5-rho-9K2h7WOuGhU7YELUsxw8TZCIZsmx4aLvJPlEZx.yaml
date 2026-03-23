@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: mcg-operator.v4.19.5-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    olm.permissions.hash: 5aQlIicVllKTqrWes8x5GrHCOTGCRw6k7uyHPA
+    operators.coreos.com/mcg-operator.openshift-storage: ''
+  name: mcg-operator.v4.19.5-rho-9K2h7WOuGhU7YELUsxw8TZCIZsmx4aLvJPlEZx
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: mcg-operator.v4.19.5-rho-9K2h7WOuGhU7YELUsxw8TZCIZsmx4aLvJPlEZx
+subjects:
+- kind: ServiceAccount
+  name: noobaa-odf-ui
+  namespace: openshift-storage

@@ -1,0 +1,53 @@
+apiVersion: v1
+data:
+  ca-bundle.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDlzCCAn+gAwIBAgIIHyJJjVfaGVAwDQYJKoZIhvcNAQELBQAwWTFXMFUGA1UE
+
+    AwxOb3BlbnNoaWZ0LWt1YmUtYXBpc2VydmVyLW9wZXJhdG9yX2xvY2FsaG9zdC1y
+
+    ZWNvdmVyeS1zZXJ2aW5nLXNpZ25lckAxNzU3NTcwOTU2MB4XDTI1MDkxMTA2MDkx
+
+    NVoXDTM1MDkwOTA2MDkxNlowWTFXMFUGA1UEAwxOb3BlbnNoaWZ0LWt1YmUtYXBp
+
+    c2VydmVyLW9wZXJhdG9yX2xvY2FsaG9zdC1yZWNvdmVyeS1zZXJ2aW5nLXNpZ25l
+
+    ckAxNzU3NTcwOTU2MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2j6X
+
+    i4dvS7e88FVW0ZuvAZmZpu54L90qz74LCO+3WCZgLTFNBqd/davwyJzZ4PJxuYp4
+
+    NZFHxbiLhU9qyeJ5BdohPE67gLsdWdZJ3p6NIuT3sCXWdobGtyZBHhGPSZ6lE8gj
+
+    lJuLXbprYvt1tHfb7uQ7TZLWp8D6pwV3lVRWotIZvKyIIj8p3n9Yq45sIVNtRmbH
+
+    ++zUdafNQQ+2f5llFq/n7Jb1JHzigvqcUzAlG1aOJm+y4S2bg/1Ld+ARx8oLPAKi
+
+    SYRK6MEBzggPEzxNEYJW+CnXRl5rvd+kLamDHwmf875kuwLzsWT8LHa+8dv16ORS
+
+    NNQSDAr0tf1DOAhCFQIDAQABo2MwYTAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/
+
+    BAUwAwEB/zAdBgNVHQ4EFgQUY9fpRsaMj7OtgomMEgBRdMlbejwwHwYDVR0jBBgw
+
+    FoAUY9fpRsaMj7OtgomMEgBRdMlbejwwDQYJKoZIhvcNAQELBQADggEBAKpumtRi
+
+    ON1uwTpGXLi4tVzWNSg7Gvl1By2/EU0+cY0wuBgIyAihn0TeDBJuUn08/R9/34jJ
+
+    vtAIn30i6p2u7Zltd9NIWEKjiXej4kJ09VBvq4t1hNt9xmF/L0LowB3mX/RhBiXz
+
+    AaPfWoHOcK7YFvvk2pj1/jVZU6xjxEMsvosFDqqJzaDJbEJlWLh6GG7wXjURW+IV
+
+    SbxIReqbruXe/VxjOO+S0o1pqHjsevLhEwBTfH92Uv6fz3pKyBbedP2g3ILvKMp8
+
+    uHCddOLBWGlFyJl4yRo2iWhrgGcWTN7rTfvVRGjfPyoEkbY25MUszla/4XS478ZA
+
+    rVMBtp6C996JNzQ=
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    auth.openshift.io/managed-certificate-type: ca-bundle
+  name: localhost-recovery-serving-ca
+  namespace: openshift-kube-apiserver-operator

@@ -1,0 +1,18 @@
+apiVersion: v1
+data:
+  images.json: "{\n  \"cloudControllerManagerOperator\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fc290ac5dafec97ae18440db051ecc1e4a5cc2a073afc7a0b090fcd61d2a5040\"\
+    ,\n  \"cloudControllerManagerAWS\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca16acedebbae950463541148a0a4b983696e74e4bc057d1edb2a5e2deb271bf\"\
+    ,\n  \"cloudControllerManagerAzure\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6767ec16e4d73975f8bd3fd10bc2bc2eb7487da27a7575e3bc5ae93b2f5924a9\"\
+    ,\n  \"cloudNodeManagerAzure\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d46894750941f3cb40f6f3bab98147b66fc6f477f9499bbdf6a3e95537c65f35\"\
+    ,\n  \"cloudControllerManagerGCP\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d3d6d0b11793ccbe4696276666847e06cf4fe6070e2821bad1f6656332ec3e5f\"\
+    ,\n  \"cloudControllerManagerIBM\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:5f872cd2ff1381413092ecf6aa6bb588c91f06bdadd1687c9710bb5a623d8968\"\
+    ,\n  \"cloudControllerManagerOpenStack\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7241786f489455a560b131a4cf90b7eacdfb3aab58c7b3391c3b10692cff796c\"\
+    ,\n  \"cloudControllerManagerPowerVS\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b4d5090053e2bb7a81c41e93e3f8ddcf60fee02914e681c6d2c9ddabaad61224\"\
+    ,\n  \"cloudControllerManagerVSphere\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:60803c2c5b581c714dd493fb3540af81cdc835d047de43bdf0741b802cd69ae5\"\
+    ,\n  \"cloudControllerManagerNutanix\": \"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:eec9f5f2c8521e7b3950c855b916f51d42be4233980fcc4be23aee506e07d9d9\"\
+    \n}\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: cloud-controller-manager-images
+  namespace: openshift-cloud-controller-manager-operator

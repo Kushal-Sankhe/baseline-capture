@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/component: crypto
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    component: crypto
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+    run: crypto-svc
+  name: crypto-svc
+  namespace: kasten-io
+spec:
+  ports:
+  - name: http
+    port: 8000
+    protocol: TCP
+    targetPort: 8000
+  - name: bloblifecyclemanager
+    port: 8001
+    protocol: TCP
+    targetPort: 8001
+  - name: garbagecollector
+    port: 8002
+    protocol: TCP
+    targetPort: 8002
+  - name: repositories
+    port: 8003
+    protocol: TCP
+    targetPort: 8003
+  selector:
+    run: crypto-svc
+  type: ClusterIP

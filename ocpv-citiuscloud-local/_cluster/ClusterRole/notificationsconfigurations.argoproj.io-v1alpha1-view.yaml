@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a0c8d9d2c09bc907-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: notificationsconfigurations.argoproj.io-v1alpha1-view
+rules:
+- apiGroups:
+  - argoproj.io
+  resources:
+  - notificationsconfigurations
+  verbs:
+  - get
+  - list
+  - watch

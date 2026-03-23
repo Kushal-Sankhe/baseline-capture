@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: infrabot2
+    app.kubernetes.io/name: backend
+  name: backend
+  namespace: infrabot2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: infrabot2
+      app.kubernetes.io/name: backend
+  template:
+    spec:
+      containers:
+      - env:
+        - name: DB_HOST
+          value: pg-0.postgres
+        envFrom: []
+        image: citiusdockerpro/backend:3.3.25
+        livenessProbe: null
+        name: backend
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

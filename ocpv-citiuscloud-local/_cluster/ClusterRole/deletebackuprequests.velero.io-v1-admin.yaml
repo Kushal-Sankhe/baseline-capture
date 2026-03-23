@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a57d922c1825505b-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: deletebackuprequests.velero.io-v1-admin
+rules:
+- apiGroups:
+  - velero.io
+  resources:
+  - deletebackuprequests
+  verbs:
+  - '*'

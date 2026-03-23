@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-e2f792f51ea1ef2b-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: cephobjectzonegroups.ceph.rook.io-v1-view
+rules:
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephobjectzonegroups
+  verbs:
+  - get
+  - list
+  - watch

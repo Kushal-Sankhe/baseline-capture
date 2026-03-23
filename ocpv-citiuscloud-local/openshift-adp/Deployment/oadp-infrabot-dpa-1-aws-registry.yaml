@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: Registry
+    app.kubernetes.io/instance: oadp-infrabot-dpa-1-aws-registry
+    app.kubernetes.io/managed-by: oadp-operator
+    app.kubernetes.io/name: oadp-operator-velero
+    openshift.io/oadp: 'True'
+    openshift.io/oadp-registry: 'True'
+  name: oadp-infrabot-dpa-1-aws-registry
+  namespace: openshift-adp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: oadp-infrabot-dpa-1-aws-registry
+  template:
+    spec:
+      containers:
+      - env:
+        - name: REGISTRY_STORAGE
+          value: s3
+        - name: REGISTRY_STORAGE_S3_ACCESSKEY
+          valueFrom:
+            secretKeyRef:
+              key: access_key
+              name: oadp-infrabot-dpa-1-aws-registry-secret
+        - name: REGISTRY_STORAGE_S3_BUCKET
+          value: nb.1757574900550.apps.ocpv.citiuscloud.local
+        - name: REGISTRY_STORAGE_S3_REGION
+          value: us-east-1
+        - name: REGISTRY_STORAGE_S3_SECRETKEY
+          valueFrom:
+            secretKeyRef:
+              key: secret_key
+              name: oadp-infrabot-dpa-1-aws-registry-secret
+        - name: REGISTRY_STORAGE_S3_REGIONENDPOINT
+          value: https://rook-ceph-rgw-ocs-storagecluster-cephobjectstore.openshift-storage.svc:443
+        - name: REGISTRY_STORAGE_S3_SKIPVERIFY
+          value: 'true'
+        envFrom: []
+        image: quay.io/konveyor/registry@sha256:1be970879206258335357e3cf630138c24b8a5ccab35aae05eccb260e5e8ffb4
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v2/_catalog?n=5
+            port: 5000
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 3
+        name: oadp-infrabot-dpa-1-aws-registry-container
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v2/_catalog?n=5
+            port: 5000
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 3
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

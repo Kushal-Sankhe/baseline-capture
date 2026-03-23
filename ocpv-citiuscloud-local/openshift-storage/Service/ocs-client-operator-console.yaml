@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/name: ocs-client-operator-console
+  name: ocs-client-operator-console
+  namespace: openshift-storage
+spec:
+  ports:
+  - name: console-port
+    port: 9001
+    protocol: TCP
+    targetPort: 9001
+  selector:
+    app.kubernetes.io/name: ocs-client-operator-console
+  type: ClusterIP

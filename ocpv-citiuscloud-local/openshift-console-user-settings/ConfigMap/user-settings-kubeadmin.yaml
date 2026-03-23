@@ -1,0 +1,42 @@
+apiVersion: v1
+data:
+  console.clusterDashboard.gettingStarted: show
+  console.clusterDashboard.gettingStarted.expanded: 'true'
+  console.communityProvidersWarning: 'true'
+  console.createNetworkPolicy.editor.lastView: yaml
+  console.createNodeHealthCheck.editor.lastView: yaml
+  console.createOperandForm.editor.lastView: yaml
+  console.favorites: 'null'
+  console.guidedTour: '{"admin":{"completed":true},"virtualization-perspective":{"completed":true}}'
+  console.hideLightspeedButton: 'false'
+  console.hideUserWorkloadNotifications: 'true'
+  console.lastNamespace: virtual-machines
+  console.lastPerspective: admin
+  console.log.wrapLines: 'false'
+  console.namespace.bookmarks: '{}'
+  console.namespace.systemNamespace: 'true'
+  console.perspective.visited.admin: 'true'
+  console.perspective.visited.virtualization-perspective: 'true'
+  console.pinnedResources: 'null'
+  console.preferredCreateEditMethod: latest
+  console.preferredLanguage: 'null'
+  console.projectOverview.gettingStarted: show
+  console.projectOverview.gettingStarted.expanded: 'true'
+  console.quickstart.active: ''
+  console.quickstart.allStates: '{"windows-bootsource-pipeline":{"status":"Not started","taskNumber":-1,"taskStatus0":"Initial","taskStatus1":"Initial"}}'
+  console.search.recentlySearched: '[]'
+  console.showYAMLEditorTooltips: 'true'
+  console.theme: systemDefault
+  devconsole.import.secureRoutingOptions: '{"secure":true,"tlsTermination":"edge","insecureTraffic":"Redirect"}'
+  devconsole.preferredResourceType: kubernetes
+  devconsole.topology.filters: '{"expand-groups":true,"show-pod-count":false,"show-labels":true,"expand-app-groups":true,"operatorGrouping":true,"helmGrouping":true}'
+  devconsole.topology.lastView: graph
+  devconsole.topology.layout: '{"virtual-machines":{"nodes":[{"id":"ec692a16-dd56-4c68-b308-e2c4e1818a50","x":525.2614760933302,"y":114.87987554130075},{"id":"415995f4-a587-4b74-8f58-901f121510ff","x":311.2614750933303,"y":114.87987554130075},{"id":"9d2a68e4-ffef-4b06-8657-63392709cc0f","x":97.26147409333032,"y":158.2209212886426},{"id":"800e51de-22fb-4c71-8a0a-49f3c6e182a8","x":739.2614770933302,"y":-56.3234532083433},{"id":"385f1e9c-d957-464e-9c3c-b06572dba7bc","x":525.2614760933303,"y":328.87987654130075},{"id":"a3e465fe-54ca-4811-a12e-1c37f50cbf73","x":739.2614770933302,"y":371.67654879165667},{"id":"590d4c67-517b-41df-b544-1622333cbf79","x":311.2614750933303,"y":328.87987654130075},{"id":"f1c8d6ae-a186-4d04-a7ba-39c3a60ef63e","x":739.2614770933302,"y":157.6765477916567},{"id":"e63b79ee-0388-4838-a7cb-ec6fa135cfdc","x":498.1303311439541,"y":-99.12012545869925}],"layout":"Cola"},"kube-system":{"nodes":[{"id":"30608ed3-2c85-4c40-a431-3983d61ea110","x":853.5047755735039,"y":185},{"id":"13cd9f95-e322-4771-bb9b-184cdc7995de","x":639.5047675657282,"y":185}],"layout":"Cola"}}'
+  devconsole.topology.sideBarSize: '500'
+  telemetry.analytics: 'null'
+  topology.preferredView: latest
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: user-settings-kubeadmin
+  namespace: openshift-console-user-settings

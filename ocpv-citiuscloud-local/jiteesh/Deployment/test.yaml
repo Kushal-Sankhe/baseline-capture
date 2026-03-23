@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: test
+  namespace: jiteesh
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: test
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: image-registry.openshift-image-registry.svc:5000/openshift/httpd:latest
+        livenessProbe: null
+        name: container
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: openshift-controller-manager
+    controller-manager: 'true'
+  name: controller-manager
+  namespace: openshift-controller-manager
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: openshift-controller-manager-a
+      controller-manager: 'true'
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c59c7644abe1e1b3f4d891f66729d71cc5f56a1172e6d82b3eeb35573377599d
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: healthz
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: controller-manager
+        readinessProbe:
+          failureThreshold: 10
+          httpGet:
+            path: healthz
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/configmaps/config
+          name: config
+        - mountPath: /var/run/configmaps/client-ca
+          name: client-ca
+        - mountPath: /var/run/secrets/serving-cert
+          name: serving-cert
+        - mountPath: /etc/pki/ca-trust/extracted/pem
+          name: proxy-ca-bundles
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: openshift-controller-manager-sa
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: config
+        name: config
+      - configMap:
+          defaultMode: 420
+          name: client-ca
+        name: client-ca
+      - name: serving-cert
+        secret:
+          defaultMode: 420
+          secretName: serving-cert
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: openshift-global-ca
+        name: proxy-ca-bundles

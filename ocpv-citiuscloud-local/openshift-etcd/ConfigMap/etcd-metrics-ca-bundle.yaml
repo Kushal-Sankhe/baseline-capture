@@ -1,0 +1,49 @@
+apiVersion: v1
+data:
+  ca-bundle.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDUzCCAjugAwIBAgIIOqohEHRxgiswDQYJKoZIhvcNAQELBQAwNzE1MDMGA1UE
+
+    Awwsb3BlbnNoaWZ0LWV0Y2RfZXRjZC1tZXRyaWMtc2lnbmVyQDE3NTc1Njk0NjUw
+
+    HhcNMjUwOTExMDU0NDI0WhcNMzAwOTEwMDU0NDI1WjA3MTUwMwYDVQQDDCxvcGVu
+
+    c2hpZnQtZXRjZF9ldGNkLW1ldHJpYy1zaWduZXJAMTc1NzU2OTQ2NTCCASIwDQYJ
+
+    KoZIhvcNAQEBBQADggEPADCCAQoCggEBAL9KLIk11l7iYml54PsSGqvAq/b2EARL
+
+    Rdu+/7zL/Z2opVNNI0QHlqQdzdkbW1Be4aC2XeqfrXPMYSS7v6QMuUzehu4SDfLh
+
+    reXcnxN3jE5BNs3yzhI32PtvjTgxUg1LtcdQKxnDfdwhaNzLt9dc8j4wWTaH1e4p
+
+    4BioAT3c/E7HNFAB2+qFuUl/Xb82gJI3D5LD60esrcTW4WwcEyb8nx85noW9otBJ
+
+    JH/b7DHVY3uvbjJqYuDIDxvRTLuVnqHgKasjkJ0OztwJ5UBDdlJtsA750XUXO+RL
+
+    Tx6g4xNijGB/RjwKq/CE64ilD5zKhkUh954cLe7EZbo2WhqvLN81GgkCAwEAAaNj
+
+    MGEwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0OBBYEFMAZ
+
+    y/efQ5iJzhh4Jbw7H+pPLcAAMB8GA1UdIwQYMBaAFMAZy/efQ5iJzhh4Jbw7H+pP
+
+    LcAAMA0GCSqGSIb3DQEBCwUAA4IBAQCFdf2yWATbT+2YOVRCMRqXelO8UKUheq/v
+
+    dgBJ1e4XnV1SQtaB6msnEVXBy1OnC1m8Ey28i90dSWN4b+3x/s+8LRFs294JD1aR
+
+    5PMOvM3xvGhx2Zg/2d+pfaaFXsWcqRDXQlQFpQdCCi7+QI1SNit62nn+QDXL6+/G
+
+    /en/GkrVihfiHXfqtTbCOF0nbqJ/z0c/blW9EzMtARNqMw+6XPZCWRtqp9jPYGzm
+
+    OoWXqYiYj3DrdiMXOfkJhCCs27MiZpXytZJU2E3dTc1vacs+VWKIRvzSIwASsBJ+
+
+    /B6/rg3S4TdMms20Sy8O7h7KvB1gHCLfg4SI5IQ/2b/rbmhdBN4O
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    auth.openshift.io/managed-certificate-type: ca-bundle
+  name: etcd-metrics-ca-bundle
+  namespace: openshift-etcd

@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: mtc-operator.v1.8.14
+  namespace: openshift-migration
+rules:
+- apiGroups:
+  - operators.coreos.com
+  resourceNames:
+  - mtc-operator.v1.8.14
+  resources:
+  - operatorconditions
+  verbs:
+  - get
+  - update
+  - patch

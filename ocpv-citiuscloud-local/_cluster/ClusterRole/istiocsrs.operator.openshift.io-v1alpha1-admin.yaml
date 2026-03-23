@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-fc583d69a5d71a21-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: istiocsrs.operator.openshift.io-v1alpha1-admin
+rules:
+- apiGroups:
+  - operator.openshift.io
+  resources:
+  - istiocsrs
+  verbs:
+  - '*'

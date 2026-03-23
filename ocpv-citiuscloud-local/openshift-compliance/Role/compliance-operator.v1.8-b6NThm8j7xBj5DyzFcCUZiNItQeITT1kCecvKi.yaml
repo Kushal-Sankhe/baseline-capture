@@ -1,0 +1,79 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: compliance-operator.v1.8.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-compliance
+    olm.permissions.hash: 3RgHAFS8XcQCfGmpJYSW3cx8XW0AHH2nsfdVoU
+    operators.coreos.com/compliance-operator.openshift-compliance: ''
+  name: compliance-operator.v1.8-b6NThm8j7xBj5DyzFcCUZiNItQeITT1kCecvKi
+  namespace: openshift-compliance
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - get
+  - list
+  - create
+  - patch
+  - update
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - update
+- apiGroups:
+  - compliance.openshift.io
+  resources:
+  - compliancescans
+  verbs:
+  - get
+- apiGroups:
+  - compliance.openshift.io
+  resources:
+  - compliancescans/finalizers
+  - compliancecheckresults/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - compliance.openshift.io
+  resources:
+  - complianceremediations
+  - complianceremediations/status
+  verbs:
+  - create
+  - get
+  - update
+  - patch
+- apiGroups:
+  - compliance.openshift.io
+  resources:
+  - compliancecheckresults
+  verbs:
+  - create
+  - get
+  - list
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - compliance.openshift.io
+  resources:
+  - tailoredprofiles
+  verbs:
+  - get
+- apiGroups:
+  - scheduling.k8s.io
+  resources:
+  - priorityclasses
+  verbs:
+  - get
+  - list
+  - watch

@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-f3a8c627e318ced-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: databases.postgresql.cnpg.noobaa.io-v1-admin
+rules:
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - databases
+  verbs:
+  - '*'

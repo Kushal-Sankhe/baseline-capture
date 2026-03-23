@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/cluster-observability-operator.openshift-cluster-observability: ''
+  name: obo-prometheus-operator-admission-webhook-service-cert
+  namespace: openshift-cluster-observability-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: obo-prometheus-operator-admission-webhook-service-cert
+subjects:
+- kind: ServiceAccount
+  name: obo-prometheus-operator-admission-webhook
+  namespace: openshift-cluster-observability-operator

@@ -1,0 +1,7 @@
+apiVersion: v1
+data: {}
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: console-custom-logo
+  namespace: openshift-console

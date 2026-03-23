@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: compute
+    app.kubernetes.io/managed-by: olm
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    olm.deployment-spec-hash: 4DYt79HKwVIiTIUVrHxuEpLSNJ8h0zJxC2AGXq
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-operator.v4.19.18
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cnv
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: virt-operator
+  namespace: openshift-cnv
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      kubevirt.io: virt-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: VIRT_OPERATOR_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-operator-rhel9@sha256:4c2edebf6543193985f8471339195c9fa0a112e6c532682d78b9e7f5ddd258ef
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: VIRT_API_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-api-rhel9@sha256:b808df07dfe0a0d752124211d0cad49163c9081e1430b09c18988b19e6119afd
+        - name: VIRT_CONTROLLER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-controller-rhel9@sha256:0695ffbdd3f319a3f0b0789719e2d66d86b3da6ff0fc5cd755f2032eba84edba
+        - name: VIRT_HANDLER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-handler-rhel9@sha256:3d98c6a5536c0858bc1926d58a8618257fab8ee29173d4b2a59bbd2ca82374c6
+        - name: VIRT_LAUNCHER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-launcher-rhel9@sha256:cfb5b88a00d109f44789cb8ab73ee18fb834b6087232a06de0a42005bfeebc47
+        - name: VIRT_EXPORTPROXY_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-exportproxy-rhel9@sha256:a28a7b69c80f23d4a0657b994b2ec7b2f3be0966a774bba44997fa6905ab39a4
+        - name: VIRT_EXPORTSERVER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/virt-exportserver-rhel9@sha256:373f4188141845d62fcef5490d1f0ba47a29170d70ac583f484c9b6fb218b97f
+        - name: GS_IMAGE
+          value: registry.redhat.io/container-native-virtualization/libguestfs-tools-rhel9@sha256:49a0129f35c2b3760732d1af41e4d3fcf9b4ebe645ccfd8c7b45ae599b3118dc
+        - name: PR_HELPER_IMAGE
+          value: registry.redhat.io/container-native-virtualization/pr-helper-rhel9@sha256:95a6012ca5258dca940f271eca7c06302b07f2b817c6d74d43a9b1394bf770f1
+        - name: SIDECAR_SHIM_IMAGE
+          value: registry.redhat.io/container-native-virtualization/sidecar-shim-rhel9@sha256:1fd92420d1791692bdd19b4739efb66f8811e7b2869c2bbdb55f1e340236acab
+        - name: KUBEVIRT_VERSION
+          value: sha256:4c2edebf6543193985f8471339195c9fa0a112e6c532682d78b9e7f5ddd258ef
+        - name: OPERATOR_CONDITION_NAME
+          value: kubevirt-hyperconverged-operator.v4.19.18
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/virt-operator-rhel9@sha256:4c2edebf6543193985f8471339195c9fa0a112e6c532682d78b9e7f5ddd258ef
+        livenessProbe: null
+        name: virt-operator
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /metrics
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 10
+        resources:
+          requests:
+            cpu: 10m
+            memory: 450Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/virt-operator/certificates
+          name: kubevirt-operator-certs
+          readOnly: true
+        - mountPath: /profile-data
+          name: profile-data
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: kubevirt-operator
+      volumes:
+      - name: kubevirt-operator-certs
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: kubevirt-operator-certs
+      - emptyDir: {}
+        name: profile-data

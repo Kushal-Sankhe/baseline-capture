@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: cluster-olm-operator
+  namespace: openshift-cluster-olm-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: cluster-olm-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_NAME
+          value: cluster-olm-operator
+        - name: OPERATOR_IMAGE_VERSION
+          value: 4.19.10
+        - name: KUBE_RBAC_PROXY_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        - name: CATALOGD_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a2faa145e9f12848e017cefc7fc348d7b24b0b316e6df0b1f124d4dea5941c50
+        - name: OPERATOR_CONTROLLER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f0985bc17f97893e641335078ba646ffb692c6c7a8ccef79128133de7295c6d0
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4d06455d953a71be5112c24a64040d1fa159f7d4520d403ec5981b8010c72fd3
+        livenessProbe: null
+        name: cluster-olm-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/secrets/serving-cert
+          name: cluster-olm-operator-serving-cert
+        - mountPath: /operand-assets
+          name: operand-assets
+      initContainers:
+      - image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a2faa145e9f12848e017cefc7fc348d7b24b0b316e6df0b1f124d4dea5941c50
+        name: copy-catalogd-manifests
+      - image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f0985bc17f97893e641335078ba646ffb692c6c7a8ccef79128133de7295c6d0
+        name: copy-operator-controller-manifests
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: cluster-olm-operator
+      volumes:
+      - name: cluster-olm-operator-serving-cert
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: cluster-olm-operator-serving-cert
+      - emptyDir: {}
+        name: operand-assets

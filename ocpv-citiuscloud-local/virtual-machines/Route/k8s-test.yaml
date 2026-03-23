@@ -1,0 +1,17 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels: {}
+  name: k8s-test
+  namespace: virtual-machines
+spec:
+  host: k8s-test-virtual-machines.apps.ocpv.citiuscloud.local
+  port:
+    targetPort: 80
+  tls:
+    insecureEdgeTerminationPolicy: None
+    termination: edge
+  to:
+    kind: Service
+    name: k8s-test
+    weight: 100

@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-1cf66995ee5bab83-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: bucketclasses.noobaa.io-v1alpha1-edit
+rules:
+- apiGroups:
+  - noobaa.io
+  resources:
+  - bucketclasses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

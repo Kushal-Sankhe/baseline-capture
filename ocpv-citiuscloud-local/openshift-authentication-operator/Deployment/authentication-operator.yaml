@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: authentication-operator
+  name: authentication-operator
+  namespace: openshift-authentication-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: authentication-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: IMAGE_OAUTH_SERVER
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:83bb4df3d87d2d8811c2a18b830b7d6bb41daa63ad7c959d156ad0a9731b97cb
+        - name: IMAGE_OAUTH_APISERVER
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fb364d9c4d4fe3b196a40e18a47ba82190e5582d76da3bc09b7e6bf456ed2fa6
+        - name: OPERATOR_IMAGE_VERSION
+          value: 4.19.10
+        - name: OPERAND_OAUTH_SERVER_IMAGE_VERSION
+          value: 4.19.10_openshift
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6bc5bd22ca6ec03f575641396dfec1122739131a5fb6d35eed21e1e690b5f590
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: healthz
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: authentication-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 20m
+            memory: 200Mi
+        securityContext:
+          readOnlyRootFilesystem: false
+          runAsUser: 0
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/configmaps/config
+          name: config
+        - mountPath: /var/run/secrets/serving-cert
+          name: serving-cert
+        - mountPath: /var/run/configmaps/trusted-ca-bundle
+          name: trusted-ca-bundle
+          readOnly: true
+        - mountPath: /var/run/configmaps/service-ca-bundle
+          name: service-ca-bundle
+          readOnly: true
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: authentication-operator
+      volumes:
+      - configMap:
+          defaultMode: 440
+          name: authentication-operator-config
+        name: config
+      - configMap:
+          defaultMode: 420
+          name: trusted-ca-bundle
+          optional: true
+        name: trusted-ca-bundle
+      - name: serving-cert
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: serving-cert
+      - configMap:
+          defaultMode: 420
+          name: service-ca-bundle
+          optional: true
+        name: service-ca-bundle

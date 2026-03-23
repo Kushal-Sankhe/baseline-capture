@@ -1,0 +1,21 @@
+apiVersion: v1
+data:
+  0883f221-b612-4ad8-ad7b-15188010310c: '{"quickStart":{"dontShowWelcomeModal":true}}'
+  9d062708-3954-4879-b68d-5590157d81bc: '{"quickStart":{"dontShowWelcomeModal":true}}'
+  kube-admin: '{"quickStart":{"dontShowWelcomeModal":true},"cards":{"topConsumersCard":{"top-consumers-card-duration":"30m","top-consumers-card-num-items":"Show
+    top 5","topConsumerCard-1-1":{"metric":{"value":"cpu","dropdownLabel":"By CPU","chartLabel":"CPU"},"scope":{"value":"VM","dropdownLabel":"VM"}},"topConsumerCard-1-2":{"metric":{"value":"memory","dropdownLabel":"By
+    memory","chartLabel":"Memory"},"scope":{"value":"VM","dropdownLabel":"VM"}},"topConsumerCard-1-3":{"metric":{"value":"memory-swap-traffic","dropdownLabel":"By
+    memory swap traffic","chartLabel":"Memory swap traffic"},"scope":{"value":"VM","dropdownLabel":"VM"}},"topConsumerCard-2-1":{"metric":{"value":"vcpu-wait","dropdownLabel":"By
+    vCPU wait","chartLabel":"vCPU wait"},"scope":{"value":"VM","dropdownLabel":"VM"}},"topConsumerCard-2-2":{"metric":{"value":"storage-throughput","dropdownLabel":"By
+    throughput","chartLabel":"Storage throughput"},"scope":{"value":"VM","dropdownLabel":"VM"}},"topConsumerCard-2-3":{"metric":{"value":"storage-iops","dropdownLabel":"By
+    IOPS","chartLabel":"Storage IOPS"},"scope":{"value":"VM","dropdownLabel":"VM"}}}}}'
+kind: ConfigMap
+metadata:
+  labels:
+    app: kubevirt-hyperconverged
+    app.kubernetes.io/component: kubevirt-ui-config
+    app.kubernetes.io/managed-by: hco-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+  name: kubevirt-user-settings
+  namespace: openshift-cnv

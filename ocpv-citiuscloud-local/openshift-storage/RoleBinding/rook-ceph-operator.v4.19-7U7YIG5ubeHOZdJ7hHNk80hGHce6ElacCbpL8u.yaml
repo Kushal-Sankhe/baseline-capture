@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: rook-ceph-operator.v4.19.5-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    olm.permissions.hash: 1O48VrPgxxMiHBKwoBEHqJqyvE0yYLoKtpv53b
+    operators.coreos.com/rook-ceph-operator.openshift-storage: ''
+  name: rook-ceph-operator.v4.19-7U7YIG5ubeHOZdJ7hHNk80hGHce6ElacCbpL8u
+  namespace: openshift-storage
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: rook-ceph-operator.v4.19-7U7YIG5ubeHOZdJ7hHNk80hGHce6ElacCbpL8u
+subjects:
+- kind: ServiceAccount
+  name: rook-ceph-rgw
+  namespace: openshift-storage

@@ -1,0 +1,22 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: mtv-operator.v2.10.4
+  namespace: openshift-mtv
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: mtv-operator.v2.10.4
+subjects:
+- kind: ServiceAccount
+  name: forklift-api
+- kind: ServiceAccount
+  name: forklift-controller
+- kind: ServiceAccount
+  name: forklift-operator
+- kind: ServiceAccount
+  name: forklift-populator-controller
+- kind: ServiceAccount
+  name: forklift-operator

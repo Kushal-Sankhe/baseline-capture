@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: containerized-data-importer
+    app.kubernetes.io/component: storage
+    app.kubernetes.io/managed-by: cdi-operator
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    cdi.kubevirt.io: cdi-uploadproxy
+    operator.cdi.kubevirt.io/createVersion: 4.19.6
+    operator.cdi.kubevirt.io/updateVersion: 4.19.18
+  name: cdi-uploadproxy
+  namespace: openshift-cnv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      cdi.kubevirt.io: cdi-uploadproxy
+  template:
+    spec:
+      containers:
+      - env:
+        - name: APISERVER_PUBLIC_KEY
+          valueFrom:
+            secretKeyRef:
+              key: id_rsa.pub
+              name: cdi-api-signing-key
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/virt-cdi-uploadproxy-rhel9@sha256:a6596290f2ccc674582c5133a3c670802ebddf7b262f82b83e38fcbbf8ce62b0
+        livenessProbe: null
+        name: cdi-uploadproxy
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 100m
+            memory: 150Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/certs/cdi-uploadproxy-server-cert
+          name: server-cert
+          readOnly: true
+        - mountPath: /var/run/certs/cdi-uploadserver-client-cert
+          name: client-cert
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+      serviceAccountName: cdi-uploadproxy
+      volumes:
+      - name: server-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: cdi-uploadproxy-server-cert
+      - name: client-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: cdi-uploadserver-client-cert

@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  image: quay.io/konveyor/velero-restic-restore-helper@sha256:c16248d027c09cd5b7360ae38484df88ca1cc01f9e470e3eade95076ee1a6b84
+kind: ConfigMap
+metadata:
+  labels:
+    openshift.io/oadp: 'True'
+    velero.io/plugin-config: ''
+    velero.io/restic: RestoreItemAction
+  name: restic-restore-action-config
+  namespace: openshift-adp

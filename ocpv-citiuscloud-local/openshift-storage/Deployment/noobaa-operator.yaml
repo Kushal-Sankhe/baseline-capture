@@ -1,0 +1,104 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    olm.deployment-spec-hash: bqQYOBtkMesBMpQe7zaOqsXjshiNOsiB8knyNI
+    olm.managed: 'true'
+    olm.owner: mcg-operator.v4.19.5-rhodf
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-storage
+    operators.coreos.com/mcg-operator.openshift-storage: ''
+  name: noobaa-operator
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      noobaa-operator: deployment
+  template:
+    spec:
+      containers:
+      - env:
+        - name: OPERATOR_NAME
+          value: noobaa-operator
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: NOOBAA_CORE_IMAGE
+          value: registry.redhat.io/odf4/mcg-core-rhel9@sha256:a1aab802345692f4f639167b1b6a169368aaae3c5e71f14b735cca4fed192e0e
+        - name: NOOBAA_DB_IMAGE
+          value: registry.redhat.io/rhel9/postgresql-16@sha256:1dbb6d28b453f8f1b5bc52f4b3281c3d5c40500ad0a2f12a5b154e1774166b55
+        - name: NOOBAA_PSQL_12_IMAGE
+          value: registry.redhat.io/rhel8/postgresql-12@sha256:af1ab437b165fa4ee9dfd6ade637d7de5fa556d0b3851fb8edc78afe0e6fa95e
+        - name: ENABLE_NOOBAA_ADMISSION
+          value: 'true'
+        - name: OPERATOR_CONDITION_NAME
+          value: mcg-operator.v4.19.5-rhodf
+        envFrom: []
+        image: registry.redhat.io/odf4/mcg-rhel9-operator@sha256:863c8296b353d13994cf18654eaf2c6c62b0bdc8f7ca909ed3b1a5395c9f28fe
+        livenessProbe: null
+        name: noobaa-operator
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: 250m
+            memory: 512Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/secrets/openshift/serviceaccount
+          name: bound-sa-token
+          readOnly: true
+        - mountPath: /etc/ocp-injected-ca-bundle
+          name: ocp-injected-ca-bundle
+        - mountPath: /apiserver.local.config/certificates
+          name: apiservice-cert
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: webhook-cert
+      initContainers: []
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: noobaa
+      volumes:
+      - name: bound-sa-token
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              audience: openshift
+              expirationSeconds: 3600
+              path: token
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: ca-bundle.crt
+          name: ocp-injected-ca-bundle
+          optional: true
+        name: ocp-injected-ca-bundle
+      - name: apiservice-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: apiserver.crt
+          - key: tls.key
+            path: apiserver.key
+          secretName: noobaa-operator-service-cert
+      - name: webhook-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: noobaa-operator-service-cert

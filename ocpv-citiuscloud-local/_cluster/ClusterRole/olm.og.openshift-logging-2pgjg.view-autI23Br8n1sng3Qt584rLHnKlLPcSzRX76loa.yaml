@@ -1,0 +1,42 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-logging-2pgjg
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-logging
+  name: olm.og.openshift-logging-2pgjg.view-autI23Br8n1sng3Qt584rLHnKlLPcSzRX76loa
+rules:
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - logfilemetricexporters.logging.openshift.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - logging.openshift.io
+  resources:
+  - logfilemetricexporters
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - clusterlogforwarders.observability.openshift.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - observability.openshift.io
+  resources:
+  - clusterlogforwarders
+  verbs:
+  - get
+  - list
+  - watch

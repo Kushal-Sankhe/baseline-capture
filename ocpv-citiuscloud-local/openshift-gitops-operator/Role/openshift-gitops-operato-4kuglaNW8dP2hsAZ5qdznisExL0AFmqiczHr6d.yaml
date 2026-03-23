@@ -1,0 +1,44 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-gitops-operator.v1.19.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-gitops-operator
+    olm.permissions.hash: jFynzryran0Td5CUgJ3rwrkK6ZdYd35f5iILp
+    operators.coreos.com/openshift-gitops-operator.openshift-gitops-operator: ''
+  name: openshift-gitops-operato-4kuglaNW8dP2hsAZ5qdznisExL0AFmqiczHr6d
+  namespace: openshift-gitops-operator
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch

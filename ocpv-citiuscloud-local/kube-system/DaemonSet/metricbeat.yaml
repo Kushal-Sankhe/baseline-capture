@@ -1,0 +1,111 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    k8s-app: metricbeat
+  name: metricbeat
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      k8s-app: metricbeat
+  template:
+    spec:
+      containers:
+      - env:
+        - name: KIBANA_HOST
+          valueFrom:
+            secretKeyRef:
+              key: KIBANA_HOST
+              name: metricbeat-secret
+        - name: KIBANA_PORT
+          valueFrom:
+            secretKeyRef:
+              key: KIBANA_PORT
+              name: metricbeat-secret
+        - name: KIBANA_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: KIBANA_USERNAME
+              name: metricbeat-secret
+        - name: KIBANA_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: KIBANA_PASSWORD
+              name: metricbeat-secret
+        - name: ELASTICSEARCH_HOST
+          valueFrom:
+            secretKeyRef:
+              key: ELASTICSEARCH_HOST
+              name: metricbeat-secret
+        - name: ELASTICSEARCH_PORT
+          valueFrom:
+            secretKeyRef:
+              key: ELASTICSEARCH_PORT
+              name: metricbeat-secret
+        - name: ELASTICSEARCH_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: ELASTICSEARCH_USERNAME
+              name: metricbeat-secret
+        - name: ELASTICSEARCH_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: ELASTICSEARCH_PASSWORD
+              name: metricbeat-secret
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: docker.elastic.co/beats/metricbeat:8.2.0
+        livenessProbe: null
+        name: metricbeat
+        readinessProbe: null
+        resources:
+          limits:
+            memory: 200Mi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        securityContext:
+          runAsUser: 0
+        volumeMounts:
+        - mountPath: /etc/metricbeat.yml
+          name: config
+          readOnly: true
+          subPath: metricbeat.yml
+        - mountPath: /usr/share/metricbeat/data
+          name: data
+        - mountPath: /usr/share/metricbeat/modules.d
+          name: modules
+          readOnly: true
+        - mountPath: /hostfs/proc
+          name: proc
+          readOnly: true
+        - mountPath: /hostfs/sys/fs/cgroup
+          name: cgroup
+          readOnly: true
+      securityContext: {}
+      serviceAccountName: metricbeat
+      volumes:
+      - hostPath:
+          path: /proc
+          type: ''
+        name: proc
+      - hostPath:
+          path: /sys/fs/cgroup
+          type: ''
+        name: cgroup
+      - configMap:
+          defaultMode: 416
+          name: metricbeat-daemonset-config
+        name: config
+      - configMap:
+          defaultMode: 416
+          name: metricbeat-daemonset-modules
+        name: modules
+      - hostPath:
+          path: /var/lib/metricbeat-data
+          type: DirectoryOrCreate
+        name: data

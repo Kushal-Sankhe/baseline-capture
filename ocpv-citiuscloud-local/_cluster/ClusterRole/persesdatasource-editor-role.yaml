@@ -1,0 +1,31 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/component: rbac
+    app.kubernetes.io/created-by: perses-operator
+    app.kubernetes.io/instance: persesdatasource-editor-role
+    app.kubernetes.io/name: clusterrole
+    app.kubernetes.io/part-of: perses-operator
+    olm.managed: 'true'
+    olm.owner: cluster-observability-operator.v1.4.0
+  name: persesdatasource-editor-role
+rules:
+- apiGroups:
+  - perses.dev
+  resources:
+  - persesdatasources
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - perses.dev
+  resources:
+  - persesdatasources/status
+  verbs:
+  - get

@@ -1,0 +1,169 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: {}
+  name: openshift-storage.nfs.csi.ceph.com-ctrlplugin
+  namespace: openshift-storage
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: openshift-storage.nfs.csi.ceph.com-ctrlplugin
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.podIP
+        - name: NODE_ID
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        envFrom: []
+        image: registry.redhat.io/odf4/cephcsi-rhel9@sha256:7fd1a528cd268be7ffc7d5b000d309526533f8036201e21c1684f3dc34dab75b
+        livenessProbe: null
+        name: csi-nfsplugin
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          capabilities:
+            drop:
+            - All
+          privileged: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /csi
+          name: socket-dir
+        - mountPath: /dev
+          name: host-dev
+        - mountPath: /sys
+          name: host-sys
+        - mountPath: /lib/modules
+          name: lib-modules
+          readOnly: true
+        - mountPath: /tmp/csi/keys
+          name: keys-tmp-dir
+        - mountPath: /etc/ceph-csi-config
+          name: ceph-csi-config
+        - mountPath: /csi-logs
+          name: logs-dir
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:c69ce4abba781f2c1cdb2ddfb5ddd3650e6a2f2aca62eb9864a64115ff3ed8b8
+        livenessProbe: null
+        name: csi-provisioner
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /csi
+          name: socket-dir
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-csi-external-resizer-rhel9@sha256:193a216cd1c4c48f544b6c204cb57e28eb2c8d162942742b3d585bf24ca0b4fb
+        livenessProbe: null
+        name: csi-resizer
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /csi
+          name: socket-dir
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-csi-external-attacher-rhel9@sha256:42cdce7884931c2e19018e581abf0bcde4710a05ea897668ca9d2b690faec936
+        livenessProbe: null
+        name: csi-attacher
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /csi
+          name: socket-dir
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-csi-external-snapshotter-rhel9@sha256:c4367e141c1e9030d71d014616d4d6670e1394811d5e3790b8c19b6c493379e7
+        livenessProbe: null
+        name: csi-snapshotter
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /csi
+          name: socket-dir
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/odf4/cephcsi-rhel9@sha256:7fd1a528cd268be7ffc7d5b000d309526533f8036201e21c1684f3dc34dab75b
+        livenessProbe: null
+        name: log-rotator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 100m
+            memory: 32Mi
+        securityContext:
+          capabilities:
+            drop:
+            - All
+          privileged: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /csi-logs
+          name: logs-dir
+        - mountPath: /logrotate-config
+          name: log-rotate-dir
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: ceph-csi-nfs-ctrlplugin-sa
+      volumes:
+      - hostPath:
+          path: /dev
+          type: ''
+        name: host-dev
+      - hostPath:
+          path: /sys
+          type: ''
+        name: host-sys
+      - hostPath:
+          path: /lib/modules
+          type: ''
+        name: lib-modules
+      - emptyDir:
+          medium: Memory
+        name: socket-dir
+      - emptyDir:
+          medium: Memory
+        name: keys-tmp-dir
+      - name: oidc-token
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              audience: ceph-csi-kms
+              expirationSeconds: 3600
+              path: oidc-token
+      - configMap:
+          defaultMode: 420
+          name: ceph-csi-config
+        name: ceph-csi-config
+      - hostPath:
+          path: /var/lib/cephcsi/openshift-storage.nfs.csi.ceph.com-ctrlplugin
+          type: DirectoryOrCreate
+        name: logs-dir
+      - configMap:
+          defaultMode: 420
+          name: openshift-storage.nfs.csi.ceph.com-logrotate-config
+        name: log-rotate-dir

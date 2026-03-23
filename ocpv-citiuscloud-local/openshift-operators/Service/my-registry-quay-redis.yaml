@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    quay-component: redis
+    quay-operator/quayregistry: my-registry
+  name: my-registry-quay-redis
+  namespace: openshift-operators
+spec:
+  ports:
+  - port: 6379
+    protocol: TCP
+    targetPort: 6379
+  selector:
+    quay-component: redis
+    quay-operator/quayregistry: my-registry
+  type: ClusterIP

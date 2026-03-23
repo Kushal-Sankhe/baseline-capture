@@ -1,0 +1,49 @@
+apiVersion: v1
+data:
+  ca-bundle.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDVTCCAj2gAwIBAgIIJpjPeHKdTCQwDQYJKoZIhvcNAQELBQAwODE2MDQGA1UE
+
+    Awwtb3BlbnNoaWZ0LW92bi1rdWJlcm5ldGVzX3NpZ25lci1jYUAxNzU3NTcwNDQ5
+
+    MB4XDTI1MDkxMTA2MDA0OFoXDTM1MDkwOTA2MDA0OVowODE2MDQGA1UEAwwtb3Bl
+
+    bnNoaWZ0LW92bi1rdWJlcm5ldGVzX3NpZ25lci1jYUAxNzU3NTcwNDQ5MIIBIjAN
+
+    BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqnqdaKJ/eneScDIADRF7gAkwD0gt
+
+    PngzlUhE+MwcpuhNG4DO2xn4FOJQ8nfJAiFIsmA8To6tl+SfQS9c12a2oeW3YBRZ
+
+    bsqthXgKCpsyfPhCYDsgRUG0Q0PqgM2/sZM4tcWIrHtEMgM8nFBbfAJSp9EbQjUY
+
+    BTs43/lsCdPNZZHbuJA7PuTYnR4x+8t9cz5jrcf2Rn85jdMWOCckQ1hTuF+E/nHJ
+
+    Q0Pzv7MIvWhyLmdOxi1lChMStuhR2CI/n9K8YacTV+s6qsKVRgdtQBr1fR/wrybo
+
+    F2CSD7i6F9fp5W+3syln2UxR7mGoWigAXW1AB1vpkZJdm10kfJjfiYoOGwIDAQAB
+
+    o2MwYTAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQU
+
+    tPX+6uOaiFhKrXbyw9Zlyaj5ZW8wHwYDVR0jBBgwFoAUtPX+6uOaiFhKrXbyw9Zl
+
+    yaj5ZW8wDQYJKoZIhvcNAQELBQADggEBAAR8UK9zIAcibrfZqWjNpMIXfIHFoInw
+
+    87PflTDmV5Rz0kxbdb0UTj3yh+u0sIocSmYiURcjcuE7pU9wD37z1hla1/4V/ZFm
+
+    Hsy8p/kYMU/wCto/vWLz/7g1Z7PiIlNXO+G7CGm0UNLUvCPNvoEKx/fjQXKZPYxx
+
+    M4ZQmWPQJ1B94cgut1C3+Bg29K4k0YUAnAlOIHBYAzmeq4zZgvU/A+lYEhi+eZTN
+
+    cc2yrFe0GsroZnjv5zYTIQpkDEJ8EynU6/rlFWwkzv8n86/02QZqfmaMoqfDexJC
+
+    UacsaET53VvKIW+HGcEff+4LRQxkk3Mb/wI5d1SMLkIImM9HRuVzgFE=
+
+    -----END CERTIFICATE-----
+
+    '
+kind: ConfigMap
+metadata:
+  labels:
+    auth.openshift.io/managed-certificate-type: ca-bundle
+  name: signer-ca
+  namespace: openshift-ovn-kubernetes

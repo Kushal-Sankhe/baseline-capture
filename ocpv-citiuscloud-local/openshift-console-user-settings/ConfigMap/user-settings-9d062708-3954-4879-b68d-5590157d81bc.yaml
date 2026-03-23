@@ -1,0 +1,38 @@
+apiVersion: v1
+data:
+  console.clusterDashboard.gettingStarted: show
+  console.clusterDashboard.gettingStarted.expanded: 'true'
+  console.communityProvidersWarning: 'false'
+  console.configMapForm.editor.lastView: form
+  console.createNetworkPolicy.editor.lastView: form
+  console.createOperandForm.editor.lastView: form
+  console.favorites: 'null'
+  console.guidedTour: '{"admin":{"completed":true},"virtualization-perspective":{"completed":false}}'
+  console.hideLightspeedButton: 'false'
+  console.hideUserWorkloadNotifications: 'true'
+  console.lastNamespace: jiteesh
+  console.lastPerspective: admin
+  console.namespace.systemNamespace: 'true'
+  console.pdbForm.editor.lastView: form
+  console.perspective.visited.admin: 'true'
+  console.perspective.visited.virtualization-perspective: 'true'
+  console.pinnedResources: 'null'
+  console.preferredLanguage: 'null'
+  console.projectOverview.gettingStarted: show
+  console.projectOverview.gettingStarted.expanded: 'true'
+  console.quickstart.active: ''
+  console.quickstart.allStates: '{}'
+  console.showYAMLEditorTooltips: 'true'
+  console.theme: systemDefault
+  devconsole.editDeploymentForm.editor.lastView: form
+  devconsole.hpaForm.editor.lastView: form
+  devconsole.topology.filters: '{"expand-groups":true,"show-pod-count":false,"show-labels":true,"expand-app-groups":true,"operatorGrouping":true,"helmGrouping":true}'
+  devconsole.topology.lastView: graph
+  devconsole.topology.layout: '{"default":{"nodes":[{"id":"280dbe15-417a-4d9f-a93c-561e988322dd","x":747,"y":307.5}],"layout":"Cola"}}'
+  devconsole.topology.sideBarSize: '500'
+  telemetry.analytics: 'null'
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: user-settings-9d062708-3954-4879-b68d-5590157d81bc
+  namespace: openshift-console-user-settings

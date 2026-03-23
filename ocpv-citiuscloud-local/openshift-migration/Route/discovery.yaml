@@ -1,0 +1,18 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels:
+    control-plane: controller-manager
+    controller-tools.k8s.io: '1.0'
+  name: discovery
+  namespace: openshift-migration
+spec:
+  host: discovery-openshift-migration.apps.ocpv.citiuscloud.local
+  port: {}
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: edge
+  to:
+    kind: Service
+    name: discovery
+    weight: 100

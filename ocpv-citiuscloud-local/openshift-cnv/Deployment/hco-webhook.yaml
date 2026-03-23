@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: deployment
+    app.kubernetes.io/managed-by: olm
+    app.kubernetes.io/part-of: hyperconverged-cluster
+    app.kubernetes.io/version: 4.19.18
+    name: hyperconverged-cluster-webhook
+    olm.deployment-spec-hash: 7D4GmDHMdVLsKgHVTjIUX6kCcR27rDk2bRqmsy
+    olm.managed: 'true'
+    olm.owner: kubevirt-hyperconverged-operator.v4.19.18
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-cnv
+    operators.coreos.com/kubevirt-hyperconverged.openshift-cnv: ''
+  name: hco-webhook
+  namespace: openshift-cnv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: hyperconverged-cluster-webhook
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WEBHOOK_MODE
+          value: 'true'
+        - name: APP
+          value: WEBHOOK
+        - name: OPERATOR_IMAGE
+          value: registry.redhat.io/container-native-virtualization/hyperconverged-cluster-webhook-rhel9@sha256:a8f52a498fb8b6a7241747751ef80e36883dae48ddce38c9ee2e1b5e70e3da37
+        - name: OPERATOR_NAME
+          value: hyperconverged-cluster-webhook
+        - name: OPERATOR_NAMESPACE
+          value: openshift-cnv
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: HCO_KV_IO_VERSION
+          value: 4.19.18
+        - name: VIRTCTL_DOWNLOAD_URL
+          value: https://access.redhat.com/downloads/content/473
+        - name: VIRTCTL_DOWNLOAD_TEXT
+          value: Red Hat Customer Portal binary download (Linux, MacOSX, and Microsoft
+            Windows)
+        - name: OPERATOR_CONDITION_NAME
+          value: kubevirt-hyperconverged-operator.v4.19.18
+        envFrom: []
+        image: registry.redhat.io/container-native-virtualization/hyperconverged-cluster-webhook-rhel9@sha256:a8f52a498fb8b6a7241747751ef80e36883dae48ddce38c9ee2e1b5e70e3da37
+        livenessProbe:
+          failureThreshold: 1
+          httpGet:
+            path: /livez
+            port: 6060
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: hyperconverged-cluster-webhook
+        readinessProbe:
+          failureThreshold: 1
+          httpGet:
+            path: /readyz
+            port: 6060
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 5m
+            memory: 48Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /apiserver.local.config/certificates
+          name: apiservice-cert
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: webhook-cert
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: hyperconverged-cluster-operator
+      volumes:
+      - name: apiservice-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: apiserver.crt
+          - key: tls.key
+            path: apiserver.key
+          secretName: hco-webhook-service-cert
+      - name: webhook-cert
+        secret:
+          defaultMode: 420
+          items:
+          - key: tls.crt
+            path: tls.crt
+          - key: tls.key
+            path: tls.key
+          secretName: hco-webhook-service-cert

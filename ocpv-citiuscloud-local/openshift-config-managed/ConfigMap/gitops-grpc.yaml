@@ -1,0 +1,468 @@
+apiVersion: v1
+data:
+  gitops-grpc.json: "{\n    \"annotations\": {\n        \"list\": []\n    },\n   \
+    \ \"editable\": true,\n    \"gnetId\": null,\n    \"graphTooltip\": 0,\n    \"\
+    id\": 3,\n    \"iteration\": 1677876845202,\n    \"links\": [],\n    \"rows\"\
+    : [\n        {\n            \"collapse\": false,\n            \"editable\": false,\n\
+    \            \"height\": \"250px\",\n            \"title\": \"gRPC Services\"\
+    ,\n            \"showTitle\": false,\n            \"panels\": [\n            \
+    \    {\n                    \"aliasColors\": {},\n                    \"bars\"\
+    : false,\n                    \"dashLength\": 10,\n                    \"dashes\"\
+    : false,\n                    \"datasource\": \"$datasource\",\n             \
+    \       \"decimals\": null,\n                    \"fill\": 1,\n              \
+    \      \"gridPos\": {\n                        \"h\": 9,\n                   \
+    \     \"w\": 12,\n                        \"x\": 0,\n                        \"\
+    y\": 117\n                    },\n                    \"id\": 40,\n          \
+    \          \"legend\": {\n                        \"alignAsTable\": true,\n  \
+    \                      \"avg\": true,\n                        \"current\": true,\n\
+    \                        \"hideEmpty\": true,\n                        \"hideZero\"\
+    : true,\n                        \"max\": false,\n                        \"min\"\
+    : false,\n                        \"rightSide\": false,\n                    \
+    \    \"show\": true,\n                        \"sort\": \"total\",\n         \
+    \               \"sortDesc\": true,\n                        \"total\": true,\n\
+    \                        \"values\": true\n                    },\n          \
+    \          \"lines\": true,\n                    \"linewidth\": 1,\n         \
+    \           \"links\": [],\n                    \"nullPointMode\": \"null as zero\"\
+    ,\n                    \"paceLength\": 10,\n                    \"percentage\"\
+    : false,\n                    \"pointradius\": 5,\n                    \"points\"\
+    : false,\n                    \"renderer\": \"flot\",\n                    \"\
+    seriesOverrides\": [],\n                    \"spaceLength\": 10,\n           \
+    \         \"span\": 2,\n                    \"stack\": true,\n               \
+    \     \"steppedLine\": false,\n                    \"targets\": [\n          \
+    \              {\n                            \"expr\": \"sum(increase(grpc_server_handled_total{container=\\\
+    \"argocd-server\\\",grpc_service=\\\"application.ApplicationService\\\",namespace=~\\\
+    \"$namespace\\\"}[$interval])) by (grpc_code, grpc_method)\",\n              \
+    \              \"format\": \"time_series\",\n                            \"intervalFactor\"\
+    : 1,\n                            \"legendFormat\": \"{{grpc_code}},{{grpc_method}}\"\
+    ,\n                            \"refId\": \"A\"\n                        }\n \
+    \                   ],\n                    \"thresholds\": [],\n            \
+    \        \"timeFrom\": null,\n                    \"timeRegions\": [],\n     \
+    \               \"timeShift\": null,\n                    \"title\": \"ApplicationService\
+    \ Requests\",\n                    \"tooltip\": {\n                        \"\
+    shared\": false,\n                        \"sort\": 2,\n                     \
+    \   \"value_type\": \"individual\"\n                    },\n                 \
+    \   \"type\": \"graph\",\n                    \"xaxis\": {\n                 \
+    \       \"buckets\": null,\n                        \"mode\": \"time\",\n    \
+    \                    \"name\": null,\n                        \"show\": true,\n\
+    \                        \"values\": []\n                    },\n            \
+    \        \"yaxes\": [\n                        {\n                           \
+    \ \"format\": \"short\",\n                            \"label\": null,\n     \
+    \                       \"logBase\": 1,\n                            \"max\":\
+    \ null,\n                            \"min\": null,\n                        \
+    \    \"show\": true\n                        },\n                        {\n \
+    \                           \"format\": \"short\",\n                         \
+    \   \"label\": null,\n                            \"logBase\": 1,\n          \
+    \                  \"max\": null,\n                            \"min\": null,\n\
+    \                            \"show\": true\n                        }\n     \
+    \               ],\n                    \"yaxis\": {\n                       \
+    \ \"align\": false,\n                        \"alignLevel\": null\n          \
+    \          }\n                },\n                {\n                    \"aliasColors\"\
+    : {},\n                    \"bars\": false,\n                    \"dashLength\"\
+    : 10,\n                    \"dashes\": false,\n                    \"datasource\"\
+    : \"$datasource\",\n                    \"fill\": 1,\n                    \"gridPos\"\
+    : {\n                        \"h\": 9,\n                        \"w\": 12,\n \
+    \                       \"x\": 12,\n                        \"y\": 117\n     \
+    \               },\n                    \"id\": 42,\n                    \"legend\"\
+    : {\n                        \"alignAsTable\": true,\n                       \
+    \ \"avg\": true,\n                        \"current\": true,\n               \
+    \         \"hideEmpty\": true,\n                        \"hideZero\": true,\n\
+    \                        \"max\": false,\n                        \"min\": false,\n\
+    \                        \"rightSide\": false,\n                        \"show\"\
+    : true,\n                        \"total\": true,\n                        \"\
+    values\": true\n                    },\n                    \"lines\": true,\n\
+    \                    \"linewidth\": 1,\n                    \"links\": [],\n \
+    \                   \"nullPointMode\": \"null as zero\",\n                   \
+    \ \"paceLength\": 10,\n                    \"percentage\": false,\n          \
+    \          \"pointradius\": 5,\n                    \"points\": false,\n     \
+    \               \"renderer\": \"flot\",\n                    \"seriesOverrides\"\
+    : [],\n                    \"spaceLength\": 10,\n                    \"span\"\
+    : 2,\n                    \"stack\": true,\n                    \"steppedLine\"\
+    : false,\n                    \"targets\": [\n                        {\n    \
+    \                        \"expr\": \"sum(increase(grpc_server_handled_total{container=\\\
+    \"argocd-server\\\",grpc_service=\\\"cluster.ClusterService\\\",namespace=~\\\"\
+    $namespace\\\"}[$interval])) by (grpc_code, grpc_method)\",\n                \
+    \            \"format\": \"time_series\",\n                            \"intervalFactor\"\
+    : 1,\n                            \"legendFormat\": \"{{grpc_code}},{{grpc_method}}\"\
+    ,\n                            \"refId\": \"A\"\n                        }\n \
+    \                   ],\n                    \"thresholds\": [],\n            \
+    \        \"timeFrom\": null,\n                    \"timeRegions\": [],\n     \
+    \               \"timeShift\": null,\n                    \"title\": \"ClusterService\
+    \ Requests\",\n                    \"tooltip\": {\n                        \"\
+    shared\": false,\n                        \"sort\": 2,\n                     \
+    \   \"value_type\": \"individual\"\n                    },\n                 \
+    \   \"type\": \"graph\",\n                    \"xaxis\": {\n                 \
+    \       \"buckets\": null,\n                        \"mode\": \"time\",\n    \
+    \                    \"name\": null,\n                        \"show\": true,\n\
+    \                        \"values\": []\n                    },\n            \
+    \        \"yaxes\": [\n                        {\n                           \
+    \ \"format\": \"short\",\n                            \"label\": null,\n     \
+    \                       \"logBase\": 1,\n                            \"max\":\
+    \ null,\n                            \"min\": null,\n                        \
+    \    \"show\": true\n                        },\n                        {\n \
+    \                           \"format\": \"short\",\n                         \
+    \   \"label\": null,\n                            \"logBase\": 1,\n          \
+    \                  \"max\": null,\n                            \"min\": null,\n\
+    \                            \"show\": true\n                        }\n     \
+    \               ],\n                    \"yaxis\": {\n                       \
+    \ \"align\": false,\n                        \"alignLevel\": null\n          \
+    \          }\n                },\n                {\n                    \"aliasColors\"\
+    : {},\n                    \"bars\": false,\n                    \"dashLength\"\
+    : 10,\n                    \"dashes\": false,\n                    \"datasource\"\
+    : \"$datasource\",\n                    \"fill\": 1,\n                    \"gridPos\"\
+    : {\n                        \"h\": 9,\n                        \"w\": 12,\n \
+    \                       \"x\": 0,\n                        \"y\": 126\n      \
+    \              },\n                    \"id\": 44,\n                    \"legend\"\
+    : {\n                        \"alignAsTable\": true,\n                       \
+    \ \"avg\": true,\n                        \"current\": true,\n               \
+    \         \"hideEmpty\": true,\n                        \"hideZero\": true,\n\
+    \                        \"max\": false,\n                        \"min\": false,\n\
+    \                        \"rightSide\": false,\n                        \"show\"\
+    : true,\n                        \"total\": true,\n                        \"\
+    values\": true\n                    },\n                    \"lines\": true,\n\
+    \                    \"linewidth\": 1,\n                    \"links\": [],\n \
+    \                   \"nullPointMode\": \"null as zero\",\n                   \
+    \ \"paceLength\": 10,\n                    \"percentage\": false,\n          \
+    \          \"pointradius\": 5,\n                    \"points\": false,\n     \
+    \               \"renderer\": \"flot\",\n                    \"seriesOverrides\"\
+    : [],\n                    \"spaceLength\": 10,\n                    \"span\"\
+    : 2,\n                    \"stack\": true,\n                    \"steppedLine\"\
+    : false,\n                    \"targets\": [\n                        {\n    \
+    \                        \"expr\": \"sum(increase(grpc_server_handled_total{container=\\\
+    \"argocd-server\\\",grpc_service=\\\"project.ProjectService\\\",namespace=~\\\"\
+    $namespace\\\"}[$interval])) by (grpc_code, grpc_method)\",\n                \
+    \            \"format\": \"time_series\",\n                            \"intervalFactor\"\
+    : 1,\n                            \"legendFormat\": \"{{grpc_code}},{{grpc_method}}\"\
+    ,\n                            \"refId\": \"A\"\n                        }\n \
+    \                   ],\n                    \"thresholds\": [],\n            \
+    \        \"timeFrom\": null,\n                    \"timeRegions\": [],\n     \
+    \               \"timeShift\": null,\n                    \"title\": \"ProjectService\
+    \ Requests\",\n                    \"tooltip\": {\n                        \"\
+    shared\": true,\n                        \"sort\": 0,\n                      \
+    \  \"value_type\": \"individual\"\n                    },\n                  \
+    \  \"type\": \"graph\",\n                    \"xaxis\": {\n                  \
+    \      \"buckets\": null,\n                        \"mode\": \"time\",\n     \
+    \                   \"name\": null,\n                        \"show\": true,\n\
+    \                        \"values\": []\n                    },\n            \
+    \        \"yaxes\": [\n                        {\n                           \
+    \ \"format\": \"short\",\n                            \"label\": null,\n     \
+    \                       \"logBase\": 1,\n                            \"max\":\
+    \ null,\n                            \"min\": null,\n                        \
+    \    \"show\": true\n                        },\n                        {\n \
+    \                           \"format\": \"short\",\n                         \
+    \   \"label\": null,\n                            \"logBase\": 1,\n          \
+    \                  \"max\": null,\n                            \"min\": null,\n\
+    \                            \"show\": true\n                        }\n     \
+    \               ],\n                    \"yaxis\": {\n                       \
+    \ \"align\": false,\n                        \"alignLevel\": null\n          \
+    \          }\n                },\n                {\n                    \"aliasColors\"\
+    : {},\n                    \"bars\": false,\n                    \"dashLength\"\
+    : 10,\n                    \"dashes\": false,\n                    \"datasource\"\
+    : \"$datasource\",\n                    \"fill\": 1,\n                    \"gridPos\"\
+    : {\n                        \"h\": 9,\n                        \"w\": 12,\n \
+    \                       \"x\": 12,\n                        \"y\": 126\n     \
+    \               },\n                    \"id\": 46,\n                    \"legend\"\
+    : {\n                        \"alignAsTable\": true,\n                       \
+    \ \"avg\": true,\n                        \"current\": true,\n               \
+    \         \"hideEmpty\": true,\n                        \"hideZero\": true,\n\
+    \                        \"max\": false,\n                        \"min\": false,\n\
+    \                        \"show\": true,\n                        \"total\": true,\n\
+    \                        \"values\": true\n                    },\n          \
+    \          \"lines\": true,\n                    \"linewidth\": 1,\n         \
+    \           \"links\": [],\n                    \"nullPointMode\": \"null as zero\"\
+    ,\n                    \"paceLength\": 10,\n                    \"percentage\"\
+    : false,\n                    \"pointradius\": 5,\n                    \"points\"\
+    : false,\n                    \"renderer\": \"flot\",\n                    \"\
+    seriesOverrides\": [],\n                    \"spaceLength\": 10,\n           \
+    \         \"span\": 2,\n                    \"stack\": true,\n               \
+    \     \"steppedLine\": false,\n                    \"targets\": [\n          \
+    \              {\n                            \"expr\": \"sum(increase(grpc_server_handled_total{container=\\\
+    \"argocd-server\\\",grpc_service=\\\"repository.RepositoryService\\\",namespace=~\\\
+    \"$namespace\\\"}[$interval])) by (grpc_code, grpc_method)\",\n              \
+    \              \"format\": \"time_series\",\n                            \"intervalFactor\"\
+    : 1,\n                            \"legendFormat\": \"{{grpc_code}},{{grpc_method}}\"\
+    ,\n                            \"refId\": \"A\"\n                        }\n \
+    \                   ],\n                    \"thresholds\": [\n              \
+    \          {\n                            \"colorMode\": \"critical\",\n     \
+    \                       \"fill\": true,\n                            \"line\"\
+    : true,\n                            \"op\": \"gt\",\n                       \
+    \     \"yaxis\": \"left\"\n                        }\n                    ],\n\
+    \                    \"timeFrom\": null,\n                    \"timeRegions\"\
+    : [],\n                    \"timeShift\": null,\n                    \"title\"\
+    : \"RepositoryService Requests\",\n                    \"tooltip\": {\n      \
+    \                  \"shared\": true,\n                        \"sort\": 0,\n \
+    \                       \"value_type\": \"individual\"\n                    },\n\
+    \                    \"type\": \"graph\",\n                    \"xaxis\": {\n\
+    \                        \"buckets\": null,\n                        \"mode\"\
+    : \"time\",\n                        \"name\": null,\n                       \
+    \ \"show\": true,\n                        \"values\": []\n                  \
+    \  },\n                    \"yaxes\": [\n                        {\n         \
+    \                   \"format\": \"short\",\n                            \"label\"\
+    : null,\n                            \"logBase\": 1,\n                       \
+    \     \"max\": null,\n                            \"min\": null,\n           \
+    \                 \"show\": true\n                        },\n               \
+    \         {\n                            \"format\": \"short\",\n            \
+    \                \"label\": null,\n                            \"logBase\": 1,\n\
+    \                            \"max\": null,\n                            \"min\"\
+    : null,\n                            \"show\": true\n                        }\n\
+    \                    ],\n                    \"yaxis\": {\n                  \
+    \      \"align\": false,\n                        \"alignLevel\": null\n     \
+    \               }\n                },\n                {\n                   \
+    \ \"aliasColors\": {},\n                    \"bars\": false,\n               \
+    \     \"dashLength\": 10,\n                    \"dashes\": false,\n          \
+    \          \"datasource\": \"$datasource\",\n                    \"fill\": 1,\n\
+    \                    \"gridPos\": {\n                        \"h\": 9,\n     \
+    \                   \"w\": 12,\n                        \"x\": 0,\n          \
+    \              \"y\": 135\n                    },\n                    \"id\"\
+    : 48,\n                    \"legend\": {\n                        \"alignAsTable\"\
+    : true,\n                        \"avg\": true,\n                        \"current\"\
+    : true,\n                        \"hideEmpty\": true,\n                      \
+    \  \"hideZero\": true,\n                        \"max\": false,\n            \
+    \            \"min\": false,\n                        \"show\": true,\n      \
+    \                  \"total\": true,\n                        \"values\": true\n\
+    \                    },\n                    \"lines\": true,\n              \
+    \      \"linewidth\": 1,\n                    \"links\": [],\n               \
+    \     \"nullPointMode\": \"null as zero\",\n                    \"paceLength\"\
+    : 10,\n                    \"percentage\": false,\n                    \"pointradius\"\
+    : 5,\n                    \"points\": false,\n                    \"renderer\"\
+    : \"flot\",\n                    \"seriesOverrides\": [],\n                  \
+    \  \"spaceLength\": 10,\n                    \"span\": 2,\n                  \
+    \  \"stack\": true,\n                    \"steppedLine\": false,\n           \
+    \         \"targets\": [\n                        {\n                        \
+    \    \"expr\": \"sum(increase(grpc_server_handled_total{container=\\\"argocd-server\\\
+    \",grpc_service=\\\"session.SessionService\\\",namespace=~\\\"$namespace\\\"}[$interval]))\
+    \ by (grpc_code, grpc_method)\",\n                            \"format\": \"time_series\"\
+    ,\n                            \"intervalFactor\": 1,\n                      \
+    \      \"legendFormat\": \"{{grpc_code}},{{grpc_method}}\",\n                \
+    \            \"refId\": \"A\"\n                        }\n                   \
+    \ ],\n                    \"thresholds\": [],\n                    \"timeFrom\"\
+    : null,\n                    \"timeRegions\": [],\n                    \"timeShift\"\
+    : null,\n                    \"title\": \"SessionService Requests\",\n       \
+    \             \"tooltip\": {\n                        \"shared\": true,\n    \
+    \                    \"sort\": 0,\n                        \"value_type\": \"\
+    individual\"\n                    },\n                    \"type\": \"graph\"\
+    ,\n                    \"xaxis\": {\n                        \"buckets\": null,\n\
+    \                        \"mode\": \"time\",\n                        \"name\"\
+    : null,\n                        \"show\": true,\n                        \"values\"\
+    : []\n                    },\n                    \"yaxes\": [\n             \
+    \           {\n                            \"format\": \"short\",\n          \
+    \                  \"label\": null,\n                            \"logBase\":\
+    \ 1,\n                            \"max\": null,\n                           \
+    \ \"min\": null,\n                            \"show\": true\n               \
+    \         },\n                        {\n                            \"format\"\
+    : \"short\",\n                            \"label\": null,\n                 \
+    \           \"logBase\": 1,\n                            \"max\": null,\n    \
+    \                        \"min\": null,\n                            \"show\"\
+    : true\n                        }\n                    ],\n                  \
+    \  \"yaxis\": {\n                        \"align\": false,\n                 \
+    \       \"alignLevel\": null\n                    }\n                },\n    \
+    \            {\n                    \"aliasColors\": {},\n                   \
+    \ \"bars\": false,\n                    \"dashLength\": 10,\n                \
+    \    \"dashes\": false,\n                    \"datasource\": \"$datasource\",\n\
+    \                    \"fill\": 1,\n                    \"gridPos\": {\n      \
+    \                  \"h\": 9,\n                        \"w\": 12,\n           \
+    \             \"x\": 12,\n                        \"y\": 135\n               \
+    \     },\n                    \"id\": 49,\n                    \"legend\": {\n\
+    \                        \"alignAsTable\": true,\n                        \"avg\"\
+    : true,\n                        \"current\": true,\n                        \"\
+    hideEmpty\": true,\n                        \"hideZero\": true,\n            \
+    \            \"max\": false,\n                        \"min\": false,\n      \
+    \                  \"show\": true,\n                        \"total\": true,\n\
+    \                        \"values\": true\n                    },\n          \
+    \          \"lines\": true,\n                    \"linewidth\": 1,\n         \
+    \           \"links\": [],\n                    \"nullPointMode\": \"null as zero\"\
+    ,\n                    \"paceLength\": 10,\n                    \"percentage\"\
+    : false,\n                    \"pointradius\": 5,\n                    \"points\"\
+    : false,\n                    \"renderer\": \"flot\",\n                    \"\
+    seriesOverrides\": [],\n                    \"spaceLength\": 10,\n           \
+    \         \"span\": 2,\n                    \"stack\": true,\n               \
+    \     \"steppedLine\": false,\n                    \"targets\": [\n          \
+    \              {\n                            \"expr\": \"sum(increase(grpc_server_handled_total{container=\\\
+    \"argocd-server\\\",grpc_service=\\\"version.VersionService\\\",namespace=~\\\"\
+    $namespace\\\"}[$interval])) by (grpc_code, grpc_method)\",\n                \
+    \            \"format\": \"time_series\",\n                            \"intervalFactor\"\
+    : 1,\n                            \"legendFormat\": \"{{grpc_code}},{{grpc_method}}\"\
+    ,\n                            \"refId\": \"A\"\n                        }\n \
+    \                   ],\n                    \"thresholds\": [],\n            \
+    \        \"timeFrom\": null,\n                    \"timeRegions\": [],\n     \
+    \               \"timeShift\": null,\n                    \"title\": \"VersionService\
+    \ Requests\",\n                    \"tooltip\": {\n                        \"\
+    shared\": true,\n                        \"sort\": 0,\n                      \
+    \  \"value_type\": \"individual\"\n                    },\n                  \
+    \  \"type\": \"graph\",\n                    \"xaxis\": {\n                  \
+    \      \"buckets\": null,\n                        \"mode\": \"time\",\n     \
+    \                   \"name\": null,\n                        \"show\": true,\n\
+    \                        \"values\": []\n                    },\n            \
+    \        \"yaxes\": [\n                        {\n                           \
+    \ \"format\": \"short\",\n                            \"label\": null,\n     \
+    \                       \"logBase\": 1,\n                            \"max\":\
+    \ null,\n                            \"min\": null,\n                        \
+    \    \"show\": true\n                        },\n                        {\n \
+    \                           \"format\": \"short\",\n                         \
+    \   \"label\": null,\n                            \"logBase\": 1,\n          \
+    \                  \"max\": null,\n                            \"min\": null,\n\
+    \                            \"show\": true\n                        }\n     \
+    \               ],\n                    \"yaxis\": {\n                       \
+    \ \"align\": false,\n                        \"alignLevel\": null\n          \
+    \          }\n                },\n                {\n                    \"aliasColors\"\
+    : {},\n                    \"bars\": false,\n                    \"dashLength\"\
+    : 10,\n                    \"dashes\": false,\n                    \"datasource\"\
+    : \"$datasource\",\n                    \"fill\": 1,\n                    \"gridPos\"\
+    : {\n                        \"h\": 9,\n                        \"w\": 12,\n \
+    \                       \"x\": 0,\n                        \"y\": 144\n      \
+    \              },\n                    \"id\": 50,\n                    \"legend\"\
+    : {\n                        \"alignAsTable\": true,\n                       \
+    \ \"avg\": true,\n                        \"current\": true,\n               \
+    \         \"hideEmpty\": true,\n                        \"hideZero\": true,\n\
+    \                        \"max\": false,\n                        \"min\": false,\n\
+    \                        \"show\": true,\n                        \"total\": true,\n\
+    \                        \"values\": true\n                    },\n          \
+    \          \"lines\": true,\n                    \"linewidth\": 1,\n         \
+    \           \"links\": [],\n                    \"nullPointMode\": \"null as zero\"\
+    ,\n                    \"paceLength\": 10,\n                    \"percentage\"\
+    : false,\n                    \"pointradius\": 5,\n                    \"points\"\
+    : false,\n                    \"renderer\": \"flot\",\n                    \"\
+    seriesOverrides\": [],\n                    \"spaceLength\": 10,\n           \
+    \         \"span\": 2,\n                    \"stack\": true,\n               \
+    \     \"steppedLine\": false,\n                    \"targets\": [\n          \
+    \              {\n                            \"expr\": \"sum(increase(grpc_server_handled_total{container=\\\
+    \"argocd-server\\\",grpc_service=\\\"account.AccountService\\\",namespace=~\\\"\
+    $namespace\\\"}[$interval])) by (grpc_code, grpc_method)\",\n                \
+    \            \"format\": \"time_series\",\n                            \"intervalFactor\"\
+    : 1,\n                            \"legendFormat\": \"{{grpc_code}},{{grpc_method}}\"\
+    ,\n                            \"refId\": \"A\"\n                        }\n \
+    \                   ],\n                    \"thresholds\": [],\n            \
+    \        \"timeFrom\": null,\n                    \"timeRegions\": [],\n     \
+    \               \"timeShift\": null,\n                    \"title\": \"AccountService\
+    \ Requests\",\n                    \"tooltip\": {\n                        \"\
+    shared\": true,\n                        \"sort\": 0,\n                      \
+    \  \"value_type\": \"individual\"\n                    },\n                  \
+    \  \"type\": \"graph\",\n                    \"xaxis\": {\n                  \
+    \      \"buckets\": null,\n                        \"mode\": \"time\",\n     \
+    \                   \"name\": null,\n                        \"show\": true,\n\
+    \                        \"values\": []\n                    },\n            \
+    \        \"yaxes\": [\n                        {\n                           \
+    \ \"format\": \"short\",\n                            \"label\": null,\n     \
+    \                       \"logBase\": 1,\n                            \"max\":\
+    \ null,\n                            \"min\": null,\n                        \
+    \    \"show\": true\n                        },\n                        {\n \
+    \                           \"format\": \"short\",\n                         \
+    \   \"label\": null,\n                            \"logBase\": 1,\n          \
+    \                  \"max\": null,\n                            \"min\": null,\n\
+    \                            \"show\": true\n                        }\n     \
+    \               ],\n                    \"yaxis\": {\n                       \
+    \ \"align\": false,\n                        \"alignLevel\": null\n          \
+    \          }\n                },\n                {\n                    \"aliasColors\"\
+    : {},\n                    \"bars\": false,\n                    \"dashLength\"\
+    : 10,\n                    \"dashes\": false,\n                    \"datasource\"\
+    : \"$datasource\",\n                    \"fill\": 1,\n                    \"gridPos\"\
+    : {\n                        \"h\": 9,\n                        \"w\": 12,\n \
+    \                       \"x\": 12,\n                        \"y\": 144\n     \
+    \               },\n                    \"id\": 99,\n                    \"legend\"\
+    : {\n                        \"alignAsTable\": true,\n                       \
+    \ \"avg\": true,\n                        \"current\": true,\n               \
+    \         \"hideEmpty\": true,\n                        \"hideZero\": true,\n\
+    \                        \"max\": false,\n                        \"min\": false,\n\
+    \                        \"show\": true,\n                        \"total\": true,\n\
+    \                        \"values\": true\n                    },\n          \
+    \          \"lines\": true,\n                    \"linewidth\": 1,\n         \
+    \           \"links\": [],\n                    \"nullPointMode\": \"null as zero\"\
+    ,\n                    \"paceLength\": 10,\n                    \"percentage\"\
+    : false,\n                    \"pointradius\": 5,\n                    \"points\"\
+    : false,\n                    \"renderer\": \"flot\",\n                    \"\
+    seriesOverrides\": [],\n                    \"spaceLength\": 10,\n           \
+    \         \"span\": 2,\n                    \"stack\": true,\n               \
+    \     \"steppedLine\": false,\n                    \"targets\": [\n          \
+    \              {\n                            \"expr\": \"sum(increase(grpc_server_handled_total{container=\\\
+    \"argocd-server\\\",grpc_service=\\\"settings.SettingsService\\\",namespace=~\\\
+    \"$namespace\\\"}[$interval])) by (grpc_code, grpc_method)\",\n              \
+    \              \"format\": \"time_series\",\n                            \"intervalFactor\"\
+    : 1,\n                            \"legendFormat\": \"{{grpc_code}},{{grpc_method}}\"\
+    ,\n                            \"refId\": \"A\"\n                        }\n \
+    \                   ],\n                    \"thresholds\": [],\n            \
+    \        \"timeFrom\": null,\n                    \"timeRegions\": [],\n     \
+    \               \"timeShift\": null,\n                    \"title\": \"SettingsService\
+    \ Requests\",\n                    \"tooltip\": {\n                        \"\
+    shared\": true,\n                        \"sort\": 0,\n                      \
+    \  \"value_type\": \"individual\"\n                    },\n                  \
+    \  \"type\": \"graph\",\n                    \"xaxis\": {\n                  \
+    \      \"buckets\": null,\n                        \"mode\": \"time\",\n     \
+    \                   \"name\": null,\n                        \"show\": true,\n\
+    \                        \"values\": []\n                    },\n            \
+    \        \"yaxes\": [\n                        {\n                           \
+    \ \"format\": \"short\",\n                            \"label\": null,\n     \
+    \                       \"logBase\": 1,\n                            \"max\":\
+    \ null,\n                            \"min\": null,\n                        \
+    \    \"show\": true\n                        },\n                        {\n \
+    \                           \"format\": \"short\",\n                         \
+    \   \"label\": null,\n                            \"logBase\": 1,\n          \
+    \                  \"max\": null,\n                            \"min\": null,\n\
+    \                            \"show\": true\n                        }\n     \
+    \               ],\n                    \"yaxis\": {\n                       \
+    \ \"align\": false,\n                        \"alignLevel\": null\n          \
+    \          }\n                }\n            ]\n        }\n    ],\n    \"schemaVersion\"\
+    : 27,\n    \"style\": \"dark\",\n    \"tags\": [\n        \"GitOps\"\n    ],\n\
+    \    \"templating\": {\n        \"list\": [\n            {\n                \"\
+    allValue\": \".+\",\n                \"datasource\": null,\n                \"\
+    definition\": \"label_values(argocd_cluster_info, namespace)\",\n            \
+    \    \"description\": null,\n                \"error\": null,\n              \
+    \  \"hide\": 0,\n                \"includeAll\": true,\n                \"label\"\
+    : null,\n                \"multi\": false,\n                \"name\": \"namespace\"\
+    ,\n                \"options\": [],\n                \"query\": \"label_values(argocd_cluster_info,\
+    \ namespace)\",\n                \"refresh\": 0,\n                \"regex\": \"\
+    \",\n                \"skipUrlSync\": false,\n                \"sort\": 1,\n \
+    \               \"tagValuesQuery\": \"\",\n                \"tags\": [],\n   \
+    \             \"tagsQuery\": \"\",\n                \"type\": \"query\",\n   \
+    \             \"useTags\": false\n            },\n            {\n            \
+    \    \"allValue\": \".+\",\n                \"current\": {\n                 \
+    \   \"selected\": true,\n                    \"text\": \"All\",\n            \
+    \        \"value\": \"$__all\"\n                },\n                \"datasource\"\
+    : null,\n                \"definition\": \"label_values(argocd_cluster_info, server)\"\
+    ,\n                \"description\": null,\n                \"error\": null,\n\
+    \                \"hide\": 0,\n                \"includeAll\": true,\n       \
+    \         \"label\": null,\n                \"multi\": false,\n              \
+    \  \"name\": \"cluster\",\n                \"options\": [],\n                \"\
+    query\": \"label_values(argocd_cluster_info, server)\",\n                \"refresh\"\
+    : 1,\n                \"regex\": \"\",\n                \"skipUrlSync\": false,\n\
+    \                \"sort\": 2,\n                \"tagValuesQuery\": \"\",\n   \
+    \             \"tags\": [],\n                \"tagsQuery\": \"\",\n          \
+    \      \"type\": \"query\",\n                \"useTags\": false\n            },\n\
+    \            {\n                \"auto\": true,\n                \"auto_count\"\
+    : 30,\n                \"auto_min\": \"1m\",\n                \"current\": {\n\
+    \                    \"selected\": false,\n                    \"text\": \"auto\"\
+    ,\n                    \"value\": \"$__auto_interval_interval\"\n            \
+    \    },\n                \"hide\": 0,\n                \"label\": null,\n    \
+    \            \"name\": \"interval\",\n                \"options\": [\n       \
+    \             {\n                        \"selected\": true,\n               \
+    \         \"text\": \"auto\",\n                        \"value\": \"$__auto_interval_interval\"\
+    \n                    },\n                    {\n                        \"selected\"\
+    : false,\n                        \"text\": \"1m\",\n                        \"\
+    value\": \"1m\"\n                    },\n                    {\n             \
+    \           \"selected\": false,\n                        \"text\": \"5m\",\n\
+    \                        \"value\": \"5m\"\n                    },\n         \
+    \           {\n                        \"selected\": false,\n                \
+    \        \"text\": \"10m\",\n                        \"value\": \"10m\"\n    \
+    \                },\n                    {\n                        \"selected\"\
+    : false,\n                        \"text\": \"30m\",\n                       \
+    \ \"value\": \"30m\"\n                    },\n                    {\n        \
+    \                \"selected\": false,\n                        \"text\": \"1h\"\
+    ,\n                        \"value\": \"1h\"\n                    },\n       \
+    \             {\n                        \"selected\": false,\n              \
+    \          \"text\": \"2h\",\n                        \"value\": \"2h\"\n    \
+    \                },\n                    {\n                        \"selected\"\
+    : false,\n                        \"text\": \"4h\",\n                        \"\
+    value\": \"4h\"\n                    },\n                    {\n             \
+    \           \"selected\": false,\n                        \"text\": \"8h\",\n\
+    \                        \"value\": \"8h\"\n                    }\n          \
+    \      ],\n                \"query\": \"1m,5m,10m,30m,1h,2h,4h,8h\",\n       \
+    \         \"refresh\": 2,\n                \"skipUrlSync\": false,\n         \
+    \       \"type\": \"interval\"\n            }\n        ]\n    },\n    \"time\"\
+    : {\n        \"from\": \"now-6h\",\n        \"to\": \"now\"\n    },\n    \"timepicker\"\
+    : {},\n    \"timezone\": \"\",\n    \"title\": \"GitOps / gRPC Services\",\n \
+    \   \"uid\": \"K1hnzyb6z\",\n    \"version\": 10\n}"
+kind: ConfigMap
+metadata:
+  labels:
+    console.openshift.io/dashboard: 'true'
+    operator.argoproj.io/tracked-by: argocd
+  name: gitops-grpc
+  namespace: openshift-config-managed

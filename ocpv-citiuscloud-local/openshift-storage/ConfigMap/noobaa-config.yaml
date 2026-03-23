@@ -1,0 +1,12 @@
+apiVersion: v1
+data:
+  DISABLE_DEV_RANDOM_SEED: 'true'
+  NOOBAA_DISABLE_COMPRESSION: 'false'
+  NOOBAA_LOG_COLOR: 'true'
+  NOOBAA_LOG_LEVEL: default_level
+kind: ConfigMap
+metadata:
+  labels:
+    app: noobaa
+  name: noobaa-config
+  namespace: openshift-storage

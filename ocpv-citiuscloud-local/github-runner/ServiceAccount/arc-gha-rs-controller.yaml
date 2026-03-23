@@ -1,0 +1,14 @@
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: arc
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: gha-rs-controller
+    app.kubernetes.io/namespace: github-runner
+    app.kubernetes.io/part-of: gha-rs-controller
+    app.kubernetes.io/version: 0.13.1
+    helm.sh/chart: gha-rs-controller-0.13.1
+  name: arc-gha-rs-controller
+  namespace: github-runner

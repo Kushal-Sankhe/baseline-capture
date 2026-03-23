@@ -1,0 +1,16 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels:
+    app: elastic-apm-demo
+  name: elastic-apm-demo
+  namespace: elastic-apm-poc
+spec:
+  host: elastic-apm-demo-elastic-apm-poc.apps.ocpv.citiuscloud.local
+  port:
+    targetPort: 8080
+  tls: {}
+  to:
+    kind: Service
+    name: elastic-apm-demo
+    weight: 100

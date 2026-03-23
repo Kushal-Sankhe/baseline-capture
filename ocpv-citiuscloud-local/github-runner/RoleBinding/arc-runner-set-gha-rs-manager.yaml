@@ -1,0 +1,23 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    actions.github.com/scale-set-name: arc-runner-set
+    actions.github.com/scale-set-namespace: github-runner
+    app.kubernetes.io/component: manager-role-binding
+    app.kubernetes.io/instance: arc-runner-set
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: arc-runner-set
+    app.kubernetes.io/part-of: gha-rs
+    app.kubernetes.io/version: 0.13.1
+    helm.sh/chart: gha-rs-0.13.1
+  name: arc-runner-set-gha-rs-manager
+  namespace: github-runner
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: arc-runner-set-gha-rs-manager
+subjects:
+- kind: ServiceAccount
+  name: arc-gha-rs-controller
+  namespace: github-runner

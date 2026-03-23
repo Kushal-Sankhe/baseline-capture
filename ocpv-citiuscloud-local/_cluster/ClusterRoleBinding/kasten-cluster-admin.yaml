@@ -1,0 +1,30 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: kasten-cluster-admin
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+- kind: ServiceAccount
+  name: controllermanager-svc
+  namespace: kasten-io
+- kind: ServiceAccount
+  name: dashboardbff-svc
+  namespace: kasten-io
+- kind: ServiceAccount
+  name: executor-svc
+  namespace: kasten-io
+- kind: ServiceAccount
+  name: kanister-svc
+  namespace: kasten-io

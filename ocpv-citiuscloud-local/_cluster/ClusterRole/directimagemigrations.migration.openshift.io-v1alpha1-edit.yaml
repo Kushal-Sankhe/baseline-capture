@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-77653c775e59f8f9-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: directimagemigrations.migration.openshift.io-v1alpha1-edit
+rules:
+- apiGroups:
+  - migration.openshift.io
+  resources:
+  - directimagemigrations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

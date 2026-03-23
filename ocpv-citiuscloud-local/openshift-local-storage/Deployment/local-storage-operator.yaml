@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    olm.deployment-spec-hash: aAu9GnclZ4SnclNpDl1IHGX3WqjX1WY009yxRS
+    olm.managed: 'true'
+    olm.owner: local-storage-operator.v4.19.0-202602262001
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-local-storage
+    operators.coreos.com/local-storage-operator.openshift-local-storage: ''
+  name: local-storage-operator
+  namespace: openshift-local-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: local-storage-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: DISKMAKER_IMAGE
+          value: registry.redhat.io/openshift4/ose-local-storage-diskmaker-rhel9@sha256:5306e6aa51b219d20c09934a30c48a84eb5bcb9a5543cee35eacf08de9cd9943
+        - name: KUBE_RBAC_PROXY_IMAGE
+          value: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:713984db2494024559a3aaa97c250fee019c715b7496cc6ce40391e455977098
+        - name: PRIORITY_CLASS_NAME
+          value: openshift-user-critical
+        - name: MUSTGATHER_IMAGE
+          value: registry.redhat.io/openshift4/ose-local-storage-mustgather-rhel9@sha256:11d659b36cfbd75901153b30a145676ffb659f298dd7bcbf7602006534197ff5
+        - name: OPERATOR_CONDITION_NAME
+          value: local-storage-operator.v4.19.0-202602262001
+        envFrom: []
+        image: registry.redhat.io/openshift4/ose-local-storage-rhel9-operator@sha256:618341486d0ba5ad48e82dc3890bb1b7de316a6464c5a6d876ecd25b95ca64cb
+        livenessProbe: null
+        name: local-storage-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: local-storage-operator
+      volumes: []

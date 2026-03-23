@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-d532fa1ff97a0484-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: schedules.velero.io-v1-admin
+rules:
+- apiGroups:
+  - velero.io
+  resources:
+  - schedules
+  verbs:
+  - '*'

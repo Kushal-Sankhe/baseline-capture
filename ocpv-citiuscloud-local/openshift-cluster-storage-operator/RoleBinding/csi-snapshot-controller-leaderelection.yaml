@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels: {}
+  name: csi-snapshot-controller-leaderelection
+  namespace: openshift-cluster-storage-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: csi-snapshot-controller-leaderelection
+subjects:
+- kind: ServiceAccount
+  name: csi-snapshot-controller
+  namespace: openshift-cluster-storage-operator

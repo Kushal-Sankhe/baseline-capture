@@ -1,0 +1,13 @@
+apiVersion: v1
+data:
+  additional-cert-acceptance-cond.json: "[{\n  \"commonNamePrefix\":\"system:multus\"\
+    ,\n  \"organizations\": [\"system:multus\"],\n  \"groups\": [\"system:nodes\"\
+    , \"system:multus\", \"system:authenticated\"],\n  \"userPrefixes\": [\"system:node\"\
+    , \"system:multus\"]\n}]\n"
+  additional-pod-admission-cond.json: "[{\n  \"commonNamePrefix\":\"system:multus\"\
+    ,\n  \"allowedPodAnnotations\": [\"k8s.v1.cni.cncf.io/network-status\"]\n}]\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: ovnkube-identity-cm
+  namespace: openshift-network-node-identity

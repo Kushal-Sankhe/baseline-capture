@@ -1,0 +1,523 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: openshift-storage-operatorgroup
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-storage
+  name: olm.og.openshift-storage-operatorgroup.edit-cpXm4WrxA0VaOMEMY7qFwgUwG04ct5c0i8nRqw
+rules:
+- apiGroups:
+  - noobaa.io
+  resources:
+  - bucketclasses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ramendr.openshift.io
+  resources:
+  - recipes
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephnfses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csi.ceph.io
+  resources:
+  - cephconnections
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephobjectrealms
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - noobaa.io
+  resources:
+  - backingstores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - storageclusterpeers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephbucketnotifications
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csiaddons.openshift.io
+  resources:
+  - networkfences
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - storageconsumers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - replication.storage.openshift.io
+  resources:
+  - volumereplications
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csiaddons.openshift.io
+  resources:
+  - csiaddonsnodes
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephfilesystemmirrors
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephbuckettopics
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csi.ceph.io
+  resources:
+  - clientprofiles
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - scheduledbackups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephclients
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - noobaa.io
+  resources:
+  - namespacestores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - storageclusters
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephobjectzones
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - backups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - publications
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephobjectstores
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - clusterimagecatalogs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - objectbucket.io
+  resources:
+  - objectbucketclaims
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csi.ceph.io
+  resources:
+  - operatorconfigs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csiaddons.openshift.io
+  resources:
+  - reclaimspacejobs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csi.ceph.io
+  resources:
+  - clientprofilemappings
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csi.ceph.io
+  resources:
+  - drivers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephblockpoolradosnamespaces
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - storageautoscalers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - replication.storage.openshift.io
+  resources:
+  - volumegroupreplications
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - storageclients
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephcosidrivers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csiaddons.openshift.io
+  resources:
+  - networkfenceclasses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - objectbucket.io
+  resources:
+  - objectbuckets
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephfilesystems
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - imagecatalogs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephfilesystemsubvolumegroups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csiaddons.openshift.io
+  resources:
+  - encryptionkeyrotationcronjobs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - clusters
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - noobaa.io
+  resources:
+  - noobaas
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ocs.openshift.io
+  resources:
+  - ocsinitializations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csiaddons.openshift.io
+  resources:
+  - encryptionkeyrotationjobs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - csiaddons.openshift.io
+  resources:
+  - reclaimspacecronjobs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephobjectzonegroups
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - replication.storage.openshift.io
+  resources:
+  - volumegroupreplicationcontents
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - replication.storage.openshift.io
+  resources:
+  - volumegroupreplicationclasses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - replication.storage.openshift.io
+  resources:
+  - volumereplicationclasses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephblockpools
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephrbdmirrors
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - noobaa.io
+  resources:
+  - noobaaaccounts
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - poolers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephobjectstoreusers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephclusters
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - databases
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - subscriptions
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

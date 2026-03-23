@@ -1,0 +1,164 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels: {}
+  name: openshift-storage.cephfs.csi.ceph.com-nodeplugin
+  namespace: openshift-storage
+spec:
+  selector:
+    matchLabels:
+      app: openshift-storage.cephfs.csi.ceph.com-nodeplugin
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.podIP
+        - name: NODE_ID
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        image: registry.redhat.io/odf4/cephcsi-rhel9@sha256:7fd1a528cd268be7ffc7d5b000d309526533f8036201e21c1684f3dc34dab75b
+        livenessProbe: null
+        name: csi-cephfsplugin
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: true
+          capabilities:
+            add:
+            - SYS_ADMIN
+            drop:
+            - All
+          privileged: true
+        volumeMounts:
+        - mountPath: /dev
+          name: host-dev
+        - mountPath: /sys
+          name: host-sys
+        - mountPath: /run/mount
+          name: host-run-mount
+        - mountPath: /lib/modules
+          name: lib-modules
+          readOnly: true
+        - mountPath: /tmp/csi/keys
+          name: keys-tmp-dir
+        - mountPath: /csi
+          name: plugin-dir
+        - mountPath: /etc/ceph-csi-config
+          name: ceph-csi-config
+        - mountPath: /var/lib/kubelet/plugins
+          mountPropagation: Bidirectional
+          name: plugin-mount-dir
+        - mountPath: /var/lib/kubelet/pods
+          mountPropagation: Bidirectional
+          name: pods-mount-dir
+        - mountPath: /etc/selinux
+          name: etc-selinux
+          readOnly: true
+        - mountPath: /csi/mountinfo
+          name: ceph-csi-mountinfo
+        - mountPath: /csi-logs
+          name: logs-dir
+      - env: []
+        image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:0e26d59e58c16e076d8e8e5dc81b5a77165461291866cfb9588f8381a602239a
+        livenessProbe: null
+        name: driver-registrar
+        readinessProbe: null
+        resources: {}
+        securityContext:
+          capabilities:
+            drop:
+            - All
+          privileged: true
+        volumeMounts:
+        - mountPath: /csi
+          name: plugin-dir
+        - mountPath: /registration
+          name: registration-dir
+      - env: []
+        image: registry.redhat.io/odf4/cephcsi-rhel9@sha256:7fd1a528cd268be7ffc7d5b000d309526533f8036201e21c1684f3dc34dab75b
+        livenessProbe: null
+        name: log-rotator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 100m
+            memory: 32Mi
+        securityContext:
+          capabilities:
+            drop:
+            - All
+          privileged: true
+        volumeMounts:
+        - mountPath: /csi-logs
+          name: logs-dir
+        - mountPath: /logrotate-config
+          name: log-rotate-dir
+      securityContext: {}
+      serviceAccountName: ceph-csi-cephfs-nodeplugin-sa
+      volumes:
+      - hostPath:
+          path: /dev
+          type: ''
+        name: host-dev
+      - hostPath:
+          path: /sys
+          type: ''
+        name: host-sys
+      - hostPath:
+          path: /run/mount
+          type: ''
+        name: host-run-mount
+      - hostPath:
+          path: /lib/modules
+          type: ''
+        name: lib-modules
+      - emptyDir:
+          medium: Memory
+        name: keys-tmp-dir
+      - configMap:
+          defaultMode: 420
+          name: ceph-csi-config
+        name: ceph-csi-config
+      - hostPath:
+          path: /var/lib/kubelet/plugins/openshift-storage.cephfs.csi.ceph.com
+          type: DirectoryOrCreate
+        name: plugin-dir
+      - hostPath:
+          path: /var/lib/kubelet/plugins
+          type: Directory
+        name: plugin-mount-dir
+      - hostPath:
+          path: /var/lib/kubelet/pods
+          type: Directory
+        name: pods-mount-dir
+      - hostPath:
+          path: /var/lib/kubelet/plugins_registry
+          type: Directory
+        name: registration-dir
+      - hostPath:
+          path: /var/lib/kubelet/plugins/openshift-storage.cephfs.csi.ceph.com/mountinfo
+          type: DirectoryOrCreate
+        name: ceph-csi-mountinfo
+      - hostPath:
+          path: /etc/selinux
+          type: ''
+        name: etc-selinux
+      - hostPath:
+          path: /var/lib/cephcsi/openshift-storage.cephfs.csi.ceph.com-nodeplugin
+          type: DirectoryOrCreate
+        name: logs-dir
+      - configMap:
+          defaultMode: 420
+          name: openshift-storage.cephfs.csi.ceph.com-logrotate-config
+        name: log-rotate-dir

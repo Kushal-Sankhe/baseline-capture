@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: elasticsearch
+  name: elasticsearch
+  namespace: infrabot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elasticsearch
+  serviceName: elasticsearch
+  template:
+    spec:
+      containers:
+      - env:
+        - name: ES_JAVA_OPTS
+          value: -Xmx2g -Xms2g
+        - name: discovery.type
+          value: single-node
+        - name: ELASTIC_PASSWORD
+          value: OVXvhrl3gnxiPprLfwGA
+        - name: xpack.security.enabled
+          value: 'true'
+        - name: xpack.license.self_generated.type
+          value: basic
+        - name: xpack.security.transport.ssl.enabled
+          value: 'false'
+        - name: xpack.ml.enabled
+          value: 'false'
+        - name: xpack.monitoring.enabled
+          value: 'false'
+        - name: xpack.watcher.enabled
+          value: 'false'
+        - name: xpack.graph.enabled
+          value: 'false'
+        image: citiusdockerpro/elasticsearch:1.0.24
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            httpHeaders:
+            - name: Authorization
+              value: Basic ZWxhc3RpYzpPVlh2aHJsM2dueGlQcHJMZndHQQ==
+            path: /_cluster/health
+            port: 9200
+            scheme: HTTP
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: elasticsearch
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            httpHeaders:
+            - name: Authorization
+              value: Basic ZWxhc3RpYzpPVlh2aHJsM2dueGlQcHJMZndHQQ==
+            path: /_cluster/health
+            port: 9200
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: '1'
+            memory: 4Gi
+          requests:
+            cpu: 500m
+            memory: 2Gi
+        securityContext: {}
+        volumeMounts:
+        - mountPath: /usr/share/elasticsearch/data
+          name: elasticsearch-storage
+      securityContext: {}
+      serviceAccountName: elasticsearch-sa
+      volumes: []
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      creationTimestamp: null
+      name: elasticsearch-storage
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 10Gi
+      volumeMode: Filesystem
+    status:
+      phase: Pending

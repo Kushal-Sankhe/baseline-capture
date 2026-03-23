@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  labels: {}
+  name: kiwi-web-k8s
+  namespace: virtual-machines
+spec:
+  host: k8s-web.apps.ocpv.citiuscloud.local
+  port:
+    targetPort: 3306
+  tls: {}
+  to:
+    kind: Service
+    name: k8s-web
+    weight: 100

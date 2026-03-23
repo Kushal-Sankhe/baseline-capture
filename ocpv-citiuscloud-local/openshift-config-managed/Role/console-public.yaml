@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels: {}
+  name: console-public
+  namespace: openshift-config-managed
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - console-public
+  resources:
+  - configmaps
+  verbs:
+  - get

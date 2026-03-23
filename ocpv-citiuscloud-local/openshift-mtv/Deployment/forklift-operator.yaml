@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    control-plane: controller-manager
+    olm.deployment-spec-hash: 6f6CABvZjBA40K7VnP49zJaXrbVW6ZfOA0TQ2c
+    olm.managed: 'true'
+    olm.owner: mtv-operator.v2.10.4
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-mtv
+    operators.coreos.com/mtv-operator.openshift-mtv: ''
+  name: forklift-operator
+  namespace: openshift-mtv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: forklift
+      name: controller-manager
+  template:
+    spec:
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.annotations['olm.targetNamespaces']
+        - name: ANSIBLE_GATHERING
+          value: explicit
+        - name: CONTROLLER_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-controller-rhel9@sha256:ba34dbb7da0010d21f91aebf93a68a9641f11e3321208bd16fab61a5656afd81
+        - name: API_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-api-rhel9@sha256:d1a1713a6603b2d78938c831b79f335a052e815895c33daafb4cb5ed3ef5ad5e
+        - name: MUST_GATHER_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-must-gather-rhel8@sha256:864334cf0aeb50776493c877b145893ca93aa7bf6774cd22bdbe7e34eab7f75a
+        - name: UI_PLUGIN_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-console-plugin-rhel9@sha256:01a8e30cb20fbb858a188ec491eaffc37e6fc587249eeadb7be144ecaad45e9b
+        - name: CLI_DOWNLOAD_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-cli-download-rhel9@sha256:901685e6d2142792fabc52004a46d4f22c439e650062c5e10ddc6e6153cf13e8
+        - name: VALIDATION_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-validation-rhel9@sha256:3d220082743208895eebacfc998636368966431403518189ff82e542b31c5ba9
+        - name: VIRT_V2V_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-virt-v2v-rhel10@sha256:712f92267606e66909a77ec84252ee1a2bb7367a82bc907af840796fbc9f3f41
+        - name: VIRT_V2V_DONT_REQUEST_KVM
+        - name: SNAPSHOT_REMOVAL_TIMEOUT
+        - name: SNAPSHOT_STATUS_CHECK_RATE
+        - name: CLEANUP_RETRIES
+        - name: CDI_EXPORT_TOKEN_TTL
+        - name: FILESYSTEM_OVERHEAD
+        - name: BLOCK_OVERHEAD
+        - name: POPULATOR_CONTROLLER_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-populator-controller-rhel9@sha256:6d274c078bcbab2dbf7137b60913eed742456c94a443c14706f1edf8a6e97e92
+        - name: OVIRT_POPULATOR_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-rhv-populator-rhel8@sha256:e142b00d20cc17b8f48121e01910564e839e215b676220d0cae4a3a6892ba447
+        - name: OPENSTACK_POPULATOR_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-openstack-populator-rhel9@sha256:76a4eb560779e8e60b90badfb85d536a4d89b95ad650d472b3fd45f5b75c48c6
+        - name: OVA_PROVIDER_SERVER_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-ova-provider-server-rhel9@sha256:9e81e25ab6d1f2fcfaa0e5f41bb212681bd97dbbb63cb5dc63fe7bbd551b7a3e
+        - name: OVA_PROXY_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-ova-proxy-rhel9@sha256:71a6da289042925d94235be1d04472cac82e5777db08d979763e3d24ab4c5277
+        - name: OVIRT_OS_MAP
+        - name: VSPHERE_OS_MAP
+        - name: VIRT_CUSTOMIZE_MAP
+        - name: VSPHERE_XCOPY_VOLUME_POPULATOR_IMAGE
+          value: registry.redhat.io/migration-toolkit-virtualization/mtv-vsphere-xcopy-volume-populator-rhel9@sha256:f889841edf6264b6c6f9fd000e4c57d7ff8ab2a79d6701c58348b60c658b26e0
+        - name: OPERATOR_CONDITION_NAME
+          value: mtv-operator.v2.10.4
+        envFrom: []
+        image: registry.redhat.io/migration-toolkit-virtualization/mtv-rhel9-operator@sha256:5c7663853f24538d9a15a0c3dd648279a2da9a328d2af0c467357e1c6ae060e5
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 6789
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: forklift-operator
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 6789
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: forklift-operator
+      volumes: []

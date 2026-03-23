@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels: {}
+  name: insights-operator
+  namespace: openshift-config
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - pull-secret
+  - support
+  resources:
+  - secrets
+  verbs:
+  - get
+  - update

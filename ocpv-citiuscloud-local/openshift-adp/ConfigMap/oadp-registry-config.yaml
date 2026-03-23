@@ -1,0 +1,8 @@
+apiVersion: v1
+data:
+  infrabot-dpa-1: oadp-infrabot-dpa-1-aws-registry-route
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: oadp-registry-config
+  namespace: openshift-adp

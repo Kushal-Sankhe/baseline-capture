@@ -1,0 +1,10 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: compliance-operator-group
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: infrabot2
+  name: olm.og.compliance-operator-group.admin-13mKgADtE4ZAIWLfYT658YL9TNxqWBXOZsTR3N
+rules: null

@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-5fa07b298ab1dd47-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: aaqs.aaq.kubevirt.io-v1alpha1-crdview
+rules:
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - aaqs.aaq.kubevirt.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get

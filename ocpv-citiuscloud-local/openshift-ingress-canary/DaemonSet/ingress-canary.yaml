@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    ingress.openshift.io/canary: canary_controller
+  name: ingress-canary
+  namespace: openshift-ingress-canary
+spec:
+  selector:
+    matchLabels:
+      ingresscanary.operator.openshift.io/daemonset-ingresscanary: canary_controller
+  template:
+    spec:
+      containers:
+      - env:
+        - name: TLS_CERT
+          value: /etc/tls-cert/tls.crt
+        - name: TLS_KEY
+          value: /etc/tls-cert/tls.key
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:78d8f4cc34dac0972e847d4a38ba66e036733952910841a71123bd406a619943
+        livenessProbe: null
+        name: serve-healthcheck-canary
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - mountPath: /etc/tls-cert
+          name: cert
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: default
+      volumes:
+      - name: cert
+        secret:
+          defaultMode: 272
+          secretName: canary-serving-cert

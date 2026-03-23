@@ -1,0 +1,647 @@
+apiVersion: v1
+data:
+  openshift-logging.json: "{\n  \"annotations\": {\n    \"list\": [\n      {\n   \
+    \     \"builtIn\": 1,\n        \"datasource\": {\n          \"type\": \"grafana\"\
+    ,\n          \"uid\": \"-- Grafana --\"\n        },\n        \"enable\": true,\n\
+    \        \"hide\": true,\n        \"iconColor\": \"rgba(0, 211, 255, 1)\",\n \
+    \       \"name\": \"Annotations & Alerts\",\n        \"target\": {\n         \
+    \ \"limit\": 100,\n          \"matchAny\": false,\n          \"tags\": [],\n \
+    \         \"type\": \"dashboard\"\n        },\n        \"type\": \"dashboard\"\
+    \n      }\n    ]\n  },\n  \"description\": \"\",\n  \"editable\": true,\n  \"\
+    fiscalYearStartMonth\": 0,\n  \"graphTooltip\": 0,\n  \"id\": 7,\n  \"iteration\"\
+    : 1657216039081,\n  \"links\": [],\n  \"liveNow\": false,\n  \"panels\": [\n \
+    \   {\n      \"collapsed\": true,\n      \"gridPos\": {\n        \"h\": 1,\n \
+    \       \"w\": 24,\n        \"x\": 0,\n        \"y\": 0\n      },\n      \"id\"\
+    : 41,\n      \"panels\": [\n        {\n          \"fieldConfig\": {\n        \
+    \    \"defaults\": {\n              \"color\": {\n                \"mode\": \"\
+    continuous-GrYlRd\"\n              },\n              \"mappings\": [],\n     \
+    \         \"thresholds\": {\n                \"mode\": \"absolute\",\n       \
+    \         \"steps\": [\n                  {\n                    \"color\": \"\
+    green\"\n                  },\n                  {\n                    \"color\"\
+    : \"red\",\n                    \"value\": 80\n                  }\n         \
+    \       ]\n              },\n              \"unit\": \"bytes\"\n            },\n\
+    \            \"overrides\": []\n          },\n          \"gridPos\": {\n     \
+    \       \"h\": 7,\n            \"w\": 8,\n            \"x\": 0,\n            \"\
+    y\": 1\n          },\n          \"id\": 1008,\n          \"options\": {\n    \
+    \        \"orientation\": \"auto\",\n            \"reduceOptions\": {\n      \
+    \        \"calcs\": [\"lastNotNull\"],\n              \"fields\": \"\",\n    \
+    \          \"values\": false\n            },\n            \"stack\": false,\n\
+    \            \"showThresholdLabels\": false,\n            \"showThresholdMarkers\"\
+    : true,\n            \"alertThreshold\": false\n          },\n          \"pluginVersion\"\
+    : \"8.5.0\",\n          \"targets\": [\n            {\n              \"expr\"\
+    : \"sum by(namespace, app_kubernetes_io_instance) (rate(vector_component_received_bytes_total{component_kind=\\\
+    \"source\\\", component_type!=\\\"internal_metrics\\\"}[5m]))\",\n           \
+    \   \"legendFormat\": \"{{namespace}}/{{app_kubernetes_io_instance}}\",\n    \
+    \          \"interval\": \"\",\n              \"exemplar\": true,\n          \
+    \    \"datasource\": \"${datasource}\",\n              \"editorMode\": \"builder\"\
+    ,\n              \"range\": true,\n              \"refId\": \"A\"\n          \
+    \  }\n          ],\n          \"title\": \"Log collection rate (5m avg)\",\n \
+    \         \"type\": \"graph\",\n          \"span\": 6,\n          \"renderer\"\
+    : \"flot\",\n          \"yaxes\": [\n            {\n              \"label\": null,\n\
+    \              \"show\": true,\n              \"logBase\": 1,\n              \"\
+    min\": null,\n              \"max\": null,\n              \"format\": \"Bps\"\
+    ,\n              \"$$hashKey\": \"object:332\"\n            },\n            {\n\
+    \              \"label\": null,\n              \"show\": false,\n            \
+    \  \"logBase\": 1,\n              \"min\": null,\n              \"max\": null,\n\
+    \              \"format\": \"short\",\n              \"$$hashKey\": \"object:333\"\
+    \n            }\n          ],\n          \"xaxis\": {\n            \"show\": true,\n\
+    \            \"mode\": \"time\",\n            \"name\": null,\n            \"\
+    values\": [],\n            \"buckets\": null\n          },\n          \"yaxis\"\
+    : {\n            \"align\": false,\n            \"alignLevel\": null\n       \
+    \   },\n          \"lines\": true,\n          \"linewidth\": 1,\n          \"\
+    dashLength\": 10,\n          \"spaceLength\": 10,\n          \"pointradius\":\
+    \ 2,\n          \"legend\": {\n            \"show\": true,\n            \"values\"\
+    : false,\n            \"min\": false,\n            \"max\": false,\n         \
+    \   \"current\": false,\n            \"total\": false,\n            \"avg\": false,\n\
+    \            \"rightSide\": false,\n            \"hideEmpty\": false,\n      \
+    \      \"hideZero\": false\n          },\n          \"nullPointMode\": \"null\"\
+    ,\n          \"tooltip\": {\n            \"value_type\": \"individual\",\n   \
+    \         \"shared\": true,\n            \"sort\": 0\n          },\n         \
+    \ \"aliasColors\": {},\n          \"seriesOverrides\": [],\n          \"thresholds\"\
+    : [],\n          \"timeRegions\": [],\n          \"fill\": 0,\n          \"fillGradient\"\
+    : 0,\n          \"dashes\": false,\n          \"hiddenSeries\": false,\n     \
+    \     \"points\": false,\n          \"bars\": false,\n          \"stack\": false,\n\
+    \          \"percentage\": false,\n          \"steppedLine\": false,\n       \
+    \   \"datasource\": null\n        },\n        {\n          \"fieldConfig\": {\n\
+    \            \"defaults\": {\n              \"color\": {\n                \"mode\"\
+    : \"continuous-GrYlRd\"\n              },\n              \"mappings\": [],\n \
+    \             \"thresholds\": {\n                \"mode\": \"absolute\",\n   \
+    \             \"steps\": [\n                  {\n                    \"color\"\
+    : \"green\"\n                  },\n                  {\n                    \"\
+    color\": \"red\",\n                    \"value\": 80\n                  }\n  \
+    \              ]\n              },\n              \"unit\": \"bytes\"\n      \
+    \      },\n            \"overrides\": []\n          },\n          \"gridPos\"\
+    : {\n            \"h\": 7,\n            \"w\": 8,\n            \"x\": 0,\n   \
+    \         \"y\": 1\n          },\n          \"id\": 1008,\n          \"options\"\
+    : {\n            \"orientation\": \"auto\",\n            \"reduceOptions\": {\n\
+    \              \"calcs\": [\"lastNotNull\"],\n              \"fields\": \"\",\n\
+    \              \"values\": false\n            },\n            \"stack\": false,\n\
+    \            \"showThresholdLabels\": false,\n            \"showThresholdMarkers\"\
+    : true,\n            \"alertThreshold\": false\n          },\n          \"pluginVersion\"\
+    : \"8.5.0\",\n          \"targets\": [\n            {\n              \"expr\"\
+    : \"sum by (namespace, app_kubernetes_io_instance) (rate(vector_component_sent_bytes_total{component_kind=\\\
+    \"sink\\\", component_type!=\\\"prometheus_exporter\\\"}[5m]))\",\n          \
+    \    \"legendFormat\": \"{{namespace}}/{{app_kubernetes_io_instance}}\",\n   \
+    \           \"interval\": \"\",\n              \"exemplar\": true,\n         \
+    \     \"datasource\": \"${datasource}\",\n              \"editorMode\": \"builder\"\
+    ,\n              \"range\": true,\n              \"refId\": \"A\"\n          \
+    \  }\n          ],\n          \"title\": \"Log send rate (5m avg)\",\n       \
+    \   \"type\": \"graph\",\n          \"span\": 6,\n          \"renderer\": \"flot\"\
+    ,\n          \"yaxes\": [\n            {\n              \"label\": null,\n   \
+    \           \"show\": true,\n              \"logBase\": 1,\n              \"min\"\
+    : null,\n              \"max\": null,\n              \"format\": \"Bps\",\n  \
+    \            \"$$hashKey\": \"object:332\"\n            },\n            {\n  \
+    \            \"label\": null,\n              \"show\": false,\n              \"\
+    logBase\": 1,\n              \"min\": null,\n              \"max\": null,\n  \
+    \            \"format\": \"short\",\n              \"$$hashKey\": \"object:333\"\
+    \n            }\n          ],\n          \"xaxis\": {\n            \"show\": true,\n\
+    \            \"mode\": \"time\",\n            \"name\": null,\n            \"\
+    values\": [],\n            \"buckets\": null\n          },\n          \"yaxis\"\
+    : {\n            \"align\": false,\n            \"alignLevel\": null\n       \
+    \   },\n          \"lines\": true,\n          \"linewidth\": 1,\n          \"\
+    dashLength\": 10,\n          \"spaceLength\": 10,\n          \"pointradius\":\
+    \ 2,\n          \"legend\": {\n            \"show\": true,\n            \"values\"\
+    : false,\n            \"min\": false,\n            \"max\": false,\n         \
+    \   \"current\": false,\n            \"total\": false,\n            \"avg\": false,\n\
+    \            \"rightSide\": false,\n            \"hideEmpty\": false,\n      \
+    \      \"hideZero\": false\n          },\n          \"nullPointMode\": \"null\"\
+    ,\n          \"tooltip\": {\n            \"value_type\": \"individual\",\n   \
+    \         \"shared\": true,\n            \"sort\": 0\n          },\n         \
+    \ \"aliasColors\": {},\n          \"seriesOverrides\": [],\n          \"thresholds\"\
+    : [],\n          \"timeRegions\": [],\n          \"fill\": 0,\n          \"fillGradient\"\
+    : 0,\n          \"dashes\": false,\n          \"hiddenSeries\": false,\n     \
+    \     \"points\": false,\n          \"bars\": false,\n          \"stack\": false,\n\
+    \          \"percentage\": false,\n          \"steppedLine\": false,\n       \
+    \   \"datasource\": null\n        },\n        {\n          \"fieldConfig\": {\n\
+    \            \"defaults\": {\n              \"color\": {\n                \"mode\"\
+    : \"continuous-GrYlRd\"\n              },\n              \"mappings\": [],\n \
+    \             \"thresholds\": {\n                \"mode\": \"absolute\",\n   \
+    \             \"steps\": [\n                  {\n                    \"color\"\
+    : \"green\"\n                  },\n                  {\n                    \"\
+    color\": \"red\",\n                    \"value\": 80\n                  }\n  \
+    \              ]\n              },\n              \"unit\": \"bytes\"\n      \
+    \      },\n            \"overrides\": []\n          },\n          \"gridPos\"\
+    : {\n            \"h\": 7,\n            \"w\": 8,\n            \"x\": 0,\n   \
+    \         \"y\": 1\n          },\n          \"id\": 1008,\n          \"options\"\
+    : {\n            \"orientation\": \"auto\",\n            \"reduceOptions\": {\n\
+    \              \"calcs\": [\"lastNotNull\"],\n              \"fields\": \"\",\n\
+    \              \"values\": false\n            },\n            \"stack\": false,\n\
+    \            \"showThresholdLabels\": false,\n            \"showThresholdMarkers\"\
+    : true,\n            \"alertThreshold\": false\n          },\n          \"pluginVersion\"\
+    : \"8.5.0\",\n          \"targets\": [\n            {\n              \"expr\"\
+    : \"sum by(namespace, app_kubernetes_io_instance) (increase(vector_component_errors_total[1h]))\"\
+    ,\n              \"legendFormat\": \"{{namespace}}/{{app_kubernetes_io_instance}}\"\
+    ,\n              \"interval\": \"\",\n              \"exemplar\": true,\n    \
+    \          \"datasource\": \"${datasource}\",\n              \"editorMode\": \"\
+    builder\",\n              \"range\": true,\n              \"refId\": \"A\"\n \
+    \           }\n          ],\n          \"title\": \"Total errors last 60m\",\n\
+    \          \"type\": \"graph\",\n          \"renderer\": \"flot\",\n         \
+    \ \"yaxes\": [\n            {\n              \"label\": null,\n              \"\
+    show\": true,\n              \"logBase\": 1,\n              \"min\": null,\n \
+    \             \"max\": null,\n              \"format\": \"none\",\n          \
+    \    \"$$hashKey\": \"object:332\"\n            },\n            {\n          \
+    \    \"label\": null,\n              \"show\": false,\n              \"logBase\"\
+    : 1,\n              \"min\": null,\n              \"max\": null,\n           \
+    \   \"format\": \"short\",\n              \"$$hashKey\": \"object:333\"\n    \
+    \        }\n          ],\n          \"xaxis\": {\n            \"show\": true,\n\
+    \            \"mode\": \"time\",\n            \"name\": null,\n            \"\
+    values\": [],\n            \"buckets\": null\n          },\n          \"yaxis\"\
+    : {\n            \"align\": false,\n            \"alignLevel\": null\n       \
+    \   },\n          \"lines\": true,\n          \"linewidth\": 1,\n          \"\
+    dashLength\": 10,\n          \"spaceLength\": 10,\n          \"pointradius\":\
+    \ 2,\n          \"legend\": {\n            \"show\": true,\n            \"values\"\
+    : false,\n            \"min\": false,\n            \"max\": false,\n         \
+    \   \"current\": false,\n            \"total\": false,\n            \"avg\": false,\n\
+    \            \"rightSide\": false,\n            \"hideEmpty\": false,\n      \
+    \      \"hideZero\": false\n          },\n          \"nullPointMode\": \"null\"\
+    ,\n          \"tooltip\": {\n            \"value_type\": \"individual\",\n   \
+    \         \"shared\": true,\n            \"sort\": 0\n          },\n         \
+    \ \"aliasColors\": {},\n          \"seriesOverrides\": [],\n          \"thresholds\"\
+    : [],\n          \"timeRegions\": [],\n          \"fill\": 0,\n          \"fillGradient\"\
+    : 0,\n          \"dashes\": false,\n          \"hiddenSeries\": false,\n     \
+    \     \"points\": false,\n          \"bars\": false,\n          \"stack\": false,\n\
+    \          \"percentage\": false,\n          \"steppedLine\": false,\n       \
+    \   \"datasource\": null\n        }\n      ],\n      \"repeat\": \"datasource\"\
+    ,\n      \"showTitle\": true,\n      \"title\": \"Overview\",\n      \"type\"\
+    : \"row\"\n    },\n    {\n      \"collapsed\": true,\n      \"gridPos\": {\n \
+    \       \"h\": 1,\n        \"w\": 24,\n        \"x\": 0,\n        \"y\": 1\n \
+    \     },\n      \"id\": 50,\n      \"panels\": [\n        {\n          \"aliasColors\"\
+    : {},\n          \"bars\": false,\n          \"dashLength\": 10,\n          \"\
+    dashes\": false,\n          \"datasource\": \"${datasource}\",\n          \"fieldConfig\"\
+    : {\n            \"defaults\": {\n              \"unit\": \"bytes\"\n        \
+    \    },\n            \"overrides\": []\n          },\n          \"fill\": 1,\n\
+    \          \"fillGradient\": 0,\n          \"gridPos\": {\n            \"h\":\
+    \ 8,\n            \"w\": 12,\n            \"x\": 12,\n            \"y\": 35\n\
+    \          },\n          \"hiddenSeries\": false,\n          \"id\": 54,\n   \
+    \       \"legend\": {\n            \"avg\": false,\n            \"current\": false,\n\
+    \            \"max\": false,\n            \"min\": false,\n            \"show\"\
+    : true,\n            \"total\": false,\n            \"values\": false\n      \
+    \    },\n          \"lines\": true,\n          \"linewidth\": 1,\n          \"\
+    options\": {\n            \"alertThreshold\": true\n          },\n          \"\
+    percentage\": false,\n          \"pluginVersion\": \"8.5.0\",\n          \"pointradius\"\
+    : 2,\n          \"points\": false,\n          \"renderer\": \"flot\",\n      \
+    \    \"seriesOverrides\": [],\n          \"spaceLength\": 10,\n          \"stack\"\
+    : false,\n          \"steppedLine\": false,\n          \"targets\": [\n      \
+    \      {\n              \"datasource\": \"${datasource}\",\n              \"editorMode\"\
+    : \"code\",\n              \"expr\": \"sum by (app_kubernetes_io_instance, namespace,\
+    \ component_id, component_type)(irate(vector_component_sent_bytes_total{component_kind=\\\
+    \"sink\\\", component_type!=\\\"prometheus_exporter\\\"}[5m]))\",\n          \
+    \    \"legendFormat\": \"{{namespace}}/{{app_kubernetes_io_instance}} | Output:\
+    \ {{component_type}}\",\n              \"range\": true,\n              \"refId\"\
+    : \"A\"\n            }\n          ],\n          \"thresholds\": [],\n        \
+    \  \"timeRegions\": [],\n          \"title\": \"Rate log bytes sent per output\"\
+    ,\n          \"tooltip\": {\n            \"shared\": true,\n            \"sort\"\
+    : 0,\n            \"value_type\": \"individual\"\n          },\n          \"type\"\
+    : \"graph\",\n          \"xaxis\": {\n            \"mode\": \"time\",\n      \
+    \      \"show\": true,\n            \"values\": []\n          },\n          \"\
+    yaxes\": [\n            {\n              \"$$hashKey\": \"object:157\",\n    \
+    \          \"format\": \"bytes\",\n              \"logBase\": 1,\n           \
+    \   \"show\": true\n            },\n            {\n              \"$$hashKey\"\
+    : \"object:158\",\n              \"format\": \"short\",\n              \"logBase\"\
+    : 1,\n              \"show\": true\n            }\n          ],\n          \"\
+    yaxis\": {\n            \"align\": false\n          }\n        }\n      ],\n \
+    \     \"repeat\": \"datasource\",\n      \"showTitle\": true,\n      \"title\"\
+    : \"Outputs\",\n      \"type\": \"row\"\n    },\n    {\n      \"collapsed\": true,\n\
+    \      \"gridPos\": {\n        \"h\": 1,\n        \"w\": 24,\n        \"x\": 0,\n\
+    \        \"y\": 2\n      },\n      \"id\": 48,\n      \"panels\": [\n        {\n\
+    \          \"aliasColors\": {},\n          \"bars\": false,\n          \"dashLength\"\
+    : 10,\n          \"dashes\": false,\n          \"datasource\": \"${datasource}\"\
+    ,\n          \"format\": \"bytes\",\n          \"fill\": 1,\n          \"fillGradient\"\
+    : 0,\n          \"gridPos\": {\n            \"h\": 8,\n            \"w\": 12,\n\
+    \            \"x\": 0,\n            \"y\": 44\n          },\n          \"hiddenSeries\"\
+    : false,\n          \"id\": 35,\n          \"legend\": {\n            \"avg\"\
+    : false,\n            \"current\": false,\n            \"max\": false,\n     \
+    \       \"min\": false,\n            \"show\": true,\n            \"total\": false,\n\
+    \            \"values\": false\n          },\n          \"lines\": true,\n   \
+    \       \"linewidth\": 1,\n          \"options\": {\n            \"alertThreshold\"\
+    : true\n          },\n          \"percentage\": false,\n          \"pluginVersion\"\
+    : \"8.5.0\",\n          \"pointradius\": 2,\n          \"points\": false,\n  \
+    \        \"renderer\": \"flot\",\n          \"seriesOverrides\": [],\n       \
+    \   \"spaceLength\": 10,\n          \"stack\": false,\n          \"steppedLine\"\
+    : false,\n          \"targets\": [\n            {\n              \"datasource\"\
+    : \"${datasource}\",\n              \"editorMode\": \"code\",\n              \"\
+    expr\": \"topk(10, round(rate(log_logged_bytes_total[5m])))\",\n             \
+    \ \"legendFormat\": \"{{exported_namespace}}/{{podname}}/{{containername}}\",\n\
+    \              \"range\": true,\n              \"refId\": \"A\"\n            }\n\
+    \          ],\n          \"thresholds\": [],\n          \"timeRegions\": [],\n\
+    \          \"title\": \"Top producing containers\",\n          \"tooltip\": {\n\
+    \            \"shared\": true,\n            \"sort\": 0,\n            \"value_type\"\
+    : \"individual\"\n          },\n          \"type\": \"graph\",\n          \"xaxis\"\
+    : {\n            \"mode\": \"time\",\n            \"show\": true,\n          \
+    \  \"values\": []\n          },\n          \"yaxes\": [\n            {\n     \
+    \         \"$$hashKey\": \"object:214\",\n              \"format\": \"short\"\
+    ,\n              \"logBase\": 1,\n              \"show\": true\n            },\n\
+    \            {\n              \"$$hashKey\": \"object:215\",\n              \"\
+    format\": \"short\",\n              \"logBase\": 1,\n              \"show\": true\n\
+    \            }\n          ],\n          \"yaxis\": {\n            \"align\": false\n\
+    \          }\n        },\n        {\n          \"datasource\": \"${datasource}\"\
+    ,\n          \"fieldConfig\": {\n            \"defaults\": {\n              \"\
+    color\": {\n                \"mode\": \"thresholds\"\n              },\n     \
+    \         \"custom\": {\n                \"align\": \"auto\",\n              \
+    \  \"displayMode\": \"auto\",\n                \"filterable\": false,\n      \
+    \          \"inspect\": true\n              },\n              \"decimals\": 3,\n\
+    \              \"mappings\": [],\n              \"thresholds\": {\n          \
+    \      \"mode\": \"absolute\",\n                \"steps\": [\n               \
+    \   {\n                    \"color\": \"green\",\n                    \"value\"\
+    : 10\n                  },\n                  {\n                    \"color\"\
+    : \"red\",\n                    \"value\": 80\n                  }\n         \
+    \       ]\n              },\n              \"unit\": \"bytes\"\n            },\n\
+    \            \"overrides\": []\n          },\n          \"gridPos\": {\n     \
+    \       \"h\": 8,\n            \"w\": 12,\n            \"x\": 12,\n          \
+    \  \"y\": 44\n          },\n          \"id\": 37,\n          \"options\": {\n\
+    \            \"footer\": {\n              \"enablePagination\": false,\n     \
+    \         \"fields\": \"\",\n              \"reducer\": [\"sum\"],\n         \
+    \     \"show\": false\n            },\n            \"showHeader\": true\n    \
+    \      },\n          \"pluginVersion\": \"8.5.0\",\n          \"styles\": [\n\
+    \            {\n              \"alias\": \"Total Bytes\",\n              \"colors\"\
+    : [],\n              \"dateFormat\": \"YYYY-MM-DD HH:mm:ss\",\n              \"\
+    decimals\": 0,\n              \"link\": true,\n              \"linkTooltip\":\
+    \ \"Drill down\",\n              \"linkUrl\": \"\",\n              \"pattern\"\
+    : \"Value #A\",\n              \"thresholds\": [],\n              \"type\": \"\
+    number\",\n              \"unit\": \"short\"\n            },\n            {\n\
+    \              \"alias\": \"Namespace\",\n              \"colors\": [],\n    \
+    \          \"dateFormat\": \"YYYY-MM-DD HH:mm:ss\",\n              \"decimals\"\
+    : 0,\n              \"link\": true,\n              \"linkTooltip\": \"Drill down\
+    \ to pods\",\n              \"linkUrl\": \"\",\n              \"pattern\": \"\
+    exported_namespace\",\n              \"thresholds\": [],\n              \"type\"\
+    : \"number\",\n              \"unit\": \"short\"\n            },\n           \
+    \ {\n              \"alias\": \"Pod\",\n              \"colors\": [],\n      \
+    \        \"dateFormat\": \"YYYY-MM-DD HH:mm:ss\",\n              \"decimals\"\
+    : 0,\n              \"link\": true,\n              \"linkTooltip\": \"Drill down\
+    \ to pods\",\n              \"linkUrl\": \"\",\n              \"pattern\": \"\
+    podname\",\n              \"thresholds\": [],\n              \"type\": \"number\"\
+    ,\n              \"unit\": \"short\"\n            },\n            {\n        \
+    \      \"alias\": \"Container\",\n              \"colors\": [],\n            \
+    \  \"dateFormat\": \"YYYY-MM-DD HH:mm:ss\",\n              \"decimals\": 0,\n\
+    \              \"link\": true,\n              \"linkTooltip\": \"Drill down to\
+    \ pods\",\n              \"linkUrl\": \"\",\n              \"pattern\": \"containername\"\
+    ,\n              \"thresholds\": [],\n              \"type\": \"number\",\n  \
+    \            \"unit\": \"short\"\n            }\n          ],\n          \"targets\"\
+    : [\n            {\n              \"datasource\": \"${datasource}\",\n       \
+    \       \"editorMode\": \"code\",\n              \"exemplar\": false,\n      \
+    \        \"expr\": \"topk(10, sum(increase(log_logged_bytes_total[24h])) by (exported_namespace,\
+    \  podname, containername))\",\n              \"format\": \"table\",\n       \
+    \       \"instant\": true,\n              \"legendFormat\": \"__auto\",\n    \
+    \          \"range\": false,\n              \"refId\": \"A\"\n            }\n\
+    \          ],\n          \"title\": \"Top producing containers in last 24 hours\"\
+    ,\n          \"transformations\": [\n            {\n              \"id\": \"filterFieldsByName\"\
+    ,\n              \"options\": {\n                \"include\": {\n            \
+    \      \"names\": [\n                    \"podname\",\n                    \"\
+    Value\",\n                    \"exported_namespace\",\n                    \"\
+    containername\"\n                  ]\n                }\n              }\n   \
+    \         },\n            {\n              \"id\": \"organize\",\n           \
+    \   \"options\": {\n                \"excludeByName\": {},\n                \"\
+    indexByName\": {\n                  \"Value\": 3,\n                  \"containername\"\
+    : 2,\n                  \"exported_namespace\": 0,\n                  \"podname\"\
+    : 1\n                },\n                \"renameByName\": {\n               \
+    \   \"Value\": \"Tot. Logs Produced\",\n                  \"containername\": \"\
+    Container\",\n                  \"exported_namespace\": \"Namespace\",\n     \
+    \             \"podname\": \"Pod\"\n                }\n              }\n     \
+    \       }\n          ],\n          \"type\": \"table\"\n        }\n      ],\n\
+    \      \"showTitle\": true,\n      \"title\": \"Produced Logs\",\n      \"type\"\
+    : \"row\"\n    },\n    {\n      \"collapse\": false,\n      \"height\": \"250px\"\
+    ,\n      \"panels\": [\n        {\n          \"aliasColors\": {},\n          \"\
+    bars\": false,\n          \"dashLength\": 10,\n          \"dashes\": false,\n\
+    \          \"datasource\": 0,\n          \"fill\": 1,\n          \"fillGradient\"\
+    : 0,\n          \"gridPos\": {\n            \"h\": 7,\n            \"w\": 8,\n\
+    \            \"x\": 16,\n            \"y\": 49\n          },\n          \"hiddenSeries\"\
+    : false,\n          \"id\": 41,\n          \"legend\": {\n            \"avg\"\
+    : false,\n            \"current\": false,\n            \"max\": false,\n     \
+    \       \"min\": false,\n            \"show\": true,\n            \"total\": false,\n\
+    \            \"values\": false\n          },\n          \"lines\": true,\n   \
+    \       \"linewidth\": 1,\n          \"percentage\": false,\n          \"pluginVersion\"\
+    : \"7.1.1\",\n          \"pointradius\": 2,\n          \"points\": false,\n  \
+    \        \"renderer\": \"flot\",\n          \"seriesOverrides\": [],\n       \
+    \   \"spaceLength\": 10,\n          \"stack\": false,\n          \"steppedLine\"\
+    : false,\n          \"targets\": [\n            {\n              \"expr\": \"\
+    topk(10, round(rate(vector_component_received_event_bytes_total{component_type\
+    \ = \\\"kubernetes_logs\\\"}[5m])))\",\n              \"interval\": \"\",\n  \
+    \            \"legendFormat\": \"{{pod_namespace}}/{{pod_name}}/{{container_name}}\"\
+    ,\n              \"refId\": \"B\"\n            }\n          ],\n          \"thresholds\"\
+    : [],\n          \"timeFrom\": 0,\n          \"timeRegions\": [],\n          \"\
+    timeShift\": 0,\n          \"title\": \"Top collected containers - Bytes/Second\"\
+    ,\n          \"tooltip\": {\n            \"shared\": true,\n            \"sort\"\
+    : 0,\n            \"value_type\": \"individual\"\n          },\n          \"type\"\
+    : \"graph\",\n          \"xaxis\": {\n            \"buckets\": 0,\n          \
+    \  \"mode\": \"time\",\n            \"name\": 0,\n            \"show\": true,\n\
+    \            \"values\": []\n          },\n          \"yaxes\": [\n          \
+    \  {\n              \"format\": \"short\",\n              \"label\": 0,\n    \
+    \          \"logBase\": 1,\n              \"max\": 0,\n              \"min\":\
+    \ 0,\n              \"show\": true\n            }\n          ],\n          \"\
+    yaxis\": {\n            \"align\": false,\n            \"alignLevel\": 0\n   \
+    \       }\n        },\n        {\n          \"id\": 8,\n          \"type\": \"\
+    table\",\n          \"title\": \"Top collected containers in last 24 hours\",\n\
+    \          \"datasource\": \"${datasource}\",\n          \"pluginVersion\": \"\
+    8.5.0\",\n          \"links\": [],\n          \"fieldConfig\": {\n           \
+    \ \"defaults\": {\n              \"custom\": {\n                \"align\": \"\
+    auto\",\n                \"displayMode\": \"auto\",\n                \"inspect\"\
+    : false\n              },\n              \"mappings\": [],\n              \"thresholds\"\
+    : {\n                \"mode\": \"absolute\",\n                \"steps\": [\n \
+    \                 {\n                    \"color\": \"green\",\n             \
+    \       \"value\": null\n                  },\n                  {\n         \
+    \           \"color\": \"red\",\n                    \"value\": 80\n         \
+    \         }\n                ]\n              },\n              \"color\": {\n\
+    \                \"mode\": \"thresholds\"\n              }\n            },\n \
+    \           \"overrides\": []\n          },\n          \"targets\": [\n      \
+    \      {\n              \"expr\": \"topk(10, sum by (container_name, pod_name,\
+    \ pod_namespace) (increase(vector_component_received_event_bytes_total{component_type=\\\
+    \"kubernetes_logs\\\"}[24h]))) / 1024 / 1024\",\n              \"format\": \"\
+    table\",\n              \"instant\": true,\n              \"refId\": \"A\",\n\
+    \              \"step\": 20\n            }\n          ],\n          \"timeFrom\"\
+    : 0,\n          \"timeShift\": 0,\n          \"options\": {\n            \"showHeader\"\
+    : true,\n            \"footer\": {\n              \"show\": false,\n         \
+    \     \"reducer\": [\n                \"sum\"\n              ],\n            \
+    \  \"fields\": \"\"\n            },\n            \"frameIndex\": 1\n         \
+    \ },\n          \"thresholds\": [],\n          \"legend\": {\n            \"avg\"\
+    : false,\n            \"current\": false,\n            \"max\": false,\n     \
+    \       \"min\": false,\n            \"show\": true,\n            \"total\": false,\n\
+    \            \"values\": false\n          },\n          \"aliasColors\": {},\n\
+    \          \"bars\": false,\n          \"dashLength\": 10,\n          \"dashes\"\
+    : false,\n          \"fill\": 1,\n          \"lines\": true,\n          \"linewidth\"\
+    : 1,\n          \"percentage\": false,\n          \"pointradius\": 5,\n      \
+    \    \"points\": false,\n          \"renderer\": \"flot\",\n          \"seriesOverrides\"\
+    : [],\n          \"spaceLength\": 10,\n          \"span\": 12,\n          \"stack\"\
+    : false,\n          \"steppedLine\": false,\n          \"styles\": [\n       \
+    \     {\n              \"alias\": \"total(Mb)\",\n              \"colorMode\"\
+    : 0,\n              \"colors\": [],\n              \"dateFormat\": \"YYYY-MM-DD\
+    \ HH:mm:ss\",\n              \"decimals\": 0,\n              \"link\": true,\n\
+    \              \"linkTooltip\": \"Drill down\",\n              \"linkUrl\": \"\
+    \",\n              \"pattern\": \"Value #A\",\n              \"thresholds\": [],\n\
+    \              \"type\": \"number\",\n              \"unit\": \"short\"\n    \
+    \        },\n            {\n              \"alias\": \"namespace\",\n        \
+    \      \"colorMode\": 0,\n              \"colors\": [],\n              \"dateFormat\"\
+    : \"YYYY-MM-DD HH:mm:ss\",\n              \"decimals\": 0,\n              \"link\"\
+    : true,\n              \"linkTooltip\": \"Drill down to pods\",\n            \
+    \  \"linkUrl\": \"\",\n              \"pattern\": \"pod_namespace\",\n       \
+    \       \"thresholds\": [],\n              \"type\": \"string\",\n           \
+    \   \"unit\": \"short\"\n            },\n            {\n              \"alias\"\
+    : \"pod\",\n              \"colorMode\": 0,\n              \"colors\": [],\n \
+    \             \"dateFormat\": \"YYYY-MM-DD HH:mm:ss\",\n              \"decimals\"\
+    : 0,\n              \"link\": true,\n              \"linkTooltip\": \"Drill down\
+    \ to pods\",\n              \"linkUrl\": \"\",\n              \"pattern\": \"\
+    pod_name\",\n              \"thresholds\": [],\n              \"type\": \"number\"\
+    ,\n              \"unit\": \"short\"\n            },\n            {\n        \
+    \      \"alias\": \"container\",\n              \"colorMode\": 0,\n          \
+    \    \"colors\": [],\n              \"dateFormat\": \"YYYY-MM-DD HH:mm:ss\",\n\
+    \              \"decimals\": 0,\n              \"link\": true,\n             \
+    \ \"linkTooltip\": \"Drill down to container\",\n              \"linkUrl\": \"\
+    \",\n              \"pattern\": \"container_name\",\n              \"thresholds\"\
+    : [],\n              \"type\": \"string\",\n              \"unit\": \"short\"\n\
+    \            }\n          ],\n          \"tooltip\": {\n            \"shared\"\
+    : false,\n            \"sort\": 0,\n            \"value_type\": \"individual\"\
+    \n          },\n          \"transform\": \"table\",\n          \"yaxes\": [\n\
+    \            {\n              \"format\": \"short\",\n              \"label\"\
+    : 0,\n              \"logBase\": 1,\n              \"max\": 0,\n             \
+    \ \"min\": 0,\n              \"show\": true\n            },\n            {\n \
+    \             \"format\": \"short\",\n              \"label\": 0,\n          \
+    \    \"logBase\": 1,\n              \"max\": 0,\n              \"min\": 0,\n \
+    \             \"show\": false\n            }\n          ]\n        }\n      ],\n\
+    \      \"repeat\": 0,\n      \"repeatIteration\": 0,\n      \"repeatRowId\": 0,\n\
+    \      \"showTitle\": true,\n      \"title\": \"Collected Logs\",\n      \"type\"\
+    : \"row\",\n      \"titleSize\": \"h6\"\n    },\n    {\n      \"collapsed\": true,\n\
+    \      \"gridPos\": {\n        \"h\": 1,\n        \"w\": 24,\n        \"x\": 0,\n\
+    \        \"y\": 3\n      },\n      \"id\": 14,\n      \"panels\": [\n        {\n\
+    \          \"aliasColors\": {},\n          \"bars\": false,\n          \"dashLength\"\
+    : 10,\n          \"dashes\": false,\n          \"datasource\": \"${datasource}\"\
+    ,\n          \"fieldConfig\": {\n            \"defaults\": {\n              \"\
+    unit\": \"none\"\n            },\n            \"overrides\": []\n          },\n\
+    \          \"fill\": 1,\n          \"fillGradient\": 0,\n          \"gridPos\"\
+    : {\n            \"h\": 8,\n            \"w\": 8,\n            \"x\": 0,\n   \
+    \         \"y\": 1\n          },\n          \"hiddenSeries\": false,\n       \
+    \   \"id\": 25,\n          \"legend\": {\n            \"avg\": false,\n      \
+    \      \"current\": false,\n            \"max\": false,\n            \"min\":\
+    \ false,\n            \"show\": true,\n            \"total\": false,\n       \
+    \     \"values\": false\n          },\n          \"lines\": true,\n          \"\
+    linewidth\": 1,\n          \"options\": {\n            \"alertThreshold\": true\n\
+    \          },\n          \"percentage\": false,\n          \"pluginVersion\":\
+    \ \"8.5.0\",\n          \"pointradius\": 2,\n          \"points\": false,\n  \
+    \        \"renderer\": \"flot\",\n          \"seriesOverrides\": [],\n       \
+    \   \"spaceLength\": 10,\n          \"span\": 6,\n          \"stack\": false,\n\
+    \          \"steppedLine\": false,\n          \"targets\": [\n            {\n\
+    \              \"datasource\": \"${datasource}\",\n              \"editorMode\"\
+    : \"builder\",\n              \"expr\": \"sum by(node,namespace,pod)(node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate{container='collector'})\"\
+    ,\n              \"legendFormat\": \"{{node}}/{{namespace}}/{{pod}}\",\n     \
+    \         \"range\": true,\n              \"refId\": \"A\"\n            }\n  \
+    \        ],\n          \"thresholds\": [],\n          \"timeRegions\": [],\n \
+    \         \"title\": \"CPU\",\n          \"tooltip\": {\n            \"shared\"\
+    : true,\n            \"sort\": 0,\n            \"value_type\": \"individual\"\n\
+    \          },\n          \"type\": \"graph\",\n          \"xaxis\": {\n      \
+    \      \"mode\": \"time\",\n            \"show\": true,\n            \"values\"\
+    : []\n          },\n          \"yaxes\": [\n            {\n              \"$$hashKey\"\
+    : \"object:395\",\n              \"format\": \"none\",\n              \"logBase\"\
+    : 1,\n              \"show\": true\n            },\n            {\n          \
+    \    \"$$hashKey\": \"object:396\",\n              \"format\": \"short\",\n  \
+    \            \"logBase\": 1,\n              \"show\": true\n            }\n  \
+    \        ],\n          \"yaxis\": {\n            \"align\": false\n          }\n\
+    \        },\n        {\n          \"aliasColors\": {},\n          \"bars\": false,\n\
+    \          \"dashLength\": 10,\n          \"dashes\": false,\n          \"datasource\"\
+    : \"${datasource}\",\n          \"fieldConfig\": {\n            \"defaults\":\
+    \ {\n              \"unit\": \"decbytes\"\n            },\n            \"overrides\"\
+    : []\n          },\n          \"fill\": 1,\n          \"fillGradient\": 0,\n \
+    \         \"gridPos\": {\n            \"h\": 8,\n            \"w\": 8,\n     \
+    \       \"x\": 16,\n            \"y\": 1\n          },\n          \"hiddenSeries\"\
+    : false,\n          \"id\": 33,\n          \"legend\": {\n            \"avg\"\
+    : false,\n            \"current\": false,\n            \"max\": false,\n     \
+    \       \"min\": false,\n            \"show\": true,\n            \"total\": false,\n\
+    \            \"values\": false\n          },\n          \"lines\": true,\n   \
+    \       \"linewidth\": 1,\n          \"options\": {\n            \"alertThreshold\"\
+    : true\n          },\n          \"percentage\": false,\n          \"pluginVersion\"\
+    : \"8.5.0\",\n          \"pointradius\": 2,\n          \"points\": false,\n  \
+    \        \"renderer\": \"flot\",\n          \"seriesOverrides\": [],\n       \
+    \   \"spaceLength\": 10,\n          \"span\": 6,\n          \"stack\": false,\n\
+    \          \"steppedLine\": false,\n          \"targets\": [\n            {\n\
+    \              \"datasource\": \"${datasource}\",\n              \"editorMode\"\
+    : \"builder\",\n              \"expr\": \"sum by(node,namespace,pod)(node_namespace_pod_container:container_memory_rss{container=\\\
+    \"collector\\\"})\",\n              \"legendFormat\": \"{{node}}/{{namespace}}/{{pod}}\"\
+    ,\n              \"range\": true,\n              \"refId\": \"A\"\n          \
+    \  }\n          ],\n          \"thresholds\": [],\n          \"timeRegions\":\
+    \ [],\n          \"title\": \"Memory\",\n          \"tooltip\": {\n          \
+    \  \"shared\": true,\n            \"sort\": 0,\n            \"value_type\": \"\
+    individual\"\n          },\n          \"type\": \"graph\",\n          \"xaxis\"\
+    : {\n            \"mode\": \"time\",\n            \"show\": true,\n          \
+    \  \"values\": []\n          },\n          \"yaxes\": [\n            {\n     \
+    \         \"$$hashKey\": \"object:456\",\n              \"format\": \"bytes\"\
+    ,\n              \"logBase\": 1,\n              \"show\": true\n            },\n\
+    \            {\n              \"$$hashKey\": \"object:457\",\n              \"\
+    format\": \"short\",\n              \"logBase\": 1,\n              \"show\": true\n\
+    \            }\n          ],\n          \"yaxis\": {\n            \"align\": false\n\
+    \          }\n        },\n        {\n          \"aliasColors\": {},\n        \
+    \  \"bars\": false,\n          \"dashLength\": 10,\n          \"dashes\": false,\n\
+    \          \"datasource\": \"${datasource}\",\n          \"fill\": 1,\n      \
+    \    \"fillGradient\": 0,\n          \"gridPos\": {\n            \"h\": 8,\n \
+    \           \"w\": 12,\n            \"x\": 0,\n            \"y\": 1\n        \
+    \  },\n          \"hiddenSeries\": false,\n          \"id\": 857,\n          \"\
+    legend\": {\n            \"avg\": false,\n            \"current\": false,\n  \
+    \          \"max\": false,\n            \"min\": false,\n            \"show\"\
+    : true,\n            \"total\": false,\n            \"values\": false\n      \
+    \    },\n          \"lines\": true,\n          \"linewidth\": 1,\n          \"\
+    options\": {\n            \"alertThreshold\": true\n          },\n          \"\
+    percentage\": false,\n          \"pluginVersion\": \"8.5.0\",\n          \"pointradius\"\
+    : 2,\n          \"points\": false,\n          \"renderer\": \"flot\",\n      \
+    \    \"seriesOverrides\": [],\n          \"spaceLength\": 10,\n          \"stack\"\
+    : false,\n          \"steppedLine\": false,\n          \"targets\": [\n      \
+    \      {\n              \"datasource\": \"${datasource}\",\n              \"editorMode\"\
+    : \"builder\",\n              \"exemplar\": false,\n              \"expr\": \"\
+    sum by (node)(kubelet_running_containers{container_state=\\\"running\\\"})\",\n\
+    \              \"instant\": false,\n              \"legendFormat\": \"{{node}}\"\
+    ,\n              \"range\": true,\n              \"refId\": \"A\"\n          \
+    \  }\n          ],\n          \"thresholds\": [],\n          \"timeRegions\":\
+    \ [],\n          \"title\": \"Running containers\",\n          \"tooltip\": {\n\
+    \            \"shared\": true,\n            \"sort\": 0,\n            \"value_type\"\
+    : \"individual\"\n          },\n          \"type\": \"graph\",\n          \"xaxis\"\
+    : {\n            \"mode\": \"time\",\n            \"show\": true,\n          \
+    \  \"values\": []\n          },\n          \"yaxes\": [\n            {\n     \
+    \         \"$$hashKey\": \"object:509\",\n              \"format\": \"short\"\
+    ,\n              \"logBase\": 1,\n              \"show\": true\n            },\n\
+    \            {\n              \"$$hashKey\": \"object:510\",\n              \"\
+    format\": \"short\",\n              \"logBase\": 1,\n              \"show\": true\n\
+    \            }\n          ],\n          \"yaxis\": {\n            \"align\": false\n\
+    \          }\n        },\n        {\n          \"aliasColors\": {},\n        \
+    \  \"bars\": false,\n          \"dashLength\": 10,\n          \"dashes\": false,\n\
+    \          \"datasource\": \"${datasource}\",\n          \"fill\": 1,\n      \
+    \    \"fillGradient\": 0,\n          \"gridPos\": {\n            \"h\": 8,\n \
+    \           \"w\": 12,\n            \"x\": 0,\n            \"y\": 1\n        \
+    \  },\n          \"hiddenSeries\": false,\n          \"id\": 16,\n          \"\
+    legend\": {\n            \"avg\": false,\n            \"current\": false,\n  \
+    \          \"max\": false,\n            \"min\": false,\n            \"show\"\
+    : true,\n            \"total\": false,\n            \"values\": false\n      \
+    \    },\n          \"lines\": true,\n          \"linewidth\": 1,\n          \"\
+    options\": {\n            \"alertThreshold\": true\n          },\n          \"\
+    percentage\": false,\n          \"pluginVersion\": \"8.5.0\",\n          \"pointradius\"\
+    : 2,\n          \"points\": false,\n          \"renderer\": \"flot\",\n      \
+    \    \"seriesOverrides\": [],\n          \"span\": 2,\n          \"spaceLength\"\
+    : 10,\n          \"stack\": false,\n          \"steppedLine\": false,\n      \
+    \    \"targets\": [\n            {\n              \"datasource\": \"${datasource}\"\
+    ,\n              \"editorMode\": \"builder\",\n              \"exemplar\": false,\n\
+    \              \"expr\": \"sum by(hostname,namespace,pod)(vector_open_files{component_kind=\\\
+    \"source\\\", component_type=\\\"kubernetes_logs\\\"})\",\n              \"instant\"\
+    : false,\n              \"legendFormat\": \"{{hostname}}/{{namespace}}/{{pod}}\"\
+    ,\n              \"range\": true,\n              \"refId\": \"A\"\n          \
+    \  }\n          ],\n          \"thresholds\": [],\n          \"timeRegions\":\
+    \ [],\n          \"title\": \"Open files for container logs\",\n          \"tooltip\"\
+    : {\n            \"shared\": true,\n            \"sort\": 0,\n            \"value_type\"\
+    : \"individual\"\n          },\n          \"type\": \"graph\",\n          \"xaxis\"\
+    : {\n            \"mode\": \"time\",\n            \"show\": true,\n          \
+    \  \"values\": []\n          },\n          \"yaxes\": [\n            {\n     \
+    \         \"$$hashKey\": \"object:509\",\n              \"format\": \"short\"\
+    ,\n              \"logBase\": 1,\n              \"show\": true\n            },\n\
+    \            {\n              \"$$hashKey\": \"object:510\",\n              \"\
+    format\": \"short\",\n              \"logBase\": 1,\n              \"show\": true\n\
+    \            }\n          ],\n          \"yaxis\": {\n            \"align\": false\n\
+    \          }\n        },\n        {\n          \"aliasColors\": {},\n        \
+    \  \"bars\": false,\n          \"dashLength\": 10,\n          \"dashes\": false,\n\
+    \          \"datasource\": \"${datasource}\",\n          \"fill\": 1,\n      \
+    \    \"fillGradient\": 0,\n          \"gridPos\": {\n            \"h\": 8,\n \
+    \           \"w\": 8,\n            \"x\": 0,\n            \"y\": 32\n        \
+    \  },\n          \"id\": 25,\n          \"interval\": \"\",\n          \"legend\"\
+    : {\n            \"avg\": false,\n            \"current\": false,\n          \
+    \  \"max\": false,\n            \"min\": false,\n            \"show\": true,\n\
+    \            \"total\": false,\n            \"values\": false\n          },\n\
+    \          \"lines\": true,\n          \"linewidth\": 1,\n          \"options\"\
+    : {\n            \"dataLinks\": []\n          },\n          \"percentage\": false,\n\
+    \          \"pointradius\": 2,\n          \"points\": false,\n          \"renderer\"\
+    : \"flot\",\n          \"seriesOverrides\": [],\n          \"spaceLength\": 10,\n\
+    \          \"stack\": false,\n          \"steppedLine\": false,\n          \"\
+    targets\": [\n            {\n              \"expr\": \"sum by(namespace, forwarder)(label_replace(container_file_descriptors{container=~'collector'},\
+    \ 'forwarder', '$1', 'pod', '(.*).{6}'))\",\n              \"legendFormat\": \"\
+    {{namespace}}/{{forwarder}}\",\n              \"refId\": \"A\"\n            }\n\
+    \          ],\n          \"thresholds\": [],\n          \"timeFrom\": 0,\n   \
+    \       \"timeRegions\": [],\n          \"timeShift\": 0,\n          \"title\"\
+    : \"File Descriptors In Use\",\n          \"tooltip\": {\n            \"shared\"\
+    : true,\n            \"sort\": 1,\n            \"value_type\": \"individual\"\n\
+    \          },\n          \"type\": \"graph\",\n          \"xaxis\": {\n      \
+    \      \"buckets\": 0,\n            \"mode\": \"time\",\n            \"name\"\
+    : 0,\n            \"show\": true,\n            \"values\": []\n          },\n\
+    \          \"yaxes\": [\n            {\n              \"decimals\": 0,\n     \
+    \         \"format\": \"short\",\n              \"label\": \"Sum\",\n        \
+    \      \"logBase\": 1,\n              \"max\": 0,\n              \"min\": 0,\n\
+    \              \"show\": true\n            },\n            {\n              \"\
+    format\": \"short\",\n              \"label\": 0,\n              \"logBase\":\
+    \ 1,\n              \"max\": 0,\n              \"min\": 0,\n              \"show\"\
+    : true\n            }\n          ],\n          \"yaxis\": {\n            \"align\"\
+    : false,\n            \"alignLevel\": 0\n          }\n        },\n        {\n\
+    \          \"aliasColors\": {},\n          \"bars\": true,\n          \"dashLength\"\
+    : 10,\n          \"dashes\": false,\n          \"datasource\": \"${datasource}\"\
+    ,\n          \"format\": \"bytes\",\n          \"fill\": 1,\n          \"fillGradient\"\
+    : 0,\n          \"gridPos\": {\n            \"h\": 8,\n            \"w\": 12,\n\
+    \            \"x\": 0,\n            \"y\": 44\n          },\n          \"hiddenSeries\"\
+    : false,\n          \"id\": 35,\n          \"legend\": {\n            \"avg\"\
+    : false,\n            \"current\": false,\n            \"max\": false,\n     \
+    \       \"min\": false,\n            \"show\": true,\n            \"total\": false,\n\
+    \            \"values\": false\n          },\n          \"lines\": true,\n   \
+    \       \"linewidth\": 1,\n          \"options\": {\n            \"alertThreshold\"\
+    : true\n          },\n          \"percentage\": true,\n          \"pluginVersion\"\
+    : \"8.5.0\",\n          \"pointradius\": 2,\n          \"points\": false,\n  \
+    \        \"renderer\": \"flot\",\n          \"seriesOverrides\": [],\n       \
+    \   \"spaceLength\": 10,\n          \"stack\": false,\n          \"steppedLine\"\
+    : false,\n          \"targets\": [\n            {\n              \"datasource\"\
+    : \"${datasource}\",\n              \"editorMode\": \"code\",\n              \"\
+    expr\": \"sum by(hostname, component_kind, namespace, app_kubernetes_io_instance)(vector_buffer_byte_size{component_kind='sink',\
+    \ buffer_type='disk'})\",\n              \"legendFormat\": \"{{hostname}}/{{namespace}}/{{app_kubernetes_io_instance}}\"\
+    ,\n              \"range\": true,\n              \"refId\": \"A\"\n          \
+    \  }\n          ],\n          \"thresholds\": [],\n          \"timeRegions\":\
+    \ [],\n          \"title\": \"Collector buffer consuming bytes disk space on node\"\
+    ,\n          \"tooltip\": {\n            \"shared\": true,\n            \"sort\"\
+    : 0,\n            \"value_type\": \"individual\"\n          },\n          \"type\"\
+    : \"graph\",\n          \"xaxis\": {\n            \"mode\": \"time\",\n      \
+    \      \"show\": true,\n            \"values\": []\n          },\n          \"\
+    yaxes\": [\n            {\n              \"$$hashKey\": \"object:214\",\n    \
+    \          \"format\": \"short\",\n              \"logBase\": 1,\n           \
+    \   \"show\": true\n            },\n            {\n              \"$$hashKey\"\
+    : \"object:215\",\n              \"format\": \"short\",\n              \"logBase\"\
+    : 1,\n              \"show\": true\n            }\n          ],\n          \"\
+    yaxis\": {\n            \"align\": false\n          }\n        },\n        {\n\
+    \          \"datasource\": \"${datasource}\",\n          \"fieldConfig\": {\n\
+    \            \"defaults\": {\n              \"custom\": {},\n              \"\
+    mappings\": [],\n              \"thresholds\": {\n                \"mode\": \"\
+    absolute\",\n                \"steps\": [\n                  {\"value\": 5, \"\
+    color\": \"green\"},\n                  {\"value\": 10, \"color\": \"orange\"\
+    },\n                  {\"value\": 15, \"color\": \"red\"}\n                ]\n\
+    \              },\n              \"type\": \"number\",\n              \"unit\"\
+    : \"percentunit\"\n            },\n            \"overrides\": []\n          },\n\
+    \          \"gridPos\": {\n            \"h\": 8,\n            \"w\": 18,\n   \
+    \         \"x\": 6,\n            \"y\": 5\n          },\n          \"id\": 4,\n\
+    \          \"styles\": [\n            {\n              \"alias\": \"Buffer Usage\
+    \ (%)\",\n              \"dateFormat\": \"YYYY-MM-DD HH:mm:ss\",\n           \
+    \   \"pattern\": \"Value #A\",\n              \"type\": \"number\",\n        \
+    \      \"unit\": \"percentunit\"\n            },\n            {\n            \
+    \  \"alias\": \"instance\",\n              \"dateFormat\": \"YYYY-MM-DD HH:mm:ss\"\
+    ,\n              \"pattern\": \"instance\",\n              \"type\": \"string\"\
+    ,\n              \"unit\": \"short\"\n            }\n          ],\n          \"\
+    options\": {\n            \"showHeader\": true,\n            \"cellHeight\": \"\
+    sm\",\n            \"thresholds\": {\n              \"mode\": \"absolute\",\n\
+    \              \"steps\": [\n                {\"value\": 5, \"color\": \"green\"\
+    },\n                {\"value\": 10, \"color\": \"orange\"},\n                {\"\
+    value\": 15, \"color\": \"red\"}\n              ]\n            },\n          \
+    \  \"footer\": {\n              \"show\": false,\n              \"countRows\"\
+    : false,\n              \"fields\": \"\"\n            }\n          },\n      \
+    \    \"pluginVersion\": \"8.5.0\",\n          \"targets\": [\n            {\n\
+    \              \"datasource\": \"${datasource}\",\n              \"editorMode\"\
+    : \"code\",\n              \"expr\": \"label_replace(sum by(hostname) (vector_buffer_byte_size{component_kind='sink',\
+    \ buffer_type='disk'}), 'instance', '$1', 'hostname', '(.*)') / on(instance) group_left()\
+    \ sum by(instance) (node_filesystem_size_bytes{mountpoint='/var'})\",\n      \
+    \        \"refId\": \"A\"\n            }\n          ],\n          \"title\": \"\
+    Collector buffer consuming % disk space on node\",\n          \"transformations\"\
+    : {},\n          \"type\": \"table\"\n        }\n      ],\n      \"repeat\": \"\
+    datasource\",\n      \"showTitle\": true,\n      \"title\": \"Machine\",\n   \
+    \   \"type\": \"row\"\n    }\n  ],\n  \"refresh\": \"\",\n  \"schemaVersion\"\
+    : 36,\n  \"style\": \"dark\",\n  \"tags\": [\"logging\"],\n  \"templating\": {\n\
+    \    \"list\": [\n      {\n        \"current\": {\n          \"selected\": false,\n\
+    \          \"text\": \"Prometheus\",\n          \"value\": \"Prometheus\"\n  \
+    \      },\n        \"hide\": 0,\n        \"includeAll\": false,\n        \"multi\"\
+    : false,\n        \"name\": \"datasource\",\n        \"options\": [],\n      \
+    \  \"query\": \"prometheus\",\n        \"refresh\": 1,\n        \"regex\": \"\"\
+    ,\n        \"skipUrlSync\": false,\n        \"type\": \"datasource\"\n      }\n\
+    \    ]\n  },\n  \"time\": {\n    \"from\": \"now-6h\",\n    \"to\": \"now\"\n\
+    \  },\n  \"timepicker\": {\n    \"hidden\": true\n  },\n  \"timezone\": \"browser\"\
+    ,\n  \"title\": \"Logging / Collection\",\n  \"uid\": \"_qMjKrqnz\",\n  \"version\"\
+    : 32,\n  \"weekStart\": \"\"\n}\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: cluster-logging-operator
+    app.kubernetes.io/version: 6.4.0
+    console.openshift.io/dashboard: 'true'
+    contentHash: 4b8e36b251f6f674be0b1fb6fa520cbc
+  name: grafana-dashboard-cluster-logging
+  namespace: openshift-config-managed

@@ -1,0 +1,109 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: metallb-operator
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: metallb-system
+  name: olm.og.metallb-operator.edit-6MZtOnMfTzpR4eZvmzyNlLKH1NoUc59Gt4qAIS
+rules:
+- apiGroups:
+  - metallb.io
+  resources:
+  - bgppeers
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - metallb.io
+  resources:
+  - l2advertisements
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - frrk8s.metallb.io
+  resources:
+  - frrnodestates
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - metallb.io
+  resources:
+  - servicebgpstatuses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - metallb.io
+  resources:
+  - bfdprofiles
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - frrk8s.metallb.io
+  resources:
+  - frrconfigurations
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - metallb.io
+  resources:
+  - ipaddresspools
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - metallb.io
+  resources:
+  - servicel2statuses
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - metallb.io
+  resources:
+  - communities
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - metallb.io
+  resources:
+  - bgpadvertisements
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - metallb.io
+  resources:
+  - metallbs
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

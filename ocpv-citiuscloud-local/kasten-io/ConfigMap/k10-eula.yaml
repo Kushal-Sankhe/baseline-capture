@@ -1,0 +1,352 @@
+apiVersion: v1
+data:
+  text: "END USER LICENSE AGREEMENT\r\nLast updated: April 11, 2025\r\nThis End User\
+    \ License Agreement (“EULA”) is a legal agreement between the end user (as an\
+    \ individual \r\nor entity, “End User”) and the applicable Licensor entity defined\
+    \ in Section 16.0 (“Licensor Party”), \r\nwhich sets forth the rights and obligations\
+    \ governing software products defined in the licensing policy \r\n(“Software”),\
+    \ limited support services, and associated documentation (“Documentation”). By\
+    \ installing, \r\nusing, or otherwise interacting with the Software or Documentation,\
+    \ delivering, or receiving services \r\ninvolving the Software, the End User agrees\
+    \ to be bound by the terms of this EULA. If the End User does \r\nnot agree with\
+    \ the terms of this EULA, do not use or otherwise interact with the Software,\
+    \ \r\nDocumentation, or services.\r\n\r\n1. General Terms\r\n1.1. License Grant.\
+    \  Licensor grants to End User a non-exclusive, non-transferable, non-sublicensable\
+    \ \r\nright to install and use the Software in object code form and also the Documentation\
+    \ for End User’s \r\ninternal business purposes under the terms and conditions\
+    \ stated herein within the scope, type of use, \r\nlimitations on deployment or\
+    \ as otherwise set forth in the applicable ordering document and for which \r\n\
+    End User has paid the applicable fees.\r\n1.2. The Software is to be used in accordance\
+    \ with the Documentation, the terms of this EULA, and the \r\nLicensing Policy\
+    \ in which descriptions of the license(s) purchased can be found (“Licensing Policy”).\
+    \ \r\nEnd User may only use the number of licenses or capacity that has been purchased\
+    \ or granted unless the \r\nproduct specifically allows exceed usage. In the event\
+    \ End User exceeds the purchased or granted \r\ncapacity, the Software may not\
+    \ process additional workloads and Licensor shall not provide Maintenance \r\n\
+    for such overage license use. \r\n1.3. End User is permitted to make copies of\
+    \ the Software and Documentation for internal purposes in \r\naccordance with\
+    \ this EULA and the Licensing Policy. Any copies or partial copies of the Software\
+    \ and \r\nDocumentation that End User makes shall remain Licensor’s intellectual\
+    \ property and must incorporate \r\nall relevant patent, copyright and trademark\
+    \ notices.\r\n2. Prohibited Use. Without Licensor’s express prior written consent,\
+    \ End User may not (directly or \r\nindirectly through any employee, contractor,\
+    \ consultant, agent or other representative): (a) resell, transfer, \r\nshare,\
+    \ or make the Software or license keys available to any third party (including,\
+    \ without limitation, \r\nsharing license keys on any website, forum or social\
+    \ media); (b) process third-party data (as a service \r\nprovider), provide commercial\
+    \ hosting or support services, sublicense, rent or lease, in whole or in part,\
+    \ \r\nthe Software to another party, or otherwise use the Software on a service\
+    \ bureau basis, without purchasing \r\na specific license to do so; (c) decipher,\
+    \ decompile, disassemble, reverse assemble, reverse engineer, \r\nmodify, or otherwise\
+    \ attempt to derive source code, algorithms, tags, specifications, architectures,\
+    \ \r\nstructures or other elements of the Software, including any license keys,\
+    \ in whole or in part, for any \r\npurpose or in any manner (except to the extent\
+    \ such prohibition is expressly prohibited by law); (d) write \r\nor develop any\
+    \ derivative software or documentation or other software programs based upon the\
+    \ Software \r\nor Documentation; (e) violate applicable laws or regulations through\
+    \ use of the Software; or (f) disclose, \r\ntransfer or otherwise make available\
+    \ to any third party the results of any performance, capacity or \r\nfunctionality\
+    \ tests or any benchmark testing of the Software.\r\n3. Maintenance and Support.\
+    \ \r\n3.1. Maintenance and support (collectively, “Maintenance”) for the Software\
+    \ is available in accordance \r\nwith the Licensing Policy and Licensor’s support\
+    \ policy (the “Support Policy”). If Maintenance is \r\nincluded in End User’s\
+    \ plan purchased, it will commence upon the date the order is processed. End User\
+    \ \r\nwill receive support for the Software including any updates, enhancements,\
+    \ or improvements that are \r\nincluded or defined in the Support Policy. Expired\
+    \ Maintenance plans are not eligible for Software \r\nupdates. Violating any material\
+    \ provision of this EULA and/or Licensing Policy (including exceeding the \r\n\
+    purchased licensing capacity stated in Section 1.2) may result in postponement\
+    \ or rejection of Software \r\nMaintenance. Licensor may use collected telemetry\
+    \ (as prescribed in Section 4 below) to provide \r\nproactive Maintenance, including\
+    \ security update notifications and risk alerts.\r\n3.2. The Software may include\
+    \ an automatic update functionality (“Automatic Updates”) that, when \r\nenabled,\
+    \ downloads and installs updates to the Software, including updates to third-party\
+    \ packages and \r\ncomponents. By using the Software, End User acknowledges and\
+    \ agrees to the following:\r\na)\tAutomatic Updates may include modifications\
+    \ to the Software, updates to existing third-party \r\ncomponents and/or new third-party\
+    \ components.\r\nb)\tEnd User agrees that by continuing to use the Software following\
+    \ any update, End User accepts \r\nand are bound by the terms of the latest version\
+    \ of this EULA available \r\nat https://www.veeam.com/legal/eula and the terms\
+    \ of any applicable third-party license terms \r\nand conditions.\r\nc)\tThe Automatic\
+    \ Updates functionality can be controlled through the Software’s settings at any\
+    \ \r\ntime. However, changing the default settings of the Automatic Updates may\
+    \ impact the security \r\nand functionality of the Software, and Licensor disclaims\
+    \ any liability arising from End User’s \r\ndecision to disable updates.\r\n4.\
+    \ Technical Information Collection.\r\n4.1. Licensor cannot access the Software\
+    \ installed in End User’s chosen environment(s) or any data that is \r\nmanaged\
+    \ using the Software. Licensor cannot access any technical information pertaining\
+    \ to the \r\nconfiguration or performance of the Software unless End User voluntarily\
+    \ provides it to Licensor by \r\nuploading log files, sharing telemetry data,\
+    \ sharing screenshots, descriptions, reports, survey information, \r\netc., pertaining\
+    \ to the Software use or utilize the Assistant (as defined in Section 9.1 below).\
+    \ Additional \r\ninformation and requirements regarding End User’s use of the\
+    \ Assistant are set forth in Section 9 below.\r\n4.2. Licensor products that support\
+    \ automatic license updates and telemetry generate and send license \r\nusage\
+    \ statistics and telemetry data to Licensor. THIS FUNCTIONALITY IS TURNED ON BY\
+    \ \r\nDEFAULT AND CAN BE DISABLED AT ANY TIME. However, the data collection is\
+    \ mandatory for \r\nall Free and Community Edition licenses and cannot be disabled.\r\
+    \n4.3. Certain Licensor products require online licensing services accessibility\
+    \ for license activation and/or \r\nusage reporting due to the protected platform’s\
+    \ requirements. THIS DATA COLLECTION IS ALWAYS \r\nON AND CANNOT BE DISABLED.\r\
+    \n5. Personal Information. In the event End User voluntarily provides personal\
+    \ data to Licensor in \r\nconnection with Maintenance or otherwise, End User’s\
+    \ personal information will be used and stored in \r\naccordance with Licensor’s\
+    \ Privacy Notice. End User can always update preferences to adjust personal \r\
+    \ninformation settings by visiting the customer portal in the Software tool.\r\
+    \n6. Intellectual Property Rights. The Software is LICENSED, NOT SOLD. The Software\
+    \ is protected by \r\npatent, copyright, trademark, trade secret, and other laws,\
+    \ including, without limitation, international \r\ntreaties. A list of relevant\
+    \ patents and trademarks can be found here. All rights, title, and interest in\
+    \ and to \r\nthe Software, Documentation, and any other Licensor materials or\
+    \ information provided or made \r\navailable in connection with this EULA are\
+    \ retained solely by Licensor. End User hereby agrees that \r\nLicensor shall\
+    \ have the unrestricted, worldwide, fully paid, royalty-free right and license\
+    \ to use any and \r\nall ideas, feedback and suggestions made by End User to Licensor\
+    \ regarding the Software, \r\nDocumentation, and other materials or information\
+    \ (collectively, “Feedback”) including the right to use \r\nall intellectual property\
+    \ rights in the Feedback. Third-party licensors, in addition to any other rights\
+    \ or \r\nremedies available to them, are third-party beneficiaries of this EULA\
+    \ with regard to their respective \r\ncomponent(s).\r\n7. Open Source Software.\
+    \ \r\n7.1. Licensor may include various open source software components in or\
+    \ with the Software (collectively, \r\n“OSS”), each of which is owned by a third\
+    \ party and is subject to its own applicable license terms and \r\nconditions.\
+    \ A current list of OSS components used by Licensor, along with their applicable\
+    \ license terms, \r\nis included in a text file located in the folder where the\
+    \ Software files are installed (the “OSS License \r\nFile”).\r\nFor informational\
+    \ purposes only, Licensor may also make available a list of OSS components and\
+    \ their \r\nassociated license terms on the special webpage. However, the definitive\
+    \ and governing list of OSS \r\ncomponents and their applicable licenses is contained\
+    \ within the OSS License File distributed with the \r\nSoftware.\r\n7.2. As part\
+    \ of the Software’s functionality, Licensor may update, modify, or replace OSS\
+    \ components \r\nincluded in the Software during the course of providing Automatic\
+    \ Updates. These updates may result in \r\nchanges to the applicable license terms\
+    \ of the OSS.\r\n7.3. By continuing to use the Software after an update that includes\
+    \ changes to OSS components, End \r\nUser acknowledges and agrees to comply with\
+    \ the updated license terms of such OSS, as provided in the \r\nupdated OSS License\
+    \ File included in the Software files.\r\n7.4. Any warranties, representations,\
+    \ or liabilities related to such OSS, if any, are governed solely by the \r\n\
+    applicable OSS license terms. Nothing in this EULA is intended to modify, limit,\
+    \ or supersede the terms \r\nof any OSS license. In the event of any conflict\
+    \ between this EULA and an applicable OSS license, the \r\nterms of the OSS license\
+    \ shall control solely with respect to the applicable OSS component.\r\n8. Audit.\
+    \ \r\n8.1. During the term of the EULA and for a period of one year thereafter,\
+    \ Licensor may, during normal \r\nbusiness hours and upon reasonable prior notice\
+    \ to End User, inspect files, computer processors, \r\nequipment, and facilities\
+    \ to verify End User’s compliance with the terms and conditions of this EULA,\
+    \ \r\nincluding but not limited to all license terms, policies, and quantities\
+    \ purchased via authorized Licensor \r\nresellers or online marketplaces. The\
+    \ scope of the audit may encompass the verification of compliance \r\nwith this\
+    \ EULA as a whole, which by reference includes the Licensing Policy.\r\n8.2. Licensor\
+    \ may conduct such an audit no more than once per year unless there are reasonable\
+    \ grounds \r\nfor the audit, such as suspected breaches of the EULA. The audit\
+    \ may be conducted in any form, \r\nincluding online requests for information\
+    \ (logs) or by inspecting End User’s infrastructure, by itself \r\nand/or with\
+    \ the involvement of third parties at Licensor’s discretion. In case of such an\
+    \ audit, End User \r\nmust provide Licensor and/or any third party selected by\
+    \ Licensor the requested information (logs) and/or \r\naccess to End User’s infrastructure\
+    \ within thirty (30) days after receiving the Licensor’s notice and make \r\n\
+    reasonable efforts to facilitate the audit.\r\n8.3. Any information received by\
+    \ Licensor as a result of the audit shall be treated as confidential and be \r\
+    \nused solely for the purposes of performing the audit. Should the audit reveal\
+    \ that End User is in breach of \r\nany terms of this EULA, the costs of the audit\
+    \ conducted by a third party will be borne by End User.\r\n9. AI-enabled Assistant.\r\
+    \n9.1. Some Software may contain an artificial intelligence (“AI”)-enabled assistant\
+    \ trained to provide End \r\nUser with assistance regarding use of the Software\
+    \ (the “Assistant”). Use of this feature is subject to \r\nthe AI Terms of Use.\
+    \ By using the Assistant, End User acknowledges and agrees that, in addition to\
+    \ the \r\nterms of this Section 9, End User has read, understand and agrees to\
+    \ comply with the AI Terms of Use. \r\nEnd User further agrees that Licensor is\
+    \ not responsible for the Assistant’s output or any information that \r\nEnd User\
+    \ inputs into the Assistant. End User may not use the Assistant for any purpose\
+    \ other than to seek \r\ninformation about the Software’s functionality. End User\
+    \ agrees that under no circumstances will End \r\nUser or any user in End User’s\
+    \ organization input to the Assistant information that is considered \r\n“personal\
+    \ information” or “personal data” (as those or similar terms are defined under\
+    \ any laws applicable \r\nto End User) or information that End User’s organization\
+    \ considers confidential or non-public. The \r\nAssistant is based on Azure OpenAI\
+    \ Service from Microsoft Corporation. All input End User shares with \r\nthis\
+    \ Assistant will be processed in accordance with Microsoft’s Azure OpenAI Terms\
+    \ and this EULA. By \r\nusing the Assistant, End User acknowledges and agrees\
+    \ that End User has read, understands and agrees to \r\ncomply with those terms.\
+    \ Please review the documentation before using the Assistant. End User may not\
+    \ \r\nuse the Assistant if End User does not agree to those terms. In some Software,\
+    \ the Assistant may have two \r\nmodes: basic (“Basic Mode”), which only utilizes\
+    \ information End User inputs to the chat window, and \r\nadvanced (“Advanced\
+    \ Mode”), which utilizes information End User inputs to the chat window and \r\
+    \nproduct data received from the Software (the combined information, “Mixed Input”).\
+    \ Basic Mode is \r\nturned on by default. Advanced Mode is turned off by default,\
+    \ and End User needs to turn it on explicitly. \r\nThe Software also includes\
+    \ an option to completely disable the Assistant.\r\n9.2. Basic Mode. Licensor\
+    \ may store and review any input End User shares with the Assistant and the \r\
+    \nAssistant’s output in order to improve the Assistant’s functionality or as otherwise\
+    \ necessary or useful for \r\nLicensor to provide its services. Licensor will\
+    \ delete all stored input and output after 30 days from the \r\nstore date.\r\n\
+    9.3. Advanced Mode. Mixed Input is deleted immediately after End User closes the\
+    \ conversation session \r\nor the session times out. Licensor may store and review\
+    \ the Assistant’s output (but not Mixed Input) in \r\norder to improve the Assistant’s\
+    \ functionality or as otherwise necessary or useful for Licensor to provide \r\
+    \nits services. Licensor will delete all stored output after 30 days from the\
+    \ store date.\r\n9.4. Licensor does not review all of the Assistant’s output;\
+    \ if the Assistant is unable to answer End User’s \r\nquestion or if End User\
+    \ has any concerns regarding its output, End User may contact Licensor’s customer\
+    \ \r\nsupport personnel.\r\n10. Indemnification. Licensor will defend or, at its\
+    \ option, settle any action, suit or proceeding against \r\nEnd User that is based\
+    \ upon a claim that End User’s use of the Software infringes any patent, copyright\
+    \ or \r\nother intellectual property right of a third party, and will indemnify\
+    \ End User against any amounts \r\nawarded against End User as a result of the\
+    \ claim, suit or proceeding; provided that (a) Licensor is \r\npromptly notified\
+    \ of the assertion of the claim, suit or proceeding, (b) Licensor has sole control\
+    \ of its \r\ndefense and/or settlement, and (c) End User provides reasonable assistance\
+    \ and cooperate in Licensor’s \r\ndefense and/or settlement, at Licensor’s expense.\
+    \ Licensor’s defense and indemnity obligations do not \r\napply, and End User\
+    \ shall be responsible for the defense and/or settlement of any claims where (1)\
+    \ End \r\nUser’s use of the Software or Documentation is beyond the scope of license\
+    \ granted in this EULA or \r\notherwise in violation of any of the terms or conditions\
+    \ set forth in this EULA or any terms, policies or \r\ninformation referenced\
+    \ or to which a link has been provided in this EULA, (2) End User modified or\
+    \ \r\ncreated derivative works from the Software or Documentation, (3) End User\
+    \ used an outdated and \r\ninfringing version of the Software or Documentation\
+    \ after release of a non-infringing version by Licensor, \r\n(4) End User used\
+    \ or combined the Software with any technology, software or hardware not supplied\
+    \ by \r\nLicensor, where the alleged infringement would not have occurred absent\
+    \ such use or combination, or (5) \r\nEnd User’s use of the Evaluation Licenses\
+    \ or Free and Community Edition Licenses. In the event any \r\nsuch infringement\
+    \ action, suit, or proceeding is brought or threatened, Licensor will, at its\
+    \ sole option and \r\nexpense: (i) procure for End User the right to continue\
+    \ the use of the Software or the allegedly infringing \r\npart thereof; or (ii)\
+    \ modify or amend or replace the same with other software or material having \r\
+    \nsubstantially similar functionality and performance.\r\n11. Limited Warranty\
+    \ and Limitations of Liability.\r\n11.1. The purchase of the Software license\
+    \ (perpetual or subscription) is non-returnable and non-\r\nrefundable. Licensor\
+    \ warrants that the Software, in its unmodified form as initially delivered or\
+    \ made \r\navailable to End User, will perform substantially in accordance with\
+    \ the Documentation for such Software \r\nfor a warranty period of ninety (90)\
+    \ days from the date the Software is delivered to End User (the \r\n“Warranty\
+    \ Period”). In the event the Software fails in a material respect to operate in\
+    \ accordance with the \r\nDocumentation during the Warranty Period and Licensor\
+    \ is unable to correct the defect, Licensor’s sole \r\nand exclusive liability\
+    \ and End User’s sole and exclusive remedy shall be a refund of the license fees,\
+    \ if \r\nany, paid by You for the Software. All claims must be raised within the\
+    \ Warranty Period. The foregoing \r\nlimited warranty will not apply to Evaluation\
+    \ Licenses or Free and Community Edition Licenses, that are \r\nprovided “as is”.\
+    \ In the event a reported problem with the Software is contributed to End User’s\
+    \ fault and \r\nEnd User requests that Licensor works to resolve the problem,\
+    \ End User agrees to pay for such \r\nremediation efforts in accordance with Licensor’s\
+    \ then-current rates.\r\n11.2. For any Evaluation Licenses and Free and Community\
+    \ Edition Licenses in no event will Licensor be \r\nliable for any damages, for\
+    \ any claim or cause for any damages of any kind, including, without limitation,\
+    \ \r\nany direct, indirect, special, incidental, exemplary, statutory, punitive\
+    \ or consequential damages \r\n(including, without limitation, loss of profits,\
+    \ loss of use or data, damage to systems or equipment or \r\nbusiness interruption).\
+    \ End User is not entitled to any defense, indemnification, or warranty protection\
+    \ for \r\nlicenses granted pursuant to Section 11.1.\r\n11.3. EXCEPT FOR THE LIMITED\
+    \ WARRANTY SET FORTH IN SECTION 11.1, THE SOFTWARE \r\nAND MAINTENANCE ARE PROVIDED\
+    \ “AS IS”, WITHOUT WARRANTY OF ANY KIND, \r\nEXPRESS OR IMPLIED, INCLUDING WITHOUT\
+    \ LIMITATION ANY IMPLIED WARRANTY \r\nTHAT THE SOFTWARE IS FREE OF DEFECTS, WILL\
+    \ BE UNINTERRUPTED, IS \r\nMERCHANTABLE, OR FIT FOR A PARTICULAR PURPOSE. NO ORAL\
+    \ OR WRITTEN \r\nINFORMATION OR ADVICE GIVEN BY LICENSOR OR ANY THIRD PARTY, INCLUDING,\
+    \ \r\nWITHOUT LIMITATION, ANY LICENSOR DISTRIBUTORS OR RESELLERS, SHALL CREATE\
+    \ \r\nANY WARRANTY IN ADDITION TO, OR IN ANY WAY INCREASE THE SCOPE OF, THIS \r\
+    \nLIMITED WARRANTY. WITHOUT LIMITING THE GENERALITY OF THE FOREGOING, ALL \r\n\
+    USE OF THE ASSISTANT BY END USER OR ANY OF END USER’S PERSONNEL SHALL BE AT \r\
+    \nEND USER’S SOLE RISK.\r\n11.4. IN NO EVENT WILL LICENSOR OR ANY OF ITS AFFILIATES\
+    \ OR SUPPLIERS BE LIABLE \r\nFOR ANY INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY,\
+    \ STATUTORY, PUNITIVE OR \r\nCONSEQUENTIAL DAMAGES OF ANY KIND (INCLUDING, WITHOUT\
+    \ LIMITATION, LOSS OF \r\nPROFITS, LOSS OF USE OR DATA, DAMAGE TO SYSTEMS OR EQUIPMENT,\
+    \ BUSINESS \r\nINTERRUPTION OR COST OF COVER) IN CONNECTION WITH OR ARISING OUT\
+    \ OF THE \r\nDELIVERY, PERFORMANCE OR USE OF THE SOFTWARE (INCLUDING THE ASSISTANT)\
+    \ OR \r\nANY OTHER MATERIALS OR MAINTENANCE PROVIDED BY LICENSOR UNDER THIS EULA,\
+    \ \r\nWHETHER ALLEGED AS A BREACH OF CONTRACT CLAIM OR AS ANOTHER TYPE OF \r\n\
+    CLAIM, INCLUDING, WITHOUT LIMITATION, CLAIMS FOR UNJUST ENRICHMENT, UNFAIR \r\n\
+    COMPETITION OR BUSINESS PRACTICES, OR OTHER TORTIOUS CONDUCT, INCLUDING \r\nNEGLIGENCE\
+    \ AND STRICT LIABILITY, EVEN IF LICENSOR HAS BEEN ADVISED OF THE \r\nPOSSIBILITY\
+    \ OF SUCH DAMAGES. LICENSOR’S MAXIMUM AGGREGATE LIABILITY \r\nARISING FROM OR\
+    \ RELATED TO THIS EULA, INCLUDING, WITHOUT LIMITATION, USE OF \r\nTHE SOFTWARE\
+    \ (INCLUDING THE ASSISTANT) OR ANY OTHER MATERIALS OR \r\nMAINTENANCE PROVIDED\
+    \ BY LICENSOR UNDER THIS EULA, AND LICENSOR’S \r\nRELATIONSHIP WITH END USER SHALL\
+    \ NOT, IN ANY EVENT, EXCEED THE FEES PAID BY \r\nEND USER FOR THE SOFTWARE DURING\
+    \ THE ONE (1) YEAR PERIOD PRIOR TO THE DATE \r\nTHE APPLICABLE CAUSE OF ACTION\
+    \ AROSE.\r\n11.5. NO ACTION ARISING OUT OF ANY ACTUAL OR ALLEGED BREACH OF THIS\
+    \ EULA OR \r\nTRANSACTIONS CONTEMPLATED BY THIS EULA MAY BE BROUGHT BY EITHER\
+    \ PARTY \r\nMORE THAN ONE (1) YEAR AFTER THE CAUSE OF ACTION HAS ACCRUED. FOR\
+    \ PURPOSES \r\nOF THIS EULA, A CAUSE OF ACTION SHALL BE DEEMED TO HAVE ACCRUED\
+    \ WHEN A \r\nPARTY KNEW OR REASONABLY SHOULD HAVE KNOWN OF THE BREACH OR CLAIMED\
+    \ \r\nBREACH.\r\n12. Export Control: The parties will comply with all applicable\
+    \ export or import regulations and trade \r\nsanctions imposed by various countries,\
+    \ including the U.S., E.U., U.K., and U.N.  Customer confirms that \r\nit is not\
+    \ included on any sanctions-related list of designated persons and is not organized\
+    \ under the laws \r\nof, resides in, or is controlled by any country or region\
+    \ subject to comprehensive sanctions or embargoes \r\n(currently, Belarus, Cuba,\
+    \ Iran, North Korea, Russia, Syria, and the Crimea, Donetsk, Kherson, Luhansk,\
+    \ \r\nand Zaporizhzhia regions of Ukraine). Without limiting the foregoing, Customer\
+    \ agrees that it will not \r\nexport, re-export, or otherwise transmit the Software:\
+    \ (i) to any country or region subject to an embargo \r\nor comprehensive trade\
+    \ sanctions; (ii) to any individual or entity identified on any restricted party\
+    \ lists \r\n(including the Consolidated Sanctions, Specially Designated Nationals,\
+    \ Denied Persons, Entity, or \r\nUnverified Lists); or (iii) to any end user with\
+    \ knowledge or reason to know that the Software will be \r\nused for any unlawful\
+    \ purpose. Veeam reserves the right to block access to the Software for violations\
+    \ of \r\nthis clause without prior notice.\r\n13. United States Government Users.\
+    \ The Software licensed under this EULA is “commercial computer \r\nsoftware”\
+    \ as that term is described in DFAR 252.227-7014(a)(1). If acquired by or on behalf\
+    \ of a civilian \r\nagency, the U.S. Government acquires the Software and/or Documentation\
+    \ subject to the terms of this \r\nEULA as specified in 48 C.F.R. 12.212 (Computer\
+    \ Software) and 12.211 (Technical Data) of the Federal \r\nAcquisition Regulations\
+    \ (“FAR”) and its successors. If acquired by or on behalf of any agency within\
+    \ the \r\nDepartment of Defense (“DOD”), the U.S. Government acquires the Software\
+    \ and Documentation subject \r\nto the terms of this EULA as specified in 48 C.F.R.\
+    \ 227.7202 of the DOD FAR Supplement and its \r\nsuccessors.\r\n14. Confidentiality\
+    \ Each party agrees to maintain the confidentiality of all information disclosed\
+    \ by the \r\nother party in relation to the provision and use of the Software,\
+    \ designated as confidential or reasonably \r\nunderstood to be confidential due\
+    \ to the nature of the information and the circumstances of disclosure \r\n(“Confidential\
+    \ Information”). Confidential Information shall be used solely to fulfil obligations\
+    \ under this \r\nEULA and protected with no less diligence than that used for\
+    \ one’s own confidential information but no \r\nless than reasonable care. This\
+    \ excludes information which is publicly known, received from third parties \r\
+    \nwithout breach, or independently developed. If legally compelled to disclose\
+    \ Confidential Information, \r\nthe receiving party must notify the disclosing\
+    \ party promptly and cooperate with any effort to contest the \r\ndisclosure.\
+    \ Upon termination of this EULA, Confidential Information must be returned or\
+    \ destroyed as \r\ndirected by the disclosing party.\r\n15. General. This EULA,\
+    \ together with the terms, policies and information referenced herein, sets forth\
+    \ \r\nLicensor’s entire obligation and End User’s exclusive rights as to the Software\
+    \ and Maintenance, and \r\nsupersedes any conflicting terms of any purchase order\
+    \ and any other communication regarding the same. \r\nNo failure of either party\
+    \ to exercise or enforce any of its rights hereunder will act as a waiver. \r\n\
+    15.1. Severability. If any provision of this EULA is found illegal or unenforceable,\
+    \ it will be enforced to \r\nthe maximum extent permissible, and the legality\
+    \ and enforceability of the other provisions of this EULA \r\nwill not be affected.\
+    \ \r\n15.2. Assignment. Neither party may assign or transfer this EULA, in whole\
+    \ or in part, without the other’s \r\nprior written consent. Notwithstanding the\
+    \ foregoing, Licensor may, without End User’s consent, assign \r\nthe EULA to\
+    \ any of its affiliates, or to an entity who acquires all or substantially all\
+    \ of its business or \r\nassets, or in connection with a change in control of\
+    \ Licensor (through merger, consolidation, \r\nreorganization, operation of law\
+    \ or otherwise). Subject to the foregoing, this EULA is binding upon and \r\n\
+    shall inure to the benefit of the parties and their respective successors and\
+    \ permitted assigns.\r\n16. Licensor Party.   Kasten Inc., USA, licenses Veeam\
+    \ Kasten for Kubernetes and Veeam Software \r\nGroup GmbH, Switzerland, licenses\
+    \ all other Software.\r\n17. Governing Law and Jurisdiction.\r\n17.1. End User\
+    \ agrees that if End User licenses the Software from either of the entities below,\
+    \ any claim \r\nor dispute arising from or in connection with this EULA is governed\
+    \ by the corresponding laws without \r\nregard to its conflict of law principles\
+    \ and excluding the U.N. Convention on Contracts for the \r\nInternational Sale\
+    \ of Goods and the Uniform Computer Information Transactions Act and End User\
+    \ \r\nconsents to the exclusive jurisdiction of the specified courts:\r\na.) Veeam\
+    \ Software Group GmbH- Switzerland; Canton of Zug, Switzerland;\r\nb.) Kasten\
+    \ Inc.- New York; federal or state courts of New York County, New York.\r\n\r\n\
+    \r\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+  name: k10-eula
+  namespace: kasten-io

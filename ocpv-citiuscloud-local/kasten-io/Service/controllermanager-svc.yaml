@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: k10
+    app.kubernetes.io/component: controllermanager
+    app.kubernetes.io/instance: k10
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k10
+    app.kubernetes.io/version: 8.5.2
+    component: controllermanager
+    helm.sh/chart: k10-8.5.2
+    heritage: Helm
+    release: k10
+    run: controllermanager-svc
+  name: controllermanager-svc
+  namespace: kasten-io
+spec:
+  ports:
+  - name: http
+    port: 8000
+    protocol: TCP
+    targetPort: 8000
+  - name: mc-http
+    port: 18000
+    protocol: TCP
+    targetPort: 18000
+  selector:
+    run: controllermanager-svc
+  type: ClusterIP

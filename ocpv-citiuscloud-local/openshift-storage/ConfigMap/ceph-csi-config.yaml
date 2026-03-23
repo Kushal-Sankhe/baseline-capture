@@ -1,0 +1,8 @@
+apiVersion: v1
+data:
+  config.json: '[{"clusterID":"openshift-storage","monitors":["172.30.186.10:3300","172.30.196.17:3300","172.30.216.186:3300"],"cephFS":{"subvolumeGroup":"csi","kernelMountOptions":"ms_mode=prefer-crc","fuseMountOptions":"","radosNamespace":"csi"},"rbd":{},"nfs":{},"readAffinity":{"enabled":true,"crushLocationLabels":["kubernetes.io/hostname","topology.kubernetes.io/region","topology.kubernetes.io/zone","topology.rook.io/datacenter","topology.rook.io/room","topology.rook.io/pod","topology.rook.io/pdu","topology.rook.io/row","topology.rook.io/rack","topology.rook.io/chassis"]}}]'
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: ceph-csi-config
+  namespace: openshift-storage

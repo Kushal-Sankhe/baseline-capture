@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-5965df14ad6e9470-admin: 'true'
+    rbac.authorization.k8s.io/aggregate-to-admin: 'true'
+  name: clusterpolicies.nvidia.com-v1-admin
+rules:
+- apiGroups:
+  - nvidia.com
+  resources:
+  - clusterpolicies
+  verbs:
+  - '*'

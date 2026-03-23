@@ -1,0 +1,148 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: oauth-openshift
+  name: oauth-openshift
+  namespace: openshift-authentication
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: oauth-openshift
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:83bb4df3d87d2d8811c2a18b830b7d6bb41daa63ad7c959d156ad0a9731b97cb
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 6443
+            scheme: HTTPS
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: oauth-openshift
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 6443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          privileged: true
+          readOnlyRootFilesystem: false
+          runAsUser: 0
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/configmaps/audit
+          name: audit-policies
+        - mountPath: /var/log/oauth-server
+          name: audit-dir
+        - mountPath: /var/config/system/secrets/v4-0-config-system-session
+          name: v4-0-config-system-session
+          readOnly: true
+        - mountPath: /var/config/system/configmaps/v4-0-config-system-cliconfig
+          name: v4-0-config-system-cliconfig
+          readOnly: true
+        - mountPath: /var/config/system/secrets/v4-0-config-system-serving-cert
+          name: v4-0-config-system-serving-cert
+          readOnly: true
+        - mountPath: /var/config/system/configmaps/v4-0-config-system-service-ca
+          name: v4-0-config-system-service-ca
+          readOnly: true
+        - mountPath: /var/config/system/secrets/v4-0-config-system-router-certs
+          name: v4-0-config-system-router-certs
+          readOnly: true
+        - mountPath: /var/config/system/secrets/v4-0-config-system-ocp-branding-template
+          name: v4-0-config-system-ocp-branding-template
+          readOnly: true
+        - mountPath: /var/config/user/template/secret/v4-0-config-user-template-login
+          name: v4-0-config-user-template-login
+          readOnly: true
+        - mountPath: /var/config/user/template/secret/v4-0-config-user-template-provider-selection
+          name: v4-0-config-user-template-provider-selection
+          readOnly: true
+        - mountPath: /var/config/user/template/secret/v4-0-config-user-template-error
+          name: v4-0-config-user-template-error
+          readOnly: true
+        - mountPath: /var/config/system/configmaps/v4-0-config-system-trusted-ca-bundle
+          name: v4-0-config-system-trusted-ca-bundle
+          readOnly: true
+        - mountPath: /var/config/user/idp/0/secret/v4-0-config-user-idp-0-file-data
+          name: v4-0-config-user-idp-0-file-data
+          readOnly: true
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: oauth-openshift
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: audit
+        name: audit-policies
+      - hostPath:
+          path: /var/log/oauth-server
+          type: ''
+        name: audit-dir
+      - name: v4-0-config-system-session
+        secret:
+          defaultMode: 420
+          secretName: v4-0-config-system-session
+      - configMap:
+          defaultMode: 420
+          name: v4-0-config-system-cliconfig
+        name: v4-0-config-system-cliconfig
+      - name: v4-0-config-system-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: v4-0-config-system-serving-cert
+      - configMap:
+          defaultMode: 420
+          name: v4-0-config-system-service-ca
+        name: v4-0-config-system-service-ca
+      - name: v4-0-config-system-router-certs
+        secret:
+          defaultMode: 420
+          secretName: v4-0-config-system-router-certs
+      - name: v4-0-config-system-ocp-branding-template
+        secret:
+          defaultMode: 420
+          secretName: v4-0-config-system-ocp-branding-template
+      - name: v4-0-config-user-template-login
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: v4-0-config-user-template-login
+      - name: v4-0-config-user-template-provider-selection
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: v4-0-config-user-template-provider-selection
+      - name: v4-0-config-user-template-error
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: v4-0-config-user-template-error
+      - configMap:
+          defaultMode: 420
+          name: v4-0-config-system-trusted-ca-bundle
+          optional: true
+        name: v4-0-config-system-trusted-ca-bundle
+      - name: v4-0-config-user-idp-0-file-data
+        secret:
+          defaultMode: 420
+          items:
+          - key: htpasswd
+            path: htpasswd
+          secretName: v4-0-config-user-idp-0-file-data

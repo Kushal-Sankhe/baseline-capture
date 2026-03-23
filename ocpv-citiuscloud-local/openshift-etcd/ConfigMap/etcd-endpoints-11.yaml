@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  333881e0e08026f8: 192.168.228.16
+  382bdf98ddb36e49: 192.168.228.14
+kind: ConfigMap
+metadata:
+  labels:
+    operator.openshift.io/controller-instance-name: etcd-RevisionController
+  name: etcd-endpoints-11
+  namespace: openshift-etcd

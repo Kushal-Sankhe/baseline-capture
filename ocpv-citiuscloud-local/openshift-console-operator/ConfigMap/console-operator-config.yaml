@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  controller-config.yaml: "apiVersion: operator.openshift.io/v1alpha1\nkind: GenericOperatorConfig\n\
+    leaderElection:\n  namespace: openshift-console-operator\nservingInfo:\n  bindNetwork:\
+    \ \"tcp\"\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: console-operator-config
+  namespace: openshift-console-operator

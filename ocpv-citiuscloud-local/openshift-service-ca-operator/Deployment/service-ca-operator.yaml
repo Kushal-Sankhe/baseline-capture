@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: service-ca-operator
+  name: service-ca-operator
+  namespace: openshift-service-ca-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: service-ca-operator
+  template:
+    spec:
+      containers:
+      - env:
+        - name: CONTROLLER_IMAGE
+          value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e4d2ae274e48c925325db8ceaed8d49f9e820d1a1d9eee8d1db1b131a89b9efa
+        - name: OPERATOR_IMAGE_VERSION
+          value: 4.19.10
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e4d2ae274e48c925325db8ceaed8d49f9e820d1a1d9eee8d1db1b131a89b9efa
+        livenessProbe: null
+        name: service-ca-operator
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 80Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/configmaps/config
+          name: config
+        - mountPath: /var/run/secrets/serving-cert
+          name: serving-cert
+      initContainers: []
+      securityContext:
+        runAsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: service-ca-operator
+      volumes:
+      - name: serving-cert
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: serving-cert
+      - configMap:
+          defaultMode: 420
+          name: service-ca-operator-config
+        name: config

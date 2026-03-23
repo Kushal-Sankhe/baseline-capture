@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: nmstate-console-plugin
+    app.kubernetes.io/component: nmstate-console-plugin
+    app.kubernetes.io/instance: nmstate-console-plugin
+    app.kubernetes.io/part-of: nmstate-console-plugin
+    app.openshift.io/runtime-namespace: openshift-nmstate
+  name: nmstate-console-plugin
+  namespace: openshift-nmstate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nmstate-console-plugin
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: registry.redhat.io/openshift4/nmstate-console-plugin-rhel9@sha256:4447e1be17386596f31109ace102526df31acf24cd89d018f757986c3850908b
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          tcpSocket:
+            port: 9443
+          timeoutSeconds: 1
+        name: nmstate-console-plugin
+        readinessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          tcpSocket:
+            port: 9443
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/serving-cert
+          name: plugin-serving-cert
+          readOnly: true
+        - mountPath: /etc/nginx/nginx.conf
+          name: nginx-conf
+          readOnly: true
+          subPath: nginx.conf
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes:
+      - name: plugin-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: plugin-serving-cert
+      - configMap:
+          defaultMode: 420
+          name: nginx-conf
+        name: nginx-conf

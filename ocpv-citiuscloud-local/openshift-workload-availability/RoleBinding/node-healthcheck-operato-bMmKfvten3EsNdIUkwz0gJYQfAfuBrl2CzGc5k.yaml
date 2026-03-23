@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: node-healthcheck-operator.v0.10.0
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-workload-availability
+    olm.permissions.hash: 4gbXGpiLLtZSJFTa5cv25tglRJHz5rfBLT5bJu
+    operators.coreos.com/node-healthcheck-operator.openshift-workload-availability: ''
+  name: node-healthcheck-operato-bMmKfvten3EsNdIUkwz0gJYQfAfuBrl2CzGc5k
+  namespace: openshift-workload-availability
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: node-healthcheck-operato-bMmKfvten3EsNdIUkwz0gJYQfAfuBrl2CzGc5k
+subjects:
+- kind: ServiceAccount
+  name: node-healthcheck-controller-manager
+  namespace: openshift-workload-availability

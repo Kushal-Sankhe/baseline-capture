@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-94656b21c662a192-edit: 'true'
+    rbac.authorization.k8s.io/aggregate-to-edit: 'true'
+  name: publications.postgresql.cnpg.noobaa.io-v1-edit
+rules:
+- apiGroups:
+  - postgresql.cnpg.noobaa.io
+  resources:
+  - publications
+  verbs:
+  - create
+  - update
+  - patch
+  - delete

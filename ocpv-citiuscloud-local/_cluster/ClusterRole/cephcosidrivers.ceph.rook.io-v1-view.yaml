@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-a7238dd54e2e820d-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: cephcosidrivers.ceph.rook.io-v1-view
+rules:
+- apiGroups:
+  - ceph.rook.io
+  resources:
+  - cephcosidrivers
+  verbs:
+  - get
+  - list
+  - watch

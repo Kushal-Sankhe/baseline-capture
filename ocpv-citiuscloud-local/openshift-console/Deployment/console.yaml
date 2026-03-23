@@ -1,0 +1,122 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: console
+    component: ui
+  name: console
+  namespace: openshift-console
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: console
+      component: ui
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:5e37c267241d7473bd71e1735efec9cae97c0605b0f05c3febc033c9bc6e1c62
+        livenessProbe:
+          failureThreshold: 1
+          httpGet:
+            path: /health
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 10
+        name: console
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          requests:
+            cpu: 10m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+        startupProbe:
+          failureThreshold: 30
+          httpGet:
+            path: /health
+            port: 8443
+            scheme: HTTPS
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 10
+        volumeMounts:
+        - mountPath: /var/serving-cert
+          name: console-serving-cert
+          readOnly: true
+        - mountPath: /var/oauth-config
+          name: console-oauth-config
+          readOnly: true
+        - mountPath: /var/console-config
+          name: console-config
+          readOnly: true
+        - mountPath: /var/service-ca
+          name: service-ca
+          readOnly: true
+        - mountPath: /etc/pki/ca-trust/extracted/pem
+          name: trusted-ca-bundle
+          readOnly: true
+        - mountPath: /var/logo/console-custom-logo/
+          name: console-custom-logo
+        - mountPath: /var/oauth-serving-cert
+          name: oauth-serving-cert
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: console
+      volumes:
+      - name: console-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: console-serving-cert
+      - name: console-oauth-config
+        secret:
+          defaultMode: 420
+          secretName: console-oauth-config
+      - configMap:
+          defaultMode: 420
+          name: console-config
+        name: console-config
+      - configMap:
+          defaultMode: 420
+          name: service-ca
+        name: service-ca
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: ca-bundle.crt
+            path: tls-ca-bundle.pem
+          name: trusted-ca-bundle
+        name: trusted-ca-bundle
+      - configMap:
+          defaultMode: 420
+          name: console-custom-logo
+        name: console-custom-logo
+      - configMap:
+          defaultMode: 420
+          name: oauth-serving-cert
+        name: oauth-serving-cert

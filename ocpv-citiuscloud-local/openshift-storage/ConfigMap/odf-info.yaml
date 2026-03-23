@@ -1,0 +1,15 @@
+apiVersion: v1
+data:
+  openshift-storage_ocs-storagecluster.config.yaml: "version: 4.19.6-rhodf\ndeploymentType:\
+    \ internal\nclients:\n    - name: ocs-storagecluster\n      clusterId: 6033da93-5ae3-43cf-8292-5524e1c00f34\n\
+    \      clientId: 9557810c-b29b-440f-b49b-339bc7321d75\nstorageCluster:\n    namespacedName:\n\
+    \        namespace: openshift-storage\n        name: ocs-storagecluster\n    storageProviderEndpoint:\
+    \ 172.30.112.110:50051\n    cephClusterFSID: 3bac8b65-53a6-4a71-bf78-434d3e4515fc\n\
+    \    storageClusterUID: 1af3615e-c8d2-44b1-895e-24106f123969\n    annotations:\n\
+    \        uninstall.ocs.openshift.io/cleanup-policy: delete\n        uninstall.ocs.openshift.io/mode:\
+    \ graceful\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: odf-info
+  namespace: openshift-storage

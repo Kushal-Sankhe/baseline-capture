@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: compliance-operator.v1.8.2
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: infrabot2
+    olm.permissions.hash: 4IaYKkZ5UAEwFGMyVMPyEGj6J3beKBF8dKfEJ4
+  name: compliance-operator.v1.8-6V2M0IHTxcigg1I0WsRT1DFA2kzfzQoQbc2PiL
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: compliance-operator.v1.8-6V2M0IHTxcigg1I0WsRT1DFA2kzfzQoQbc2PiL
+subjects:
+- kind: ServiceAccount
+  name: api-resource-collector
+  namespace: infrabot2

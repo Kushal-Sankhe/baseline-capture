@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-cf50c491354dca6e-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: perses.perses.dev-v1alpha1-view
+rules:
+- apiGroups:
+  - perses.dev
+  resources:
+  - perses
+  verbs:
+  - get
+  - list
+  - watch

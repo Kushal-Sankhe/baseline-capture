@@ -1,0 +1,9 @@
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+  labels:
+    olm.managed: 'true'
+    operators.coreos.com/redhat-oadp-operator.openshift-migration: ''
+  name: openshift-adp-controller-manager
+  namespace: openshift-migration

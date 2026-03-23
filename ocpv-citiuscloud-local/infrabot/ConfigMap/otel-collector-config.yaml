@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  collector.yaml: "receivers:\n  otlp:\n    protocols:\n      grpc:\n      http:\n\
+    \nprocessors:\n  batch:\n\nexporters:\n  otlp/elastic:\n    endpoint: http://192.168.228.9:8200\n\
+    \    tls:\n      insecure: true\n\nservice:\n  pipelines:\n    traces:\n     \
+    \ receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp/elastic]\n"
+kind: ConfigMap
+metadata:
+  labels: {}
+  name: otel-collector-config
+  namespace: infrabot

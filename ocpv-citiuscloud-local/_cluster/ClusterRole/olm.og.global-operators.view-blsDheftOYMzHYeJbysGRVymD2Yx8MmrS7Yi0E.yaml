@@ -1,0 +1,410 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: global-operators
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-operators
+  name: olm.og.global-operators.view-blsDheftOYMzHYeJbysGRVymD2Yx8MmrS7Yi0E
+rules:
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafanalibrarypanels.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanalibrarypanels
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafananotificationpolicyroutes.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafananotificationpolicyroutes
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafanas.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanas
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - componentk8sconfigs.core.libopenstorage.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - core.libopenstorage.org
+  resources:
+  - componentk8sconfigs
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - nimservices.apps.nvidia.com
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimservices
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - nemoevaluators.apps.nvidia.com
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoevaluators
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - nemoguardrails.apps.nvidia.com
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoguardrails
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - storagenodes.core.libopenstorage.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - core.libopenstorage.org
+  resources:
+  - storagenodes
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafanadashboards.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanadashboards
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - nemocustomizers.apps.nvidia.com
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemocustomizers
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - nimpipelines.apps.nvidia.com
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimpipelines
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - nemoentitystores.apps.nvidia.com
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoentitystores
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafanamutetimings.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanamutetimings
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - nemodatastores.apps.nvidia.com
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemodatastores
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafananotificationtemplates.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafananotificationtemplates
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafanaserviceaccounts.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanaserviceaccounts
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - nimcaches.apps.nvidia.com
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimcaches
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - nimbuilds.apps.nvidia.com
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimbuilds
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafanaalertrulegroups.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanaalertrulegroups
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafanadatasources.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanadatasources
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafanafolders.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanafolders
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafananotificationpolicies.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafananotificationpolicies
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - storageclusters.core.libopenstorage.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - core.libopenstorage.org
+  resources:
+  - storageclusters
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - grafanacontactpoints.grafana.integreatly.org
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanacontactpoints
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - quayregistries.quay.redhat.com
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
+  - quay.redhat.com
+  resources:
+  - quayregistries
+  verbs:
+  - get
+  - list
+  - watch

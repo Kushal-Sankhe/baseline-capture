@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: oadp-operator.v0.5.6
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-adp
+    olm.permissions.hash: 5YcB3iRpSV6UpHvJUkRkK3SB9hWYSEaz881F7e
+    operators.coreos.com/oadp-operator.openshift-adp: ''
+  name: oadp-operator.v0.5.6-8MkGQd4i360BsYDZyNqBEZDSHX6IxVNIPqjbmf
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: oadp-operator.v0.5.6-8MkGQd4i360BsYDZyNqBEZDSHX6IxVNIPqjbmf
+subjects:
+- kind: ServiceAccount
+  name: openshift-adp-controller-manager
+  namespace: openshift-adp

@@ -1,0 +1,15 @@
+apiVersion: v1
+data:
+  ca-cert-path: ''
+  check-cluster-version: 'true'
+  cluster-id: d0d6a063-4c02-43f0-9ba2-788755deb637
+  control-plane-count: '3'
+  inventory-url: https://api.openshift.com
+  must-gather-image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:de905ed810156abd7d9ae940b50e62b6bc8c48b93cf4ac17370342c1e26f5f5f
+  skip-cert-verification: 'false'
+kind: ConfigMap
+metadata:
+  labels:
+    app: assisted-installer-controller
+  name: assisted-installer-controller-config
+  namespace: assisted-installer

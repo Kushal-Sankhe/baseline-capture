@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: elastic-apm-demo
+  name: elastic-apm-demo
+  namespace: elastic-apm-poc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elastic-apm-demo
+  template:
+    spec:
+      containers:
+      - env:
+        - name: ELASTIC_APM_SERVER_URL
+          value: http://192.168.228.9:8200
+        - name: ELASTIC_APM_SERVICE_NAME
+          value: openshift-apm-demo
+        - name: ELASTIC_APM_ENVIRONMENT
+          value: poc
+        - name: ELASTIC_APM_LOG_LEVEL
+          value: debug
+        envFrom: []
+        image: docker.io/citiusdockerpro/elastic-apm-flask:v2
+        livenessProbe: null
+        name: elastic-apm-flask
+        readinessProbe: null
+        resources: {}
+        securityContext: {}
+        startupProbe: null
+        volumeMounts: []
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes: []

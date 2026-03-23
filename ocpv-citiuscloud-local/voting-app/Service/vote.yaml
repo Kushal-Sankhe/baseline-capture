@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: vote
+  name: vote
+  namespace: voting-app
+spec:
+  ports:
+  - name: vote-service
+    nodePort: 31000
+    port: 8080
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: vote
+  type: NodePort

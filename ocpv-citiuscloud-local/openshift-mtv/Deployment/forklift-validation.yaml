@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: forklift
+    service: forklift-validation
+  name: forklift-validation
+  namespace: openshift-mtv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: forklift
+      service: forklift-validation
+  template:
+    spec:
+      containers:
+      - env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: INVENTORY_SERVICE
+          value: forklift-inventory
+        - name: TLS_CERT_FILE
+          value: /var/run/secrets/forklift-validation-serving-cert/tls.crt
+        - name: TLS_KEY_FILE
+          value: /var/run/secrets/forklift-validation-serving-cert/tls.key
+        - name: CA_TLS_CERTIFICATE
+          value: /var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt
+        envFrom: []
+        image: registry.redhat.io/migration-toolkit-virtualization/mtv-validation-rhel9@sha256:3d220082743208895eebacfc998636368966431403518189ff82e542b31c5ba9
+        livenessProbe: null
+        name: forklift-validation
+        readinessProbe: null
+        resources:
+          limits:
+            cpu: '1'
+            memory: 300Mi
+          requests:
+            cpu: 400m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /usr/share/opa/policies/extra
+          name: validation-extra-rules
+        - mountPath: /var/run/secrets/forklift-validation-serving-cert
+          name: forklift-validation-serving-cert
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: default
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: forklift-validation-config
+        name: validation-extra-rules
+      - name: forklift-validation-serving-cert
+        secret:
+          defaultMode: 420
+          secretName: forklift-validation-serving-cert

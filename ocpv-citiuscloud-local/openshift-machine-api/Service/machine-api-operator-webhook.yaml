@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    k8s-app: machine-api-operator-webhook
+  name: machine-api-operator-webhook
+  namespace: openshift-machine-api
+spec:
+  ports:
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: webhook-server
+  selector:
+    api: clusterapi
+    k8s-app: controller
+  type: ClusterIP

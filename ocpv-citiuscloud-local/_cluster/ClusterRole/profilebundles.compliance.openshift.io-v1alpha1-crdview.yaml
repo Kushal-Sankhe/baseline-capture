@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.opgroup.permissions/aggregate-to-880fc96b1ae8ad9d-view: 'true'
+    rbac.authorization.k8s.io/aggregate-to-view: 'true'
+  name: profilebundles.compliance.openshift.io-v1alpha1-crdview
+rules:
+- apiGroups:
+  - apiextensions.k8s.io
+  resourceNames:
+  - profilebundles.compliance.openshift.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get

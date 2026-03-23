@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: crypto-svc-allow-secondary-services
+  namespace: kasten-io
+spec:
+  egress: []
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          release: k10
+    ports:
+    - port: 8001
+      protocol: TCP
+    - port: 8002
+      protocol: TCP
+    - port: 8003
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      release: k10
+      run: crypto-svc
+  policyTypes:
+  - Ingress

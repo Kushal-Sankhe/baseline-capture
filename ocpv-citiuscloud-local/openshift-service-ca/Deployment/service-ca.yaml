@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: service-ca
+    service-ca: 'true'
+  name: service-ca
+  namespace: openshift-service-ca
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: service-ca
+      service-ca: 'true'
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e4d2ae274e48c925325db8ceaed8d49f9e820d1a1d9eee8d1db1b131a89b9efa
+        livenessProbe: null
+        name: service-ca-controller
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 120Mi
+        securityContext:
+          runAsNonRoot: true
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /var/run/secrets/signing-key
+          name: signing-key
+        - mountPath: /var/run/configmaps/signing-cabundle
+          name: signing-cabundle
+      initContainers: []
+      securityContext: {}
+      serviceAccountName: service-ca
+      volumes:
+      - name: signing-key
+        secret:
+          defaultMode: 420
+          secretName: signing-key
+      - configMap:
+          defaultMode: 420
+          name: signing-cabundle
+        name: signing-cabundle

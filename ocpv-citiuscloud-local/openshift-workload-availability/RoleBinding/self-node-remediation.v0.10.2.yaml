@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    olm.managed: 'true'
+  name: self-node-remediation.v0.10.2
+  namespace: openshift-workload-availability
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: self-node-remediation.v0.10.2
+subjects:
+- kind: ServiceAccount
+  name: self-node-remediation-controller-manager
+- kind: ServiceAccount
+  name: self-node-remediation-controller-manager

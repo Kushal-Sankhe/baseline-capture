@@ -1,0 +1,17 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels: {}
+  name: system:openshift:leader-election-lock-cluster-policy-controller
+  namespace: openshift-kube-controller-manager
+rules:
+- apiGroups:
+  - coordination.k8s.io
+  resourceNames:
+  - cluster-policy-controller-lock
+  resources:
+  - leases
+  verbs:
+  - get
+  - create
+  - update

@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: multus-admission-controller
+    networkoperator.openshift.io/generates-operator-status: stand-alone
+  name: multus-admission-controller
+  namespace: openshift-multus
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: multus-admission-controller
+      namespace: openshift-multus
+  template:
+    spec:
+      containers:
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c7db785f33bd52efd9f0831cbb56ed6443b6a5fc6f5fc825aab1ed19a71b0d6b
+        livenessProbe: null
+        name: multus-admission-controller
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/webhook
+          name: webhook-certs
+          readOnly: true
+      - env: []
+        envFrom: []
+        image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e2eaed4c4c062fd66ef3d814ca134159ff260315abf5714bc986a858b7cc9860
+        livenessProbe: null
+        name: kube-rbac-proxy
+        readinessProbe: null
+        resources:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+        securityContext: {}
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/webhook
+          name: webhook-certs
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+      serviceAccountName: multus-ac
+      volumes:
+      - name: webhook-certs
+        secret:
+          defaultMode: 420
+          secretName: multus-admission-controller-secret

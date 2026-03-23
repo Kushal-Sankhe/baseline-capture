@@ -1,0 +1,160 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    olm.managed: 'true'
+    olm.owner: global-operators
+    olm.owner.kind: OperatorGroup
+    olm.owner.namespace: openshift-operators
+  name: olm.og.global-operators.admin-3gjDVezhGPF6RBtOOpjEpDpKqO39v3NK8r4hmc
+rules:
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanalibrarypanels
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafananotificationpolicyroutes
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanas
+  verbs:
+  - '*'
+- apiGroups:
+  - core.libopenstorage.org
+  resources:
+  - componentk8sconfigs
+  verbs:
+  - '*'
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimservices
+  verbs:
+  - '*'
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoevaluators
+  verbs:
+  - '*'
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoguardrails
+  verbs:
+  - '*'
+- apiGroups:
+  - core.libopenstorage.org
+  resources:
+  - storagenodes
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanadashboards
+  verbs:
+  - '*'
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemocustomizers
+  verbs:
+  - '*'
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimpipelines
+  verbs:
+  - '*'
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemoentitystores
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanamutetimings
+  verbs:
+  - '*'
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nemodatastores
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafananotificationtemplates
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanaserviceaccounts
+  verbs:
+  - '*'
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimcaches
+  verbs:
+  - '*'
+- apiGroups:
+  - apps.nvidia.com
+  resources:
+  - nimbuilds
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanaalertrulegroups
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanadatasources
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanafolders
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafananotificationpolicies
+  verbs:
+  - '*'
+- apiGroups:
+  - core.libopenstorage.org
+  resources:
+  - storageclusters
+  verbs:
+  - '*'
+- apiGroups:
+  - grafana.integreatly.org
+  resources:
+  - grafanacontactpoints
+  verbs:
+  - '*'
+- apiGroups:
+  - quay.redhat.com
+  resources:
+  - quayregistries
+  verbs:
+  - '*'

@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels: {}
+  name: registry-registry-role
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:registry
+subjects:
+- kind: ServiceAccount
+  name: registry
+  namespace: openshift-image-registry

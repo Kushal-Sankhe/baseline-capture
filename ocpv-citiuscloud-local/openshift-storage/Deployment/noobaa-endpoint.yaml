@@ -1,0 +1,193 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: noobaa
+  name: noobaa-endpoint
+  namespace: openshift-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      noobaa-s3: noobaa
+  template:
+    spec:
+      containers:
+      - env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: NOOBAA_DISABLE_COMPRESSION
+          valueFrom:
+            configMapKeyRef:
+              key: NOOBAA_DISABLE_COMPRESSION
+              name: noobaa-config
+        - name: NOOBAA_LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              key: NOOBAA_LOG_LEVEL
+              name: noobaa-config
+        - name: NOOBAA_LOG_COLOR
+          valueFrom:
+            configMapKeyRef:
+              key: NOOBAA_LOG_COLOR
+              name: noobaa-config
+        - name: MGMT_ADDR
+          value: wss://noobaa-mgmt.openshift-storage.svc:443
+        - name: SYSLOG_ADDR
+          value: udp://noobaa-syslog.openshift-storage.svc:514
+        - name: BG_ADDR
+          value: wss://noobaa-mgmt.openshift-storage.svc:8445
+        - name: MD_ADDR
+          value: wss://s3.openshift-storage.svc:8444
+        - name: HOSTED_AGENTS_ADDR
+          value: wss://noobaa-mgmt.openshift-storage.svc:8446
+        - name: DB_TYPE
+          value: postgres
+        - name: POSTGRES_HOST
+        - name: POSTGRES_PORT
+        - name: POSTGRES_DBNAME
+        - name: POSTGRES_USER
+        - name: POSTGRES_PASSWORD
+        - name: POSTGRES_CONNECTION_STRING
+        - name: POSTGRES_SSL_REQUIRED
+        - name: POSTGRES_SSL_UNAUTHORIZED
+        - name: POSTGRES_HOST_PATH
+          value: /etc/postgres-secret/host
+        - name: POSTGRES_USER_PATH
+          value: /etc/postgres-secret/username
+        - name: POSTGRES_PASSWORD_PATH
+          value: /etc/postgres-secret/password
+        - name: POSTGRES_DBNAME_PATH
+          value: /etc/postgres-secret/dbname
+        - name: POSTGRES_PORT_PATH
+          value: /etc/postgres-secret/port
+        - name: VIRTUAL_HOSTS
+          value: s3.openshift-storage.svc s3-openshift-storage.apps.ocpv.citiuscloud.local
+        - name: REGION
+        - name: ENDPOINT_GROUP_ID
+          value: 7911b47a-6210-45e0-9da1-a3f5e4c4eeb3
+        - name: LOCAL_MD_SERVER
+          value: 'true'
+        - name: LOCAL_N2N_AGENT
+          value: 'true'
+        - name: NODE_EXTRA_CA_CERTS
+        - name: GUARANTEED_LOGS_PATH
+        - name: CONTAINER_CPU_REQUEST
+          valueFrom:
+            resourceFieldRef:
+              divisor: '0'
+              resource: requests.cpu
+        - name: CONTAINER_MEM_REQUEST
+          valueFrom:
+            resourceFieldRef:
+              divisor: '0'
+              resource: requests.memory
+        - name: CONTAINER_CPU_LIMIT
+          valueFrom:
+            resourceFieldRef:
+              divisor: '0'
+              resource: limits.cpu
+        - name: CONTAINER_MEM_LIMIT
+          valueFrom:
+            resourceFieldRef:
+              divisor: '0'
+              resource: limits.memory
+        envFrom: []
+        image: registry.redhat.io/odf4/mcg-core-rhel9@sha256:4e958acfb22419e9019f58cc971194087fd32a32f4c2f33e0ccac26b78e7194f
+        livenessProbe: null
+        name: endpoint
+        readinessProbe:
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          tcpSocket:
+            port: 6001
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 999m
+            memory: 2Gi
+          requests:
+            cpu: 999m
+            memory: 2Gi
+        securityContext:
+          capabilities:
+            add:
+            - SETUID
+            - SETGID
+        startupProbe: null
+        volumeMounts:
+        - mountPath: /etc/mgmt-secret
+          name: mgmt-secret
+          readOnly: true
+        - mountPath: /etc/s3-secret
+          name: s3-secret
+          readOnly: true
+        - mountPath: /etc/noobaa-auth-token
+          name: noobaa-auth-token
+          readOnly: true
+        - mountPath: /etc/noobaa-server
+          name: noobaa-server
+          readOnly: true
+        - mountPath: /etc/sts-secret
+          name: sts-secret
+          readOnly: true
+        - mountPath: /var/run/secrets/openshift/serviceaccount
+          name: bound-sa-token
+          readOnly: true
+        - mountPath: /etc/postgres-secret
+          name: noobaa-db-pg-cluster
+          readOnly: true
+        - mountPath: /etc/noobaa-server/root_keys
+          name: noobaa-root-master-key-volume
+          readOnly: true
+      initContainers: []
+      securityContext:
+        runAsGroup: 0
+        runAsUser: 0
+      serviceAccountName: noobaa-endpoint
+      volumes:
+      - name: mgmt-secret
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: noobaa-mgmt-serving-cert
+      - name: s3-secret
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: noobaa-s3-serving-cert
+      - name: sts-secret
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: noobaa-sts-serving-cert
+      - name: bound-sa-token
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              audience: openshift
+              expirationSeconds: 3600
+              path: token
+      - name: noobaa-auth-token
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: noobaa-endpoints
+      - name: noobaa-server
+        secret:
+          defaultMode: 420
+          optional: true
+          secretName: noobaa-server
+      - name: noobaa-root-master-key-volume
+        secret:
+          defaultMode: 420
+          secretName: noobaa-root-master-key-volume
+      - name: noobaa-db-pg-cluster
+        secret:
+          defaultMode: 420
+          secretName: noobaa-db-pg-cluster-app
